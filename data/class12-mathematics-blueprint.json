@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 1,
+  "kind": "exam-paper-blueprint",
+  "blueprintId": "cbse-class12-mathematics-041-2026-27-v2",
+  "version": "2.0.0",
+  "title": "CBSE Class XII Mathematics (041) · 2026–27",
+  "board": "CBSE",
+  "academicYear": "2026-27",
+  "classId": "12",
+  "subjectId": "mathematics",
+  "subjectTitle": "Mathematics",
+  "subjectCode": "041",
+  "assessmentLevel": "standard",
+  "status": "ready",
+  "durationMinutes": 180,
+  "totalQuestions": 38,
+  "totalMarks": 80,
+  "sections": [
+    {
+      "sectionId": "A",
+      "title": "Section A · Objective (18 MCQ + 2 Assertion–Reason)",
+      "questionCount": 20,
+      "totalMarks": 20
+    },
+    {
+      "sectionId": "B",
+      "title": "Section B · Very Short Answer",
+      "questionCount": 5,
+      "totalMarks": 10
+    },
+    {
+      "sectionId": "C",
+      "title": "Section C · Short Answer",
+      "questionCount": 6,
+      "totalMarks": 18
+    },
+    {
+      "sectionId": "D",
+      "title": "Section D · Long Answer",
+      "questionCount": 4,
+      "totalMarks": 20
+    },
+    {
+      "sectionId": "E",
+      "title": "Section E · Case Study Based",
+      "questionCount": 3,
+      "totalMarks": 12
+    }
+  ],
+  "slotPlan": [
+    {
+      "slotId": "A-01",
+      "questionNumber": 1,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-02",
+      "questionNumber": 2,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-03",
+      "questionNumber": 3,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-04",
+      "questionNumber": 4,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-05",
+      "questionNumber": 5,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-06",
+      "questionNumber": 6,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-07",
+      "questionNumber": 7,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-08",
+      "questionNumber": 8,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-09",
+      "questionNumber": 9,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-10",
+      "questionNumber": 10,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-11",
+      "questionNumber": 11,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-12",
+      "questionNumber": 12,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-13",
+      "questionNumber": 13,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-14",
+      "questionNumber": 14,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "assertion-reason"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-15",
+      "questionNumber": 15,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "assertion-reason"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "A-16",
+      "questionNumber": 16,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "relations-functions",
+      "chapterIds": [
+        "relations-and-functions",
+        "inverse-trigonometric-functions"
+      ]
+    },
+    {
+      "slotId": "A-17",
+      "questionNumber": 17,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "relations-functions",
+      "chapterIds": [
+        "relations-and-functions",
+        "inverse-trigonometric-functions"
+      ]
+    },
+    {
+      "slotId": "A-18",
+      "questionNumber": 18,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "relations-functions",
+      "chapterIds": [
+        "relations-and-functions",
+        "inverse-trigonometric-functions"
+      ]
+    },
+    {
+      "slotId": "A-19",
+      "questionNumber": 19,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "vectors-3d",
+      "chapterIds": [
+        "vector-algebra",
+        "three-dimensional-geometry"
+      ]
+    },
+    {
+      "slotId": "A-20",
+      "questionNumber": 20,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ],
+      "unitId": "probability",
+      "chapterIds": [
+        "probability"
+      ]
+    },
+    {
+      "slotId": "B-01",
+      "questionNumber": 21,
+      "sectionId": "B",
+      "marks": 2,
+      "allowedTypes": [
+        "very-short-answer"
+      ],
+      "unitId": "relations-functions",
+      "chapterIds": [
+        "relations-and-functions",
+        "inverse-trigonometric-functions"
+      ],
+      "requiresInternalChoice": true
+    },
+    {
+      "slotId": "B-02",
+      "questionNumber": 22,
+      "sectionId": "B",
+      "marks": 2,
+      "allowedTypes": [
+        "very-short-answer"
+      ],
+      "unitId": "algebra",
+      "chapterIds": [
+        "matrices",
+        "determinants"
+      ],
+      "requiresInternalChoice": true
+    },
+    {
+      "slotId": "B-03",
+      "questionNumber": 23,
+      "sectionId": "B",
+      "marks": 2,
+      "allowedTypes": [
+        "very-short-answer"
+      ],
+      "unitId": "vectors-3d",
+      "chapterIds": [
+        "vector-algebra",
+        "three-dimensional-geometry"
+      ]
+    },
+    {
+      "slotId": "B-04",
+      "questionNumber": 24,
+      "sectionId": "B",
+      "marks": 2,
+      "allowedTypes": [
+        "very-short-answer"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "B-05",
+      "questionNumber": 25,
+      "sectionId": "B",
+      "marks": 2,
+      "allowedTypes": [
+        "very-short-answer"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "C-01",
+      "questionNumber": 26,
+      "sectionId": "C",
+      "marks": 3,
+      "allowedTypes": [
+        "short-answer"
+      ],
+      "unitId": "relations-functions",
+      "chapterIds": [
+        "relations-and-functions",
+        "inverse-trigonometric-functions"
+      ],
+      "requiresInternalChoice": true
+    },
+    {
+      "slotId": "C-02",
+      "questionNumber": 27,
+      "sectionId": "C",
+      "marks": 3,
+      "allowedTypes": [
+        "short-answer"
+      ],
+      "unitId": "algebra",
+      "chapterIds": [
+        "matrices",
+        "determinants"
+      ],
+      "requiresInternalChoice": true
+    },
+    {
+      "slotId": "C-03",
+      "questionNumber": 28,
+      "sectionId": "C",
+      "marks": 3,
+      "allowedTypes": [
+        "short-answer"
+      ],
+      "unitId": "vectors-3d",
+      "chapterIds": [
+        "vector-algebra",
+        "three-dimensional-geometry"
+      ]
+    },
+    {
+      "slotId": "C-04",
+      "questionNumber": 29,
+      "sectionId": "C",
+      "marks": 3,
+      "allowedTypes": [
+        "short-answer"
+      ],
+      "unitId": "vectors-3d",
+      "chapterIds": [
+        "vector-algebra",
+        "three-dimensional-geometry"
+      ]
+    },
+    {
+      "slotId": "C-05",
+      "questionNumber": 30,
+      "sectionId": "C",
+      "marks": 3,
+      "allowedTypes": [
+        "short-answer"
+      ],
+      "unitId": "probability",
+      "chapterIds": [
+        "probability"
+      ]
+    },
+    {
+      "slotId": "C-06",
+      "questionNumber": 31,
+      "sectionId": "C",
+      "marks": 3,
+      "allowedTypes": [
+        "short-answer"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "D-01",
+      "questionNumber": 32,
+      "sectionId": "D",
+      "marks": 5,
+      "allowedTypes": [
+        "long-answer"
+      ],
+      "unitId": "algebra",
+      "chapterIds": [
+        "matrices",
+        "determinants"
+      ],
+      "requiresInternalChoice": true
+    },
+    {
+      "slotId": "D-02",
+      "questionNumber": 33,
+      "sectionId": "D",
+      "marks": 5,
+      "allowedTypes": [
+        "long-answer"
+      ],
+      "unitId": "vectors-3d",
+      "chapterIds": [
+        "vector-algebra",
+        "three-dimensional-geometry"
+      ],
+      "requiresInternalChoice": true
+    },
+    {
+      "slotId": "D-03",
+      "questionNumber": 34,
+      "sectionId": "D",
+      "marks": 5,
+      "allowedTypes": [
+        "long-answer"
+      ],
+      "unitId": "linear-programming",
+      "chapterIds": [
+        "linear-programming"
+      ]
+    },
+    {
+      "slotId": "D-04",
+      "questionNumber": 35,
+      "sectionId": "D",
+      "marks": 5,
+      "allowedTypes": [
+        "long-answer"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ]
+    },
+    {
+      "slotId": "E-01",
+      "questionNumber": 36,
+      "sectionId": "E",
+      "marks": 4,
+      "allowedTypes": [
+        "case-based"
+      ],
+      "unitId": "probability",
+      "chapterIds": [
+        "probability"
+      ],
+      "requiresPartInternalChoiceMarks": [
+        1
+      ]
+    },
+    {
+      "slotId": "E-02",
+      "questionNumber": 37,
+      "sectionId": "E",
+      "marks": 4,
+      "allowedTypes": [
+        "case-based"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ],
+      "requiresPartInternalChoiceMarks": [
+        1
+      ]
+    },
+    {
+      "slotId": "E-03",
+      "questionNumber": 38,
+      "sectionId": "E",
+      "marks": 4,
+      "allowedTypes": [
+        "case-based"
+      ],
+      "unitId": "calculus",
+      "chapterIds": [
+        "continuity-and-differentiability",
+        "applications-of-derivatives",
+        "integrals",
+        "application-of-integrals",
+        "differential-equations"
+      ],
+      "requiresPartInternalChoiceMarks": [
+        1
+      ]
+    }
+  ],
+  "unitMarkTargets": {
+    "relations-functions": 8,
+    "algebra": 10,
+    "calculus": 35,
+    "vectors-3d": 14,
+    "linear-programming": 5,
+    "probability": 8
+  },
+  "markDistribution": {
+    "1": 20,
+    "2": 5,
+    "3": 6,
+    "4": 3,
+    "5": 4
+  },
+  "officialSampleQuestionPaperUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Maths-SQP.pdf",
+  "officialMarkingSchemeUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Maths-MS.pdf",
+  "notes": [
+    "Section D is four 5-mark long answers; Section E is three 4-mark case studies. The previous authoring blueprint had these reversed.",
+    "Unit marks: Relations 8, Algebra 10, Calculus 35, Vectors/3D 14, Linear Programming 5, Probability 8.",
+    "ExamGuru practice blueprint; not a CBSE-issued paper."
+  ]
+}

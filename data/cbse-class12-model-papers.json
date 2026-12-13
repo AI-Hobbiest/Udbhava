@@ -85,13 +85,21 @@
           "4": 3,
           "5": 4
         },
-        "questionFormat": "Five-section CBSE Class XII Mathematics format; consult the official paper and marking scheme for exact section order, internal choices and sub-parts."
+        "questionFormat": "A: 18 MCQ + 2 Assertion–Reason; B: 5 two-mark; C: 6 three-mark; D: 4 five-mark long answers; E: 3 four-mark case studies.",
+        "sectionOrder": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
       },
       "referenceType": "official-cbse-sample-paper",
       "generatedModelPapers": {
         "target": 25,
         "created": 0,
-        "status": "not-yet-generated"
+        "status": "generation-in-progress",
+        "note": "Blueprint corrected. Papers will only be counted after question content, answer keys, marking schemes and PDFs pass validation."
       },
       "note": "Official CBSE sample paper and marking scheme are reference documents, not ExamGuru-generated model papers."
     },
@@ -158,13 +166,16 @@
     "papersPerSubject": 25,
     "totalPapers": 125,
     "generatedCount": 0,
-    "releaseGate": "Do not mark a subject complete until its 25 distinct papers pass blueprint, answer-key, marking-scheme, syllabus, and duplicate checks."
+    "releaseGate": "A subject is counted only after its full paper set and answer, marking and PDF checks pass."
   },
   "completionStatus": {
     "officialReferencePapers": 5,
     "officialReferenceMarkingSchemes": 5,
     "examguruGeneratedModelPapers": 0,
     "writtenResponsePools": "not-ready",
-    "reason": "Existing Class XII practice banks contain MCQs only. Full CBSE-pattern papers require approved mixed-format question pools with worked answers and marking points."
+    "reason": "Existing Class XII practice banks contain MCQs only. Full CBSE-pattern papers require approved mixed-format question pools with worked answers and marking points.",
+    "mathematicsBlueprint": "corrected",
+    "mathematicsModelPapers": 0,
+    "otherSubjects": "pending"
   }
 }
