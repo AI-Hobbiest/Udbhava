@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "kind": "cbse-class12-official-sqp-reference-catalog",
+  "classId": "12",
+  "academicSession": "2026-27",
+  "boardExamYear": 2027,
+  "sourceAuthority": "Central Board of Secondary Education (CBSE)",
+  "lastChecked": "2026-12-13",
+  "officialIndex": "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html",
+  "subjects": [
+    {
+      "subjectId": "physics",
+      "subjectName": "Physics",
+      "subjectCode": "042",
+      "academicYear": "2026-27",
+      "sampleQuestionPaperUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Physics-SQP.pdf",
+      "markingSchemeUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Physics-MS.pdf",
+      "sourceIndex": "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html",
+      "format": {
+        "durationMinutes": 180,
+        "totalQuestions": 33,
+        "totalMarks": 70,
+        "marksByQuestion": {
+          "1": 16,
+          "2": 5,
+          "3": 7,
+          "4": 2,
+          "5": 3
+        },
+        "questionFormat": "Section A: 12 MCQ + 4 assertion-reason; B: 5 very-short; C: 7 short; D: 2 case-based; E: 3 long answer."
+      },
+      "referenceType": "official-cbse-sample-paper",
+      "generatedModelPapers": {
+        "target": 25,
+        "created": 0,
+        "status": "not-yet-generated"
+      },
+      "note": "Official CBSE sample paper and marking scheme are reference documents, not ExamGuru-generated model papers."
+    },
+    {
+      "subjectId": "chemistry",
+      "subjectName": "Chemistry",
+      "subjectCode": "043",
+      "academicYear": "2026-27",
+      "sampleQuestionPaperUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Chemistry-SQP.pdf",
+      "markingSchemeUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Chemistry-MS.pdf",
+      "sourceIndex": "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html",
+      "format": {
+        "durationMinutes": 180,
+        "totalQuestions": 33,
+        "totalMarks": 70,
+        "marksByQuestion": {
+          "1": 16,
+          "2": 5,
+          "3": 7,
+          "4": 2,
+          "5": 3
+        },
+        "questionFormat": "Section A: 12 MCQ + 4 assertion-reason; B: 5 very-short; C: 7 short; D: 2 case-based; E: 3 long answer."
+      },
+      "referenceType": "official-cbse-sample-paper",
+      "generatedModelPapers": {
+        "target": 25,
+        "created": 0,
+        "status": "not-yet-generated"
+      },
+      "note": "Official CBSE sample paper and marking scheme are reference documents, not ExamGuru-generated model papers."
+    },
+    {
+      "subjectId": "mathematics",
+      "subjectName": "Mathematics",
+      "subjectCode": "041",
+      "academicYear": "2026-27",
+      "sampleQuestionPaperUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Maths-SQP.pdf",
+      "markingSchemeUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Maths-MS.pdf",
+      "sourceIndex": "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html",
+      "format": {
+        "durationMinutes": 180,
+        "totalQuestions": 38,
+        "totalMarks": 80,
+        "marksByQuestion": {
+          "1": 20,
+          "2": 5,
+          "3": 6,
+          "4": 3,
+          "5": 4
+        },
+        "questionFormat": "Five-section CBSE Class XII Mathematics format; consult the official paper and marking scheme for exact section order, internal choices and sub-parts."
+      },
+      "referenceType": "official-cbse-sample-paper",
+      "generatedModelPapers": {
+        "target": 25,
+        "created": 0,
+        "status": "not-yet-generated"
+      },
+      "note": "Official CBSE sample paper and marking scheme are reference documents, not ExamGuru-generated model papers."
+    },
+    {
+      "subjectId": "biology",
+      "subjectName": "Biology",
+      "subjectCode": "044",
+      "academicYear": "2026-27",
+      "sampleQuestionPaperUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Biology-SQP.pdf",
+      "markingSchemeUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Biology-MS.pdf",
+      "sourceIndex": "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html",
+      "format": {
+        "durationMinutes": 180,
+        "totalQuestions": 33,
+        "totalMarks": 70,
+        "marksByQuestion": {
+          "1": 16,
+          "2": 5,
+          "3": 7,
+          "4": 2,
+          "5": 3
+        },
+        "questionFormat": "Section A: 12 MCQ + 4 assertion-reason; B: 5 very-short; C: 7 short; D: 2 case-based; E: 3 long answer."
+      },
+      "referenceType": "official-cbse-sample-paper",
+      "generatedModelPapers": {
+        "target": 25,
+        "created": 0,
+        "status": "not-yet-generated"
+      },
+      "note": "Official CBSE sample paper and marking scheme are reference documents, not ExamGuru-generated model papers."
+    },
+    {
+      "subjectId": "computer-science",
+      "subjectName": "Computer Science",
+      "subjectCode": "083",
+      "academicYear": "2026-27",
+      "sampleQuestionPaperUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-SQP.pdf",
+      "markingSchemeUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/ComputerScience-MS.pdf",
+      "sourceIndex": "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html",
+      "format": {
+        "durationMinutes": 180,
+        "totalQuestions": 37,
+        "totalMarks": 70,
+        "marksByQuestion": {
+          "1": 21,
+          "2": 7,
+          "3": 3,
+          "4": 4,
+          "5": 2
+        },
+        "questionFormat": "Section A: 21 one-mark; B: 7 two-mark; C: 3 three-mark; D: 4 four-mark; E: 2 five-mark. Programming answers use Python."
+      },
+      "referenceType": "official-cbse-sample-paper",
+      "generatedModelPapers": {
+        "target": 25,
+        "created": 0,
+        "status": "not-yet-generated"
+      },
+      "note": "Official CBSE sample paper and marking scheme are reference documents, not ExamGuru-generated model papers."
+    }
+  ],
+  "generationTarget": {
+    "papersPerSubject": 25,
+    "totalPapers": 125,
+    "generatedCount": 0,
+    "releaseGate": "Do not mark a subject complete until its 25 distinct papers pass blueprint, answer-key, marking-scheme, syllabus, and duplicate checks."
+  },
+  "completionStatus": {
+    "officialReferencePapers": 5,
+    "officialReferenceMarkingSchemes": 5,
+    "examguruGeneratedModelPapers": 0,
+    "writtenResponsePools": "not-ready",
+    "reason": "Existing Class XII practice banks contain MCQs only. Full CBSE-pattern papers require approved mixed-format question pools with worked answers and marking points."
+  }
+}

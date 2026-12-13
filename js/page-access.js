@@ -5,6 +5,7 @@
   const page=location.pathname.split("/").filter(Boolean).pop()||"index.html";
   const clatRoute=page==="clat.html"||page==="clat-dashboard.html";
   const class10Route=page==="pyq-library.html";
+  const class12AssessmentRoute=page==="class12-assessment-library.html";
   const signInTarget=clatRoute?"./clat-login.html":"./index.html";
   const isAdminSession=()=>{
     try{
@@ -39,7 +40,7 @@
 
   const previewLanding={"platform_admin":"./admin.html#tab-overview","school_admin":"./institution-operations.html","principal":"./institution-operations.html","hod":"./institution-operations.html","institution_viewer":"./institution-operations.html","teacher":"./teacher-workspace.html","parent":"./parent.html","student":"./dashboard.html"};
   if(previewAdmin){
-    const studentPages=new Set(["dashboard.html","practice.html","learning.html","exam-practice.html","profile.html","pyq-library.html","clat.html","clat-dashboard.html","assigned-test.html","assigned-paper.html","institution-learning.html"]);
+    const studentPages=new Set(["dashboard.html","practice.html","learning.html","exam-practice.html","profile.html","pyq-library.html","class12-assessment-library.html","clat.html","clat-dashboard.html","assigned-test.html","assigned-paper.html","institution-learning.html"]);
     const institutionAdminPages=new Set(["institution-branches.html","institution-academics.html","institution-departments.html","institution-assignments.html","institution-enrolments.html","institution-content.html","institution-competitive-exams.html","user-management.html"]);
     if(page==="parent.html"){
       if(previewRole!=="parent"){location.replace(previewLanding[previewRole]||"./admin.html#tab-overview");return;}
@@ -80,6 +81,7 @@
     window.C10ProfilePreviewMode=true;
     try{window.C10StudentAuth?.logout?.();}catch(_){}
     if(class10Route&&String(classId)!=="10"){location.replace("./dashboard.html");return;}
+    if(class12AssessmentRoute&&String(classId)!=="12"){location.replace("./dashboard.html");return;}
     // The authenticated Platform Admin session authorises this read-only role preview.
     // Do not require a second student login on any student-facing route.
     return;
@@ -119,11 +121,13 @@
   if(!session||typeof session.username!=="string"){location.replace(signInTarget);return;}
   if(session.role==="parent"){location.replace("./parent.html");return;}
   if(class10Route&&String(session.classId||"")!=="10"){location.replace("./dashboard.html");return;}
+  if(class12AssessmentRoute&&String(session.classId||"")!=="12"){location.replace("./dashboard.html");return;}
   if(window.C10StudentAuth&&window.C10StudentAuth.restoreSession){
     window.C10StudentAuth.restoreSession().then(account=>{
       if(!account||account.role!=="student")location.replace(account&&account.role==="parent"?"./parent.html":signInTarget);
       else if(clatRoute&&String(account.classId||"").toUpperCase()!=="CLAT")location.replace("./dashboard.html");
       else if(class10Route&&String(account.classId||"")!=="10")location.replace("./dashboard.html");
+      else if(class12AssessmentRoute&&String(account.classId||"")!=="12")location.replace("./dashboard.html");
     }).catch(()=>location.replace(signInTarget));
   }
 })();

@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "kind": "cbse-class12-pyq-catalog",
+  "classId": "12",
+  "academicSession": "2026-27",
+  "boardExamYear": 2027,
+  "source": "Central Board of Secondary Education (CBSE)",
+  "lastChecked": "2026-12-13",
+  "sourceArchives": {
+    "questionPapers": "https://www.cbse.gov.in/cbsenew/question-paper.html",
+    "markingSchemes": "https://www.cbse.gov.in/cbsenew/marking-scheme.html"
+  },
+  "handling": {
+    "status": "source-indexed",
+    "note": "This catalogue records official CBSE archive package URLs. It does not claim the PDFs have been downloaded, inspected, or copied into the repository.",
+    "localPdfImport": "Pending execution of the approved GitHub Actions importer.",
+    "markingSchemeImport": "Not yet implemented for Class XII; official marking-scheme archive is linked separately."
+  },
+  "subjects": [
+    {
+      "id": "physics",
+      "name": "Physics",
+      "code": "042"
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "code": "043"
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "code": "041"
+    },
+    {
+      "id": "biology",
+      "name": "Biology",
+      "code": "044"
+    },
+    {
+      "id": "computer-science",
+      "name": "Computer Science",
+      "code": "083"
+    }
+  ],
+  "years": [
+    {
+      "year": "2026",
+      "label": "2026",
+      "examTypes": [
+        "Main Board"
+      ]
+    },
+    {
+      "year": "2025",
+      "label": "2025",
+      "examTypes": [
+        "Main Board"
+      ]
+    },
+    {
+      "year": "2024",
+      "label": "2024",
+      "examTypes": [
+        "Main Board"
+      ]
+    },
+    {
+      "year": "2023",
+      "label": "2023",
+      "examTypes": [
+        "Main Board"
+      ]
+    },
+    {
+      "year": "2022",
+      "label": "2022",
+      "examTypes": [
+        "Term II"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "2026-main-board-physics",
+      "year": "2026",
+      "examType": "Main Board",
+      "subjectId": "physics",
+      "subjectName": "Physics",
+      "subjectCode": "042",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Physics.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2025-main-board-physics",
+      "year": "2025",
+      "examType": "Main Board",
+      "subjectId": "physics",
+      "subjectName": "Physics",
+      "subjectCode": "042",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/Physics.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2024-main-board-physics",
+      "year": "2024",
+      "examType": "Main Board",
+      "subjectId": "physics",
+      "subjectName": "Physics",
+      "subjectCode": "042",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/Physics.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2023-main-board-physics",
+      "year": "2023",
+      "examType": "Main Board",
+      "subjectId": "physics",
+      "subjectName": "Physics",
+      "subjectCode": "042",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2023/XII/Physics.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2022-term-ii-physics",
+      "year": "2022",
+      "examType": "Term II",
+      "subjectId": "physics",
+      "subjectName": "Physics",
+      "subjectCode": "042",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2022/XII/Physics.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2026-main-board-chemistry",
+      "year": "2026",
+      "examType": "Main Board",
+      "subjectId": "chemistry",
+      "subjectName": "Chemistry",
+      "subjectCode": "043",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Chemistry.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2025-main-board-chemistry",
+      "year": "2025",
+      "examType": "Main Board",
+      "subjectId": "chemistry",
+      "subjectName": "Chemistry",
+      "subjectCode": "043",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/Chemistry.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2024-main-board-chemistry",
+      "year": "2024",
+      "examType": "Main Board",
+      "subjectId": "chemistry",
+      "subjectName": "Chemistry",
+      "subjectCode": "043",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/Chemistry.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2023-main-board-chemistry",
+      "year": "2023",
+      "examType": "Main Board",
+      "subjectId": "chemistry",
+      "subjectName": "Chemistry",
+      "subjectCode": "043",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2023/XII/Chemistry.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2022-term-ii-chemistry",
+      "year": "2022",
+      "examType": "Term II",
+      "subjectId": "chemistry",
+      "subjectName": "Chemistry",
+      "subjectCode": "043",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2022/XII/Chemistry.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2026-main-board-mathematics",
+      "year": "2026",
+      "examType": "Main Board",
+      "subjectId": "mathematics",
+      "subjectName": "Mathematics",
+      "subjectCode": "041",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Mathematics.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2025-main-board-mathematics",
+      "year": "2025",
+      "examType": "Main Board",
+      "subjectId": "mathematics",
+      "subjectName": "Mathematics",
+      "subjectCode": "041",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/Mathematics.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2024-main-board-mathematics",
+      "year": "2024",
+      "examType": "Main Board",
+      "subjectId": "mathematics",
+      "subjectName": "Mathematics",
+      "subjectCode": "041",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/Mathematics.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2023-main-board-mathematics",
+      "year": "2023",
+      "examType": "Main Board",
+      "subjectId": "mathematics",
+      "subjectName": "Mathematics",
+      "subjectCode": "041",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2023/XII/Mathematics.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2022-term-ii-mathematics",
+      "year": "2022",
+      "examType": "Term II",
+      "subjectId": "mathematics",
+      "subjectName": "Mathematics",
+      "subjectCode": "041",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2022/XII/Mathematics.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2026-main-board-biology",
+      "year": "2026",
+      "examType": "Main Board",
+      "subjectId": "biology",
+      "subjectName": "Biology",
+      "subjectCode": "044",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Biology.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2025-main-board-biology",
+      "year": "2025",
+      "examType": "Main Board",
+      "subjectId": "biology",
+      "subjectName": "Biology",
+      "subjectCode": "044",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/Biology.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2024-main-board-biology",
+      "year": "2024",
+      "examType": "Main Board",
+      "subjectId": "biology",
+      "subjectName": "Biology",
+      "subjectCode": "044",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/Biology.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2023-main-board-biology",
+      "year": "2023",
+      "examType": "Main Board",
+      "subjectId": "biology",
+      "subjectName": "Biology",
+      "subjectCode": "044",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2023/XII/Biology.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2022-term-ii-biology",
+      "year": "2022",
+      "examType": "Term II",
+      "subjectId": "biology",
+      "subjectName": "Biology",
+      "subjectCode": "044",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2022/XII/Biology.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2026-main-board-computer-science",
+      "year": "2026",
+      "examType": "Main Board",
+      "subjectId": "computer-science",
+      "subjectName": "Computer Science",
+      "subjectCode": "083",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2026/XII/Computer_Science.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2025-main-board-computer-science",
+      "year": "2025",
+      "examType": "Main Board",
+      "subjectId": "computer-science",
+      "subjectName": "Computer Science",
+      "subjectCode": "083",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2025/XII/91_COMPUTER_SCIENCE.pdf",
+      "paperFormat": "PDF",
+      "sourceAuthority": "CBSE",
+      "importStatus": "direct-pdf-source-not-yet-imported",
+      "importNote": "CBSE's 2025 Computer Science Class XII archive entry is a direct PDF, not a ZIP. The ZIP-only importer does not currently include this file."
+    },
+    {
+      "id": "2024-main-board-computer-science",
+      "year": "2024",
+      "examType": "Main Board",
+      "subjectId": "computer-science",
+      "subjectName": "Computer Science",
+      "subjectCode": "083",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2024/XII/Computer_Science.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2023-main-board-computer-science",
+      "year": "2023",
+      "examType": "Main Board",
+      "subjectId": "computer-science",
+      "subjectName": "Computer Science",
+      "subjectCode": "083",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2023/XII/Computer_Science.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    },
+    {
+      "id": "2022-term-ii-computer-science",
+      "year": "2022",
+      "examType": "Term II",
+      "subjectId": "computer-science",
+      "subjectName": "Computer Science",
+      "subjectCode": "083",
+      "paperUrl": "https://www.cbse.gov.in/cbsenew/question-paper/2022/XII/Computer_Science.zip",
+      "paperFormat": "ZIP",
+      "sourceAuthority": "CBSE",
+      "importStatus": "source-linked-not-yet-imported",
+      "importNote": "Official subject archive link; PDF members still require importer download and repository preflight."
+    }
+  ]
+}
