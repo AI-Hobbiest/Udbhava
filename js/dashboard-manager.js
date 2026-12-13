@@ -142,6 +142,8 @@
       try{student=JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null");}catch(_){}
     }
     const classId=String(student&&student.classId||"10");
+    const class12PyqLaunch=$("class12PyqLaunch");
+    if(class12PyqLaunch){class12PyqLaunch.hidden=classId!=="12";class12PyqLaunch.style.display=classId==="12"?"":"none";}
     try{
       const response=await fetch("./data/classes.json",{cache:"no-store"});
       if(!response.ok)throw new Error("Class catalogue unavailable");
