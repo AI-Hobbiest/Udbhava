@@ -48,7 +48,7 @@ for(const [file,subject] of [["class-12-physics.json","physics"],["class-12-chem
   assert.ok(read("js/profile-manager.js").includes('id:"'+file.replace(".json","")+'"'),"Profile history must register "+subject);
 }
 assert.ok(read("js/quiz-engine.js").includes('"12":["physics","chemistry","mathematics","biology","computer-science"]'));
-assert.ok(read("js/dashboard-manager.js").includes('classId==="12" ? ["physics","chemistry","mathematics","biology","computer-science"]'));
+assert.ok(read("js/dashboard-manager.js").includes("return activeSubjects.map(subject=>") && read("js/dashboard-manager.js").includes("subjectTitle:subject.label") && class12.subjects.every(subject=>read("js/student-subject-catalog.js").includes(subject)), "Class 12 dashboard analytics uses the enabled-subject catalogue rather than a separate static list.");
 assert.ok(read("js/profile-model.js").includes('banksByClass["12"]'));
 
 console.log("Stage A integration passed: SOF analytics/reporting, class-specific backups, chapter attribution, Class 3 English, Admin SOF banks and Parent sign-in.");
