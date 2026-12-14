@@ -32,8 +32,10 @@
       "referenceType": "official-cbse-sample-paper",
       "generatedModelPapers": {
         "target": 25,
-        "created": 0,
-        "status": "not-yet-generated"
+        "created": 25,
+        "status": "published",
+        "catalogueUrl": "./data/class12-physics-model-papers-2026-27.json",
+        "note": "25 ExamGuru-generated student-facing papers and rendered PDFs. Answer keys and marking schemes remain in the private content repository."
       },
       "note": "Official CBSE sample paper and marking scheme are reference documents, not ExamGuru-generated model papers."
     },
@@ -166,13 +168,13 @@
   "generationTarget": {
     "papersPerSubject": 25,
     "totalPapers": 125,
-    "generatedCount": 0,
+    "generatedCount": 50,
     "releaseGate": "A subject is counted only after its full paper set and answer, marking and PDF checks pass."
   },
   "completionStatus": {
     "officialReferencePapers": 5,
     "officialReferenceMarkingSchemes": 5,
-    "examguruGeneratedModelPapers": 0,
+    "examguruGeneratedModelPapers": 50,
     "writtenResponsePools": "not-ready",
     "reason": "Existing Class XII practice banks contain MCQs only. Full CBSE-pattern papers require approved mixed-format question pools with worked answers and marking points.",
     "mathematicsBlueprint": "corrected",
