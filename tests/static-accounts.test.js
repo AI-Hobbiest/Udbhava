@@ -78,7 +78,8 @@ assert.ok(!loginPage.includes("Temporary MVP admin sign-in only"), "admin-only w
 assert.equal(family.kind, "c10-family-access");
 assert.ok(Array.isArray(family.parents) && Array.isArray(family.parentStudentLinks));
 assert.ok(adminTool.includes("passwordHash: await hashPassword(password, salt)"));
-assert.ok(adminTool.includes("validUntil") && adminTool.includes("updateStudentValidity"), "actual account creation and renewal must carry validity dates");\nassert.ok(admin.includes('id="staticAccountExpiry"') && admin.includes('id="manageStaticAccountExpiry"') && admin.includes('id="updateStaticAccountExpiryBtn"'), "Admin UI must collect and renew actual account validity");
+assert.ok(adminTool.includes("validUntil") && adminTool.includes("updateStudentValidity"), "actual account creation and renewal must carry validity dates");
+assert.ok(admin.includes('id="staticAccountExpiry"') && admin.includes('id="manageStaticAccountExpiry"') && admin.includes('id="updateStaticAccountExpiryBtn"'), "Admin UI must collect and renew actual account validity");
 assert.ok(adminTool.includes('anchor.download = "student-accounts.json"'));
 assert.ok(profile.includes('./js/student-auth.js'));
 assert.ok(!profile.includes('./js/api-config.js') && !profile.includes('./js/api-client.js'));
