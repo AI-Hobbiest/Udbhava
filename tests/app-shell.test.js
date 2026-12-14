@@ -140,6 +140,7 @@ assert.ok(nav.includes('href:"./profile.html#history"'));
 assert.ok(nav.includes('href:"./profile.html#backup"')&&nav.includes('group:"My Account"'));
 assert.ok(nav.includes('href:"./study.html"'),"student navigation exposes the Study Library");
 assert.ok(nav.includes('href:"./learning.html"'),"student navigation exposes the Learning Hub");
+assert.ok(['Institution content','Career development','My institution hub'].every(label=>new RegExp('label:"'+label+'"[^\\n]*institutionOnly:true').test(nav))&&nav.includes('if(item.institutionOnly&&!auth.institutionId)return false;'),"Institution-linked student links are hidden from direct student accounts without an institution membership");
 assert.ok(nav.includes("subjectConfig.items.map")&&nav.includes('group:"MCQ Practice"')&&nav.includes("subject:item.id"),"student subject navigation is generated from the authenticated class content catalogue");
 assert.ok(homepage.includes('id="studentLoginForm"'),"landing page is the student login screen");
 assert.ok(homepage.includes("JP Ganathe"),"the general ExamGuru login retains its original attribution");
