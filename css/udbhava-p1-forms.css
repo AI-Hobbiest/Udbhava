@@ -10,7 +10,8 @@
   --ud-form-dark-placeholder:#B8BDCD;
   --ud-form-dark-border:#626A82;
 }
-body.c10-shell-ready :is(.field,.admin-field,.io-wrap .field,.expansion-form label,.people-form .field,.login-field) > label,
+body.c10-shell-ready :is(.field,.admin-field,.io-wrap .field,.people-form .field,.login-field) > label,
+body.c10-shell-ready .expansion-form label,
 body.udbhava-admin-page :is(.admin-field,.field) > label{
   color:var(--ud-form-label)!important;
   font-weight:700!important;
