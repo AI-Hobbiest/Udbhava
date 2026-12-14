@@ -12,6 +12,7 @@ const adminSignature=fs.readFileSync("css/udbhava-signature-admin.css","utf8");
 const dashboardSignature=fs.readFileSync("css/udbhava-signature-dashboard.css","utf8");
 const canonicalSignature=fs.readFileSync("css/udbhava-signature-system.css","utf8");
 const nav=fs.readFileSync("js/app-shell.js","utf8");
+const studentSubjectCatalog=fs.readFileSync("js/student-subject-catalog.js","utf8");
 const teacherWorkspace=fs.readFileSync("js/teacher-workspace.js","utf8");
 const adminManager=fs.readFileSync("js/admin-manager.js","utf8");
 const institutionPage=fs.readFileSync("institution-operations.html","utf8");
@@ -118,7 +119,7 @@ assert.ok(examPracticeScript.includes("return restored&&restored.role===\"studen
 
 assert.ok(!nav.includes("36 starter MCQs · 12 chapters"),"student navigation does not disclose Class 6 bank inventory");
 const dashboardManager=fs.readFileSync("js/dashboard-manager.js","utf8");
-assert.ok(dashboardManager.includes("const mcqCount=bank.reduce")&&dashboardManager.includes('meta.textContent=mcqCount.toLocaleString()+" MCQs available"'),"student dashboard shows the MCQ-only count for every published subject");
+assert.ok(studentSubjectCatalog.includes("const questionCount = bank.reduce")&&dashboardManager.includes('subject.questionCount.toLocaleString()+" MCQs available"'),"student dashboard shows the MCQ-only count for each content-verified activated subject");
 assert.ok(!dashboardManager.includes("typeCounts")&&!dashboardManager.includes("Assertion–Reason"),"student dashboard never exposes non-MCQ question-bank inventory");
 assert.ok(!dashboardManager.includes('toLocaleString()+" MCQs · "+bank.length+" chapter sets"'),
   "student dashboard never displays question-bank inventory");
@@ -139,7 +140,7 @@ assert.ok(nav.includes('href:"./profile.html#history"'));
 assert.ok(nav.includes('href:"./profile.html#backup"')&&nav.includes('group:"My Account"'));
 assert.ok(nav.includes('href:"./study.html"'),"student navigation exposes the Study Library");
 assert.ok(nav.includes('href:"./learning.html"'),"student navigation exposes the Learning Hub");
-assert.ok(nav.includes('href:"./practice.html?subject=science"')&&nav.includes('group:"MCQ Practice"'),"Science menu opens the shared engine from the Subjects submenu");
+assert.ok(nav.includes("subjectConfig.items.map")&&nav.includes('group:"MCQ Practice"')&&nav.includes("subject:item.id"),"student subject navigation is generated from the authenticated class content catalogue");
 assert.ok(homepage.includes('id="studentLoginForm"'),"landing page is the student login screen");
 assert.ok(homepage.includes("JP Ganathe"),"the general ExamGuru login retains its original attribution");
 assert.ok(clatLogin.includes("AI-Enthusiast")&&!/JP Ganathe|Conceptualised by/i.test(clatLogin),"the dedicated CLAT login uses only AI-Enthusiast attribution");
@@ -155,7 +156,7 @@ assert.ok(pageAccess.includes('const clatRoute=page==="clat.html"||page==="clat-
 assert.ok(homepage.includes('id="adminLoginForm"'),"landing page offers the temporary admin username/password form");
 assert.ok(homepage.includes('login-page.js'),"landing page loads the login flow");
 assert.ok(homepage.includes('Sign in as administrator'),"admin sign-in has a clear submit action");
-assert.ok(dashboard.includes('id="subjects"')&&dashboard.includes('practice.html?subject=science'),"dashboard contains subject launch cards");
+assert.ok(dashboard.includes('id="subjects"')&&dashboard.includes('id="subjectLaunchCards"')&&dashboard.includes("student-subject-catalog.js")&&dashboardManager.includes("C10StudentSubjectCatalog.load"),"dashboard builds subject launch cards dynamically from the activated subject catalogue");
 assert.ok(nav.includes("aria-expanded")&&nav.includes("c10-nav-group-trigger")&&nav.includes("c10-nav-submenu"),"sidebar groups use accessible expandable submenu controls");
 assert.ok(nav.includes('event.key==="Escape"'));
 assert.ok(nav.includes('const file=last.includes(".")?last:"index.html"'),"GitHub Pages project root resolves as index");
