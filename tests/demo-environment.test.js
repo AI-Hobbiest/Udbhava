@@ -106,6 +106,18 @@ assert.ok(demoPage.includes("same username, institution, branch and student clas
 const api=window.ExamGuruDemoEnvironment;
 assert.ok(api,"Demo environment service is registered");
 assert.equal(api.isPlatformAdmin(),true,"synthetic public demo administrator is recognized as Platform Admin");
+state.institutions.push({institutionId:"INST-LOCAL-OLD-DEMO-01",name:"Old Academy · Demo",institutionType:"school",status:"active"});
+state.users.push({userId:"USR-OLD-DEMO-PRINCIPAL",username:"demo.principal.old@examguru.demo",displayName:"Old Demo Principal",status:"active",roles:[{role:"principal",institutionId:"INST-LOCAL-OLD-DEMO-01",membershipId:"OLD-MEMBERSHIP"}]});
+institutionData["INST-LOCAL-OLD-DEMO-01"]={branches:[],classes:[],departments:[]};
+const orphanRows=api.orphanDemoInstitutions();
+assert.equal(orphanRows.length,1,"only clearly marked local demo institutions with demo-only accounts are eligible for orphan cleanup");
+assert.equal(orphanRows[0].principalCount,1);
+assert.equal(api.cleanupOrphanDemoInstitutions(["INST-LOCAL-OLD-DEMO-01"]).principals,1,"orphan cleanup reports the Principal account removed");
+assert.equal(state.institutions.some(x=>x.institutionId==="INST-LOCAL-OLD-DEMO-01"),false,"verified orphan demo institution is removed");
+assert.equal(state.users.some(x=>x.userId==="USR-OLD-DEMO-PRINCIPAL"),false,"orphan demo Principal account is removed");
+assert.equal(state.institutions.some(x=>x.institutionId==="INST-CLIENT-01"),true,"real client institution is protected during orphan cleanup");
+assert.equal(state.users.some(x=>x.userId==="USR-CLIENT-01"),true,"real client account is protected during orphan cleanup");
+
 assert.ok(shell.includes('admin.username==="demo.admin"&&admin.demoAccount===true'),"shared shell recognizes the synthetic demo administrator");
 assert.ok(iamSource.includes('session.username==="demo.admin"&&session.demoAccount===true'),"IAM lifecycle accepts only the marked synthetic demo administrator");
 assert.ok(dataSource.includes('session.username==="demo.admin"&&session.demoAccount===true'),"academic-data cleanup accepts the marked synthetic demo administrator");
