@@ -1,0 +1,14 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const root=path.join(__dirname,"..");
+const operations=fs.readFileSync(path.join(root,"css/institution-operations.css"),"utf8");
+const expansion=fs.readFileSync(path.join(root,"css/institution-expansion.css"),"utf8");
+const page=fs.readFileSync(path.join(root,"user-management.html"),"utf8");
+assert.match(page,/<div id="iamStudentNewFields" class="grid">/);
+assert.match(operations,/#iamStudentNewFields\\{grid-column:1\\/-1;display:grid;grid-template-columns:repeat\\(2,minmax\\(0,1fr\\)\\)/);
+assert.match(operations,/@media\\(max-width:700px\\)\\{#iamStudentNewFields\\{grid-template-columns:minmax\\(0,1fr\\)/);
+assert.match(expansion,/\\.expansion-form input,\\.expansion-form select,\\.expansion-form textarea[^\\{]*\\{[^}]*width:100%[^}]*box-sizing:border-box/);
+assert.match(expansion,/\\.expansion-form\\{[^}]*box-sizing:border-box/);
+console.log("Institution P0 form layout regression checks passed.");

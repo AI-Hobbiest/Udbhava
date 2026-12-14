@@ -14,9 +14,9 @@
 .expansion-section-head p:not(.expansion-kicker){max-width:740px;margin:0;color:var(--udbhava-muted,#62677b);line-height:1.55}
 .expansion-text-link{flex:none;color:var(--udbhava-accent,#4265bd);font-weight:750;text-decoration:none}
 .expansion-text-link:hover{text-decoration:underline}
-.expansion-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 20px;padding:16px;border-radius:16px;background:var(--udbhava-surface-soft,#f7f8fb);border:1px solid var(--udbhava-border,#e0e2e8)}
-.expansion-form label,.expansion-inline-field{display:flex;min-width:0;flex-direction:column;gap:6px;color:var(--udbhava-ink,#25263b);font-size:.86rem;font-weight:700}
-.expansion-form input,.expansion-form select,.expansion-form textarea,.expansion-inline-field select,.attendance-row select{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--udbhava-border-strong,#cfd3df);border-radius:10px;background:var(--udbhava-surface,#fff);color:var(--udbhava-ink,#25263b);font:inherit;font-size:.92rem}
+.expansion-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 20px;padding:16px;border-radius:16px;background:var(--udbhava-surface-soft,#f7f8fb);border:1px solid var(--udbhava-border,#e0e2e8);min-width:0;box-sizing:border-box}
+.expansion-form label,.expansion-inline-field{display:flex;min-width:0;flex-direction:column;gap:6px;color:var(--udbhava-ink,#25263b);font-size:.86rem;font-weight:700;box-sizing:border-box}
+.expansion-form input,.expansion-form select,.expansion-form textarea,.expansion-inline-field select,.attendance-row select{display:block;width:100%;max-width:100%;min-width:0;min-height:42px;padding:10px 12px;border:1px solid var(--udbhava-border-strong,#cfd3df);border-radius:10px;background:var(--udbhava-surface,#fff);color:var(--udbhava-ink,#25263b);font:inherit;font-size:.92rem;box-sizing:border-box}
 .expansion-form textarea{resize:vertical}
 .expansion-form input:focus-visible,.expansion-form select:focus-visible,.expansion-form textarea:focus-visible,.expansion-button:focus-visible,.expansion-text-link:focus-visible{outline:3px solid var(--udbhava-focus,#90b6ff);outline-offset:2px}
 .expansion-wide{grid-column:1/-1}

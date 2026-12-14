@@ -26,6 +26,10 @@ body{margin:0;background:var(--ss-page,#f7f6fc);color:var(--io-ink);font:15px/1.
 .io-panel-heading p{margin:5px 0 0;color:var(--io-muted);font-size:.84rem;line-height:1.5}
 .io-wrap .muted{color:var(--io-muted)}
 .io-wrap .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:15px 17px;min-width:0}
+/* Student enrolment contains a nested grid; let it span the parent row and own its two-column layout. */
+#iamStudentNewFields{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 17px;min-width:0}
+#iamStudentNewFields>.field{min-width:0}
+@media(max-width:700px){#iamStudentNewFields{grid-template-columns:minmax(0,1fr);gap:13px}}
 .io-wrap .field{display:grid;gap:7px;margin:0;min-width:0;align-content:start}
 .io-wrap .field label{color:#403a5f;font-size:.79rem;font-weight:800;line-height:1.35}
 .io-wrap .field input,.io-wrap .field select,.io-wrap .field textarea{
