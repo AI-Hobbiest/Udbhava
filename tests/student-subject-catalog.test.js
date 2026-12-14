@@ -64,7 +64,7 @@ assert.ok(dashboard.includes('id="subjectLaunchCards"') && dashboard.includes("s
   "Dashboard loads the shared subject catalogue before it builds launch cards.");
 assert.ok(!dashboard.includes('data-subject-id="science"') && !dashboard.includes('data-subject-id="physics"'),
   "Dashboard no longer hard-codes a mixed, cross-class subject list.");
-assert.ok(dashboardManager.includes("C10StudentSubjectCatalog.load(classId)") &&
+assert.ok(dashboardManager.includes("C10StudentSubjectCatalog") && dashboardManager.includes("catalogue.load(classId)") &&
   dashboardManager.includes("subject.questionCount.toLocaleString()"),
   "Dashboard cards are built from the verified subject catalogue and show MCQ counts.");
 assert.ok(appShell.includes("await loadStudentSubjectCatalog()") && appShell.includes("subjectConfig.items.map") &&
