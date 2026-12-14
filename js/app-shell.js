@@ -655,7 +655,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
           const after=firstStudent<0?[]:visibleWorkspaceOptions.slice(firstStudent).filter(item=>!item.key.startsWith("student@"));
           const uniqueWorkspaces=new Map();
           [...before,...studentOptions,...after].forEach(item=>{
-            const identity=item.institutionRole+"@"+(item.institutionId||"");
+            const identity=item.institutionRole==="student"?"student@"+(item.institutionId||"")+":"+(item.contentClassId||item.classId||"") : item.institutionRole+"@"+(item.institutionId||"");
             if(item.institutionRole&&item.institutionId&&uniqueWorkspaces.has(identity)){
               const existing=uniqueWorkspaces.get(identity);
               if(item.demoUserId&&!existing.demoUserId)uniqueWorkspaces.set(identity,item);
