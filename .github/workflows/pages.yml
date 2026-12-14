@@ -891,6 +891,9 @@ jobs:
         with:
           path: _site
           name: github-pages-${{ github.run_attempt }}
+      - name: Wait for GitHub Pages artifact visibility
+        if: github.event_name != 'pull_request'
+        run: sleep 10
       - name: Deploy production site
         if: github.event_name != 'pull_request'
         id: deployment
