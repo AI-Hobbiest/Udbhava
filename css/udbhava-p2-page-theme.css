@@ -1,0 +1,106 @@
+/* P2 shared page-theme reconciliation.
+   Loaded after route-specific signature skins so light/dark tokens remain authoritative.
+   Presentation-only: no page behaviour, permissions, or data flows are changed. */
+body.eg-theme-dark .learning-header,
+body.eg-theme-dark .learning-panel,
+body.eg-theme-dark .learning-stat,
+body.eg-theme-dark .learning-card,
+body.eg-theme-dark .learning-recommendation,
+body.eg-theme-dark .learning-option,
+body.eg-theme-dark .learning-empty{
+  background:var(--ud-paper,#282e40)!important;color:var(--ud-ink,#f0edf7)!important;
+  border-color:var(--ud-line,#50566a)!important;
+}
+body.eg-theme-dark .learning-header{background:linear-gradient(115deg,#303649,#2d3d3b)!important}
+body.eg-theme-dark .learning-header h1,
+body.eg-theme-dark .learning-panel h2,
+body.eg-theme-dark .learning-question,
+body.eg-theme-dark .learning-recommendation strong,
+body.eg-theme-dark .topic-title{color:var(--ud-ink,#f0edf7)!important}
+body.eg-theme-dark .learning-header p,
+body.eg-theme-dark .learning-help,
+body.eg-theme-dark .learning-meta,
+body.eg-theme-dark .learning-explanation,
+body.eg-theme-dark .learning-stat span,
+body.eg-theme-dark .learning-recommendation p,
+body.eg-theme-dark .topic-subtitle,
+body.eg-theme-dark .learning-footer{color:var(--ud-muted,#c2c3d1)!important}
+body.eg-theme-dark .learning-filters select,
+body.eg-theme-dark .learning-actions a,
+body.eg-theme-dark .learning-actions button{
+  background:#343b50!important;color:#eee9ff!important;border-color:#555d74!important;
+}
+body.eg-theme-dark .learning-option.correct{background:#294438!important;color:#d8efdf!important}
+body.eg-theme-dark .learning-badge{background:#3c3b5d!important;color:#e7e2ff!important}
+body.eg-theme-dark .learning-badge.warning{background:#4b402b!important;color:#f3dfb6!important}
+body.eg-theme-dark .learning-badge.good{background:#294438!important;color:#d8efdf!important}
+body.eg-theme-dark .topic-meter{background:#454c62!important}
+body.eg-theme-dark .topic-row{border-color:#50566a!important}
+body.eg-theme-dark .learning-stat strong,
+body.eg-theme-dark .topic-percent{color:#d0c8f4!important}
+
+/* Campus workspace: route-level hard-coded paper surfaces must follow the selected theme. */
+body.eg-theme-dark.c10-shell-ready .io-wrap .panel,
+body.eg-theme-dark.c10-shell-ready .io-wrap .item,
+body.eg-theme-dark.c10-shell-ready .io-dash-role,
+body.eg-theme-dark.c10-shell-ready .io-dash-metric{
+  background:#282e40!important;color:#f0edf7!important;border-color:#50566a!important;
+}
+body.eg-theme-dark.c10-shell-ready .io-wrap .field :is(input,select,textarea),
+body.eg-theme-dark.c10-shell-ready .io-hero .field :is(input,select,textarea){
+  background:#343b50!important;color:#f0edf7!important;border-color:#555d74!important;
+}
+body.eg-theme-dark.c10-shell-ready .io-wrap .field label,
+body.eg-theme-dark.c10-shell-ready .io-panel-heading h2,
+body.eg-theme-dark.c10-shell-ready .io-wrap .panel>h2,
+body.eg-theme-dark.c10-shell-ready .io-dash-title-row h1,
+body.eg-theme-dark.c10-shell-ready .io-dash-section-heading h2{color:#f0edf7!important}
+body.eg-theme-dark.c10-shell-ready .io-wrap .muted,
+body.eg-theme-dark.c10-shell-ready .io-inline-note,
+body.eg-theme-dark.c10-shell-ready .io-panel-heading p,
+body.eg-theme-dark.c10-shell-ready .io-dash-subtitle{color:#c2c3d1!important}
+body.eg-theme-dark.c10-shell-ready .io-wrap .status{background:#294438!important;color:#d8efdf!important;border-color:#52695d!important}
+body.eg-theme-dark.c10-shell-ready .io-wrap .status.error{background:#4a3037!important;color:#ffe3e3!important;border-color:#79515a!important}
+
+/* Studio/Admin route skins: normalize common panel, table and form controls in dark mode. */
+body.eg-theme-dark.udbhava-studio-page .admin-panel,
+body.eg-theme-dark.udbhava-studio-page .admin-bank-selection,
+body.eg-theme-dark.udbhava-studio-page .admin-feature,
+body.eg-theme-dark.udbhava-studio-page .department-tools,
+body.eg-theme-dark.udbhava-studio-page .admin-list-item,
+body.eg-theme-dark.udbhava-studio-page .admin-image-row,
+body.eg-theme-dark.udbhava-studio-page .cbse-review-source,
+body.eg-theme-dark.udbhava-studio-page .cbse-review-editor{
+  background:#282e40!important;color:#f0edf7!important;border-color:#50566a!important;
+}
+body.eg-theme-dark.udbhava-studio-page .admin-field :is(input,select,textarea),
+body.eg-theme-dark.udbhava-studio-page .admin-control{
+  background:#343b50!important;color:#f0edf7!important;border-color:#555d74!important;
+}
+body.eg-theme-dark.udbhava-studio-page .admin-field label,
+body.eg-theme-dark.udbhava-studio-page .admin-panel h2,
+body.eg-theme-dark.udbhava-studio-page .admin-panel h3{color:#f0edf7!important}
+body.eg-theme-dark.udbhava-studio-page .admin-panel .admin-muted,
+body.eg-theme-dark.udbhava-studio-page .admin-panel .admin-inline-help,
+body.eg-theme-dark.udbhava-studio-page .admin-panel .admin-footnote{color:#c2c3d1!important}
+body.eg-theme-dark.udbhava-studio-page .admin-table th{background:#343b50!important;color:#eee9ff!important;border-color:#50566a!important}
+body.eg-theme-dark.udbhava-studio-page .admin-table td{background:#282e40!important;color:#e7e5ef!important;border-color:#50566a!important}
+body.eg-theme-dark.udbhava-admin-page .admin-panel,
+body.eg-theme-dark.udbhava-admin-page .admin-wrap .admin-card,
+body.eg-theme-dark.udbhava-admin-page .admin-wrap .admin-section{
+  background:#282e40!important;color:#f0edf7!important;border-color:#50566a!important;
+}
+body.eg-theme-dark.udbhava-admin-page .admin-hero{background:linear-gradient(118deg,#303649,#2d3d3b)!important;border-color:#50566a!important}
+body.eg-theme-dark.udbhava-admin-page .admin-hero h1,
+body.eg-theme-dark.udbhava-admin-page .admin-panel h2{color:#f0edf7!important}
+body.eg-theme-dark.udbhava-admin-page .admin-hero p,
+body.eg-theme-dark.udbhava-admin-page .admin-panel .admin-muted{color:#c2c3d1!important}
+
+/* Keep page-level inputs within their grid track even when local styles set intrinsic widths. */
+body.c10-shell-ready :is(.learning-filters,.io-wrap,.admin-wrap,.admin-panel,.admin-form-grid,.admin-field,.field){min-width:0}
+body.c10-shell-ready :is(.learning-filters select,.io-wrap .field :is(input,select,textarea),.admin-field :is(input,select,textarea),.admin-control){max-width:100%;box-sizing:border-box}
+@media(max-width:640px){
+  body.c10-shell-ready .io-wrap .grid,
+  body.c10-shell-ready .admin-form-grid{grid-template-columns:minmax(0,1fr)!important}
+  body.c10-shell-ready .learning-filters>*{min-width:0;max-width:100%}
+}
