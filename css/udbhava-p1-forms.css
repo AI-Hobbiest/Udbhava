@@ -1,0 +1,117 @@
+/* Udbhava P1 — accessible theme contrast and consistent form geometry.
+   Presentation-only: no identity, permissions, data or workflow changes. */
+:root{
+  --ud-form-label:#45465F;
+  --ud-form-placeholder:#68647A;
+  --ud-form-border:#C9C8D2;
+  --ud-form-focus:#59648F;
+  --ud-form-help:#5E6074;
+  --ud-form-dark-label:#E7E8F1;
+  --ud-form-dark-placeholder:#B8BDCD;
+  --ud-form-dark-border:#626A82;
+}
+body.c10-shell-ready :is(.field,.admin-field,.io-wrap .field,.expansion-form label,.people-form .field,.login-field) > label,
+body.udbhava-admin-page :is(.admin-field,.field) > label{
+  color:var(--ud-form-label)!important;
+  font-weight:700!important;
+  line-height:1.4!important;
+}
+body.c10-shell-ready :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.admin-control),
+body.udbhava-admin-page :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.admin-control){
+  box-sizing:border-box!important;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  color:var(--ud-ink,#2D304F)!important;
+  background:var(--ud-paper,#FFFFFF)!important;
+  border:1px solid var(--ud-form-border)!important;
+  font:inherit;
+  line-height:1.4;
+}
+body.c10-shell-ready :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.admin-control)::placeholder,
+body.udbhava-admin-page :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,.admin-control)::placeholder{
+  color:var(--ud-form-placeholder)!important;
+  opacity:1!important;
+}
+body.c10-shell-ready :is(input,select,textarea,.admin-control):focus,
+body.udbhava-admin-page :is(input,select,textarea,.admin-control):focus{
+  outline:3px solid rgba(89,100,143,.22)!important;
+  outline-offset:1px;
+  border-color:var(--ud-form-focus)!important;
+  box-shadow:0 0 0 2px rgba(89,100,143,.12)!important;
+}
+body.c10-shell-ready :is(.field,.admin-field,.io-wrap .field,.expansion-form label,.people-form .field) small,
+body.c10-shell-ready :is(.admin-inline-help,.io-inline-note,.expansion-hint,.help-text,.field-help),
+body.udbhava-admin-page :is(.admin-inline-help,.admin-muted,.field-help){
+  color:var(--ud-form-help)!important;
+}
+body.c10-shell-ready :is(.io-wrap .grid,.admin-form-grid,.admin-bank-selection,.people-form-grid,.expansion-form){
+  min-width:0;
+}
+body.c10-shell-ready :is(.io-wrap .grid,.admin-form-grid,.people-form-grid,.expansion-form) > *{
+  min-width:0;
+  box-sizing:border-box;
+}
+body.c10-shell-ready :is(.io-wrap .field,.admin-field,.people-form .field,.expansion-form label){
+  min-width:0;
+  max-width:100%;
+}
+body.c10-shell-ready :is(.io-wrap .field input,.io-wrap .field select,.io-wrap .field textarea,.admin-field input,.admin-field select,.admin-field textarea,.people-form input,.people-form select,.people-form textarea,.expansion-form input,.expansion-form select,.expansion-form textarea){
+  min-width:0;
+  max-width:100%;
+}
+body.c10-shell-ready :is(.io-wrap input[type=checkbox],.io-wrap input[type=radio],.admin-field input[type=checkbox],.admin-field input[type=radio],.people-form input[type=checkbox],.people-form input[type=radio]){
+  width:auto;
+  min-width:0;
+  accent-color:var(--ud-primary,#3C416F);
+}
+body.c10-shell-ready :is(.io-wrap .field input[type=file],.admin-field input[type=file]){
+  padding:8px!important;
+  overflow:hidden;
+}
+body.c10-shell-ready :is(.io-wrap .status,.admin-status,[role=status]){
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+body.c10-shell-ready :is(.io-wrap .status:not(.error),.admin-status:not(.error),[role=status].success){
+  color:#245B3C!important;
+}
+body.c10-shell-ready :is(.io-wrap .status.error,.admin-status.error,[role=status].error){
+  color:#8C3038!important;
+}
+body.c10-shell-ready :is(.io-wrap .notice,.admin-notice,.notice,.hint){
+  color:#624814!important;
+}
+body.eg-theme-dark.c10-shell-ready :is(.field,.admin-field,.io-wrap .field,.expansion-form label,.people-form .field,.login-field) > label,
+body.eg-theme-dark.udbhava-admin-page :is(.admin-field,.field) > label{
+  color:var(--ud-form-dark-label)!important;
+}
+body.eg-theme-dark.c10-shell-ready :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.admin-control),
+body.eg-theme-dark.udbhava-admin-page :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.admin-control){
+  color:#F0F1F7!important;
+  background:#343B50!important;
+  border-color:var(--ud-form-dark-border)!important;
+}
+body.eg-theme-dark.c10-shell-ready :is(input,textarea,.admin-control)::placeholder,
+body.eg-theme-dark.udbhava-admin-page :is(input,textarea,.admin-control)::placeholder{
+  color:var(--ud-form-dark-placeholder)!important;
+  opacity:1!important;
+}
+body.eg-theme-dark.c10-shell-ready :is(.admin-inline-help,.io-inline-note,.expansion-hint,.help-text,.field-help,.io-wrap .field small),
+body.eg-theme-dark.udbhava-admin-page :is(.admin-inline-help,.admin-muted,.field-help){
+  color:#C4C8D6!important;
+}
+body.eg-theme-dark.c10-shell-ready :is(.io-wrap .status:not(.error),.admin-status:not(.error),[role=status].success){
+  color:#D7F0DF!important;
+}
+body.eg-theme-dark.c10-shell-ready :is(.io-wrap .status.error,.admin-status.error,[role=status].error){
+  color:#FFDADD!important;
+}
+body.eg-theme-dark.c10-shell-ready :is(.io-wrap .notice,.admin-notice,.notice,.hint){
+  color:#F3E4BE!important;
+}
+@media(max-width:700px){
+  body.c10-shell-ready :is(.io-wrap .grid,.admin-form-grid,.people-form-grid,.expansion-form){
+    grid-template-columns:minmax(0,1fr);
+  }
+}
