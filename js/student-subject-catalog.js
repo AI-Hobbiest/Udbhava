@@ -36,24 +36,28 @@
 
       const uniqueIds = [...new Set(row.subjects.map(value => String(value || "").trim()).filter(Boolean))];
       const resolved = await Promise.all(uniqueIds.map(async subjectId => {
-        const meta = META[subjectId];
-        if (!meta) return null;
-        const bankId = id === "10" ? subjectId : "class-" + id + "-" + subjectId;
-        const bankResponse = await fetch("./data/" + bankId + ".json", {cache:"no-store"});
-        if (!bankResponse.ok) return null;
-        const bank = await bankResponse.json();
-        if (!Array.isArray(bank)) return null;
-        const questionCount = bank.reduce((total, chapter) =>
-          total + (Array.isArray(chapter?.questions) ? chapter.questions.length : 0), 0);
-        if (!questionCount) return null;
-        return {
-          id: subjectId,
-          label: meta.label,
-          icon: meta.icon,
-          questionCount,
-          bankId,
-          href: "./practice.html?subject=" + encodeURIComponent(subjectId)
-        };
+        try {
+          const meta = META[subjectId];
+          if (!meta) return null;
+          const bankId = id === "10" ? subjectId : "class-" + id + "-" + subjectId;
+          const bankResponse = await fetch("./data/" + bankId + ".json", {cache:"no-store"});
+          if (!bankResponse.ok) return null;
+          const bank = await bankResponse.json();
+          if (!Array.isArray(bank)) return null;
+          const questionCount = bank.reduce((total, chapter) =>
+            total + (Array.isArray(chapter?.questions) ? chapter.questions.length : 0), 0);
+          if (!questionCount) return null;
+          return {
+            id: subjectId,
+            label: meta.label,
+            icon: meta.icon,
+            questionCount,
+            bankId,
+            href: "./practice.html?subject=" + encodeURIComponent(subjectId)
+          };
+        } catch (_) {
+          return null;
+        }
       }));
       return resolved.filter(Boolean);
     })();
