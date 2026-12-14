@@ -143,7 +143,7 @@
       if(!note){note=document.createElement("p");note.id="subjectLaunchStatus";note.className="dash-help";container.insertAdjacentElement("afterend",note);}
       note.textContent=message;note.hidden=!message;
     };
-    if(!classId){setStatus("Your class is not assigned. Please contact your administrator.");return;}
+    if(!classId){activeSubjects=[];setStatus("Your class is not assigned. Please contact your administrator.");render();return;}
     try{
       const catalogue=window.C10StudentSubjectCatalog;
       if(!catalogue||typeof catalogue.load!=="function")throw new Error("Activated subject catalogue is unavailable.");
