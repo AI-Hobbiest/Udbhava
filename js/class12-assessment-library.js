@@ -3,11 +3,13 @@ const $=id=>document.getElementById(id);
 const PYQ_URL="./data/cbse-class12-pyq.json";
 const SQP_URL="./data/cbse-class12-model-papers.json";
 const MATH_MODEL_URL="./data/class12-mathematics-model-papers-2026-27.json";
-let pyq=null,sqp=null,mathModels=null;
+const PHYSICS_MODEL_URL="./data/class12-physics-model-papers-2026-27.json";
+let pyq=null,sqp=null,mathModels=null,physicsModels=null;
 function option(select,value,label){const o=document.createElement("option");o.value=value;o.textContent=label;select.appendChild(o);}
 function archiveUrl(url){try{const u=new URL(url);return u.protocol==="https:"&&u.hostname==="www.cbse.gov.in"&&u.pathname.startsWith("/cbsenew/question-paper/")&&/\.(zip|pdf)$/i.test(u.pathname);}catch(_){return false;}}
 function sampleUrl(url){try{const u=new URL(url);return u.protocol==="https:"&&u.hostname==="cbseacademic.nic.in"&&u.pathname.startsWith("/web_material/SQP/ClassXII_2026_27/")&&u.pathname.toLowerCase().endsWith(".pdf");}catch(_){return false;}}
 function modelUrl(url){return typeof url==="string"&&url.startsWith("./assets/class12-model-papers/mathematics/")&&url.toLowerCase().endsWith(".pdf")&&!url.includes("..");}
+function physicsModelUrl(url){return typeof url==="string"&&url.startsWith("./assets/class12-model-papers/physics/")&&url.toLowerCase().endsWith(".pdf")&&!url.includes("..");}
 function link(url,label,secondary=false){if(!url)return null;const a=document.createElement("a");a.className="assess-link"+(secondary?" secondary":"");a.href=url;a.textContent=label;a.target="_blank";a.rel="noopener noreferrer";return a;}
 function renderPyq(){
  const subject=$("c12Subject").value,year=$("c12Year").value,exam=$("c12Exam").value;
@@ -50,27 +52,43 @@ function renderGeneratedMath(){
   card.append(meta,title,note,actions);list.appendChild(card);
  });
 }
+function renderGeneratedPhysics(){
+ const list=$("c12GeneratedPhysicsList");list.replaceChildren();
+ const papers=physicsModels.papers.slice().sort((a,b)=>a.paperNumber-b.paperNumber);
+ papers.forEach(p=>{
+  const card=document.createElement("article");card.className="assess-item";
+  const meta=document.createElement("div");meta.className="assess-meta";meta.textContent="Paper "+String(p.paperNumber).padStart(2,"0")+" · 33 questions · 70 marks · 3 hours";
+  const title=document.createElement("h3");title.textContent=p.title;
+  const note=document.createElement("p");note.textContent="Original ExamGuru Physics practice set · Sections A–E · six internal choices follow the CBSE 2026–27 structure.";
+  const actions=document.createElement("div");actions.className="assess-actions";
+  if(physicsModelUrl(p.pdfUrl))actions.appendChild(link(p.pdfUrl,"Open student paper PDF"));
+  card.append(meta,title,note,actions);list.appendChild(card);
+ });
+}
 async function init(){
  try{
-  const [a,b,c]=await Promise.all([
+  const [a,b,c,d]=await Promise.all([
    fetch(PYQ_URL,{cache:"no-store"}),
    fetch(SQP_URL,{cache:"no-store"}),
-   fetch(MATH_MODEL_URL,{cache:"no-store"})
+   fetch(MATH_MODEL_URL,{cache:"no-store"}),
+   fetch(PHYSICS_MODEL_URL,{cache:"no-store"})
   ]);
-  if(!a.ok||!b.ok||!c.ok)throw Error("One or more assessment catalogue files are unavailable");
-  pyq=await a.json();sqp=await b.json();mathModels=await c.json();
+  if(!a.ok||!b.ok||!c.ok||!d.ok)throw Error("One or more assessment catalogue files are unavailable");
+  pyq=await a.json();sqp=await b.json();mathModels=await c.json();physicsModels=await d.json();
   if(pyq.kind!=="cbse-class12-pyq-catalog"||pyq.classId!=="12"||!Array.isArray(pyq.records))throw Error("Class XII PYQ catalog is invalid");
   if(sqp.kind!=="cbse-class12-official-sqp-reference-catalog"||!Array.isArray(sqp.subjects))throw Error("Class XII sample-paper catalog is invalid");
   if(mathModels.kind!=="examguru-class12-mathematics-model-paper-catalog"||mathModels.paperCount!==25||!Array.isArray(mathModels.papers)||mathModels.papers.length!==25)throw Error("ExamGuru Mathematics paper catalogue is invalid");
+  if(physicsModels.kind!=="examguru-class12-physics-model-paper-catalog"||physicsModels.paperCount!==25||!Array.isArray(physicsModels.papers)||physicsModels.papers.length!==25)throw Error("ExamGuru Physics paper catalogue is invalid");
   pyq.subjects.forEach(s=>option($("c12Subject"),s.id,s.name));
   [...new Set(pyq.records.map(r=>r.year))].sort((a,b)=>Number(b)-Number(a)).forEach(y=>option($("c12Year"),y,y));
   [...new Set(pyq.records.map(r=>r.examType))].forEach(e=>option($("c12Exam"),e,e));
   ["c12Subject","c12Year","c12Exam"].forEach(id=>$(id).addEventListener("change",renderPyq));
-  renderPyq();renderSqp();renderGeneratedMath();
+  renderPyq();renderSqp();renderGeneratedMath();renderGeneratedPhysics();
  }catch(e){
   $("c12PyqList").textContent="Unable to load the Class XII archive catalogue.";
   $("c12SqpList").textContent="Unable to load the Class XII sample-paper catalogue.";
   const generated=$("c12GeneratedMathList");if(generated)generated.textContent="Unable to load the ExamGuru Mathematics paper catalogue.";
+  const physics=$("c12GeneratedPhysicsList");if(physics)physics.textContent="Unable to load the ExamGuru Physics paper catalogue.";
   $("c12PyqCount").textContent="Catalogue error: "+e.message;
   console.error(e);
  }
