@@ -73,6 +73,17 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     return link;
   };
   ensureSignatureSystemStyle();
+  const p1FormsStyleId="udbhavaP1FormsTheme";
+  const ensureP1FormsStyle=()=>{
+    let link=document.getElementById(p1FormsStyleId);
+    if(!link){
+      link=document.createElement("link");link.id=p1FormsStyleId;link.rel="stylesheet";
+      link.href="./css/udbhava-p1-forms.css?v=20261215-p1-accessibility-v1";
+      document.head.appendChild(link);
+    }
+    return link;
+  };
+  ensureP1FormsStyle();
   const themeColor=document.querySelector('meta[name="theme-color"]');
   const themeStorageKey="examguru_theme_preference_v1";
   function readThemePreference(){
@@ -444,6 +455,8 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
         /* Keep the canonical system after the assistant skin, which loads later. */
         const signatureSystem=document.getElementById(signatureSystemId);
         if(signatureSystem)document.head.appendChild(signatureSystem);
+        const p1FormsStyle=document.getElementById(p1FormsStyleId);
+        if(p1FormsStyle)document.head.appendChild(p1FormsStyle);
       };
       const loadScript=(id,path)=>{
         const existing=document.getElementById(id);

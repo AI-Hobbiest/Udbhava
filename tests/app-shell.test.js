@@ -236,7 +236,7 @@ assert.ok(nav.includes('const studioSignatureRoutes=["admin.html","competitive-e
 assert.ok(nav.includes('const learnerDashboardRoutes=["dashboard.html"]')&&nav.includes('udbhava-signature-dashboard.css?v=20261206-dashboard-signature-v1'),"Learner dashboard loads its dedicated Signature layer only on the dashboard route");
 assert.ok(!dashboard.includes('class="dash-panel-head eg-surface"'),"Dashboard panel headings must not render as nested bordered surfaces");
 for(const [name,html] of [["homepage",homepage],["dashboard",dashboard],["practice",practice],["study",study],["learning",learning],["parent",parentPage],["profile",profile],["exam practice",examPractice]]){
- assert.ok(html.includes("app-shell.js?v=20261211-role-personas-v1"),name+" loads the refreshed shared shell");
+ assert.ok(html.includes("app-shell.js?v=20261215-p1-accessibility-v1"),name+" loads the refreshed shared shell");
  assert.ok(html.includes('content="#F8F6EF"'),name+" uses the Udbhava light browser theme colour");
 }
 assert.ok(homepage.includes("<title>Sign in | Udbhava</title>")&&dashboard.includes("Udbhava")&&practice.includes("Udbhava"),"Phase 1 and 2 entry screens retain Udbhava product naming");
