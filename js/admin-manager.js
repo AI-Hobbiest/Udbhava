@@ -88,6 +88,29 @@
   function activeClasses(){
     return classCatalog.classes.filter(item=>item.active!==false).sort((a,b)=>(Number(a.sortOrder)||0)-(Number(b.sortOrder)||0)||String(a.label).localeCompare(String(b.label)));
   }
+  function renderStudyLibraryPreviewClassOptions(preferredClassId){
+    const select=$("studyLibraryPreviewClass"),link=$("openStudyLibraryPreview");
+    if(!select)return;
+    const previous=String(preferredClassId||select.value||"");
+    const rows=activeClasses();
+    select.replaceChildren();
+    rows.forEach(item=>{
+      const option=make("option","",item.label);
+      option.value=String(item.classId);
+      select.appendChild(option);
+    });
+    if(!rows.length){
+      const option=make("option","","No active classes available");
+      option.value="";
+      select.appendChild(option);
+    }
+    const selected=rows.some(item=>String(item.classId)===previous)
+      ?previous
+      :(rows.some(item=>String(item.classId)==="10")?"10":String(rows[0]?.classId||""));
+    select.value=selected;
+    select.disabled=!rows.length;
+    if(link)link.href="./study.html?classId="+encodeURIComponent(selected);
+  }
   function classLabel(id){
     const found=classCatalog.classes.find(item=>String(item.classId)===String(id));
     return found?found.label:(id?"Class "+id:"—");
@@ -463,6 +486,7 @@
     }catch(error){setStatus("classesStatus",error.message||"Class catalogue failed to load.","error");}
   }
   function renderClasses(){
+    renderStudyLibraryPreviewClassOptions();
     const container=$("classesTable");container.innerHTML="";
     const table=make("table","admin-table"),thead=make("thead"),hr=make("tr");
     ["Class ID","Display label","Subjects","Status","Actions"].forEach(x=>hr.appendChild(make("th","",x)));thead.appendChild(hr);table.appendChild(thead);
