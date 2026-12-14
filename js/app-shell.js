@@ -634,6 +634,30 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       visibleWorkspaceOptions.forEach(w=>{const option=node("option","",w.label);option.value=w.key;switcher.append(option);});
       const localRole=sessionStorage.getItem("examguru_rbac_test_role_v1")||"platform_admin",localInstitution=sessionStorage.getItem("examguru_active_institution_v1")||"TEST-INSTITUTION-001",previewClass=sessionStorage.getItem("examguru_preview_content_class_v1")||"10",demoWorkspace=sessionStorage.getItem("examguru_active_demo_workspace_v1")||"";const currentKey=auth.localTestMode?(demoWorkspace|| (localRole==="platform_admin"?"platform_admin":localRole==="student"?"student@"+previewClass:localRole+"@"+localInstitution)):(sessionStorage.getItem("examguru_active_workspace_v1")||(auth.role==="admin"?"platform_admin":"institution:"+String(auth.membershipId||"")));
       switcher.value=visibleWorkspaceOptions.some(w=>w.key===currentKey)?currentKey:(visibleWorkspaceOptions[0]?.key||"");
+      /* Platform Admin student previews follow the published class catalogue, not a hand-maintained list. */
+      if(auth.localTestMode&&auth.role==="admin"){
+        fetch("./data/classes.json",{cache:"no-store"}).then(response=>{
+          if(!response.ok)throw new Error("Class catalogue could not be loaded for role preview.");
+          return response.json();
+        }).then(catalog=>{
+          const classes=(catalog.classes||[]).filter(item=>item&&item.active!==false&&String(item.classId||"").trim())
+            .sort((a,b)=>Number(a.classId)-Number(b.classId));
+          const studentOptions=classes.map(item=>{
+            const classId=String(item.classId);
+            return {key:"student@"+classId,role:"student",institutionRole:"student",institutionId:"TEST-INSTITUTION-001",
+              label:"Student · "+(item.label||("Class "+classId)),contentClassId:classId};
+          });
+          studentOptions.push({key:"student@CLAT",role:"student",institutionRole:"student",institutionId:"TEST-INSTITUTION-001",
+            label:"Student · CLAT UG 2027",contentClassId:"CLAT"});
+          const selectedKey=switcher.value,firstStudent=visibleWorkspaceOptions.findIndex(item=>item.key.startsWith("student@"));
+          const before=firstStudent<0?visibleWorkspaceOptions.slice():visibleWorkspaceOptions.slice(0,firstStudent);
+          const after=firstStudent<0?[]:visibleWorkspaceOptions.slice(firstStudent).filter(item=>!item.key.startsWith("student@"));
+          visibleWorkspaceOptions.splice(0,visibleWorkspaceOptions.length,...before,...studentOptions,...after);
+          switcher.replaceChildren();
+          visibleWorkspaceOptions.forEach(item=>{const option=node("option","",item.label);option.value=item.key;switcher.append(option);});
+          switcher.value=visibleWorkspaceOptions.some(item=>item.key===selectedKey)?selectedKey:(visibleWorkspaceOptions[0]?.key||"");
+        }).catch(error=>console.warn("Dynamic student role previews could not be refreshed from the class catalogue.",error));
+      }
       switcher.addEventListener("change",async()=>{const selected=visibleWorkspaceOptions.find(w=>w.key===switcher.value);if(!selected)return;
         if(auth.localTestMode){try{const role=selected.institutionRole||selected.key;sessionStorage.setItem("examguru_rbac_test_role_v1",role);sessionStorage.setItem("examguru_active_demo_workspace_v1",selected.key==="platform_admin"?"":selected.key);if(selected.institutionId)sessionStorage.setItem("examguru_active_institution_v1",selected.institutionId);if(selected.demoUserId)sessionStorage.setItem("examguru_demo_preview_user_id",selected.demoUserId);else sessionStorage.removeItem("examguru_demo_preview_user_id");if(selected.contentClassId)sessionStorage.setItem("examguru_preview_content_class_v1",selected.contentClassId);if(selected.studentId){sessionStorage.setItem("c10playground_static_student_v1",JSON.stringify({username:selected.username,role:"student",studentId:selected.studentId,classId:selected.classId,displayName:selected.displayName,institutionId:selected.institutionId}));}else if(selected.role==="student"){sessionStorage.setItem("c10playground_static_student_v1",JSON.stringify({username:"local.student.preview",role:"student",studentId:"local-student-preview",classId:selected.contentClassId||"10",displayName:"Local Student Preview",institutionId:selected.institutionId||"TEST-INSTITUTION-001"}));}else{try{const existing=JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null"),envs=JSON.parse(browserStorage.getItem("examguru_demo_environments_v2")||"[]"),demoIds=(Array.isArray(envs)?envs:[]).flatMap(env=>env.studentIds||[]);if(existing&&(existing.studentId==="local-student-preview"||demoIds.includes(existing.studentId)))sessionStorage.removeItem("c10playground_static_student_v1");}catch(_){}}if(selected.key==="platform_admin"){sessionStorage.removeItem("examguru_demo_preview_user_id");}}catch(_){}}
         else {try{sessionStorage.setItem("examguru_active_workspace_v1",selected.key);sessionStorage.setItem("examguru_active_role_v1",selected.institutionRole||"platform_admin");if(selected.institutionId)sessionStorage.setItem("examguru_active_institution_v1",selected.institutionId);if(selected.membershipId&&window.C10Api?.selectInstitutionContext)await window.C10Api.selectInstitutionContext({institutionId:selected.institutionId,membershipId:selected.membershipId,branchId:null});}catch(e){return;}}
