@@ -22,7 +22,7 @@ assert.equal(pm.isValidBackup({schemaVersion:1,kind:"c10-playground-backup",prof
 assert.equal(pm.isValidBackup({schemaVersion:1,kind:"c10-playground-backup",profile,subjectData:Object.fromEntries(["science","mathematics","english","social-science","hindi"].map(id=>[id,empty]))}),true);
 assert.ok(read("js/quiz-engine.js").includes('"3":["mathematics","mathematics-sof","english"]'));
 assert.ok(read("js/admin-manager.js").includes('path:"class-3-english.json"'));
-assert.ok(read("js/dashboard-manager.js").includes('? ["mathematics","mathematics-sof","english"]'));
+assert.ok(read("js/dashboard-manager.js").includes("return activeSubjects.map(subject=>") && read("js/dashboard-manager.js").includes("subjectTitle:subject.label"));
 for(const id of ids)assert.ok(read("js/profile-manager.js").includes(id));
 assert.match(read("profile.html"),/id="exportBtn" type="button">Export JSON backup/);
 assert.match(read("profile.html"),/id="importBtn" type="button">Import JSON backup/);
