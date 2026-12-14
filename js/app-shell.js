@@ -505,7 +505,13 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     sidebarTop.appendChild(identity);sidebar.appendChild(sidebarTop);
     const list=node("nav","c10-nav-list");list.setAttribute("aria-label","Learning and account");
     const institutionExamLinks=auth.role==="institution"&&["school_admin","hod"].includes(auth.institutionRole)?await loadInstitutionCompetitiveExamLinks(auth):[];
-    const visibleLinks=links.filter(item=>{
+    const dynamicSubjectLinks=auth.role==="student"&&subjectConfig?.items?.length
+      ?subjectConfig.items.map(item=>({
+        label:item.label,group:"MCQ Practice",icon:item.icon,href:item.href,
+        page:"practice.html",subject:item.id,auth:"student"
+      }))
+      :[];
+    const visibleLinks=[...links,...dynamicSubjectLinks].filter(item=>{
       if(item.auth!==auth.role)return false;
       if(item.institutionOnly&&!auth.institutionId)return false;
       if(item.institutionRoles&&!item.institutionRoles.includes(auth.institutionRole)&&!(auth.institutionRole==="hod"&&item.institutionRoles.includes("teacher")))return false;
@@ -516,12 +522,6 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       if(item.classIds&&!item.classIds.includes(String(auth.classId||"")))return false;
       return true;
     });
-    if(auth.role==="student"&&subjectConfig?.items?.length){
-      visibleLinks.push(...subjectConfig.items.map(item=>({
-        label:item.label,group:"MCQ Practice",icon:item.icon,href:item.href,
-        page:"practice.html",subject:item.id,auth:"student"
-      })));
-    }
     visibleLinks.push(...institutionExamLinks);
     if(!["guest","student_pending"].includes(auth.role))visibleLinks.push({label:"Ask Udbhava AI",icon:"✦",action:"open-ai"});
     const moduleDefinitions={
