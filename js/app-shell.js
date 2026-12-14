@@ -105,14 +105,6 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"Dashboard",icon:"🏡",href:"./dashboard.html",page:"dashboard.html",clatHref:"./clat-dashboard.html",clatPage:"clat-dashboard.html",clatHash:"",auth:"student"},
     {label:"All MCQs",group:"MCQ Practice",icon:"📚",href:"./dashboard.html#subjects",page:"dashboard.html",hash:"#subjects",auth:"student"},
 
-    {label:"Science",group:"MCQ Practice",icon:"🧪",href:"./practice.html?subject=science",page:"practice.html",subject:"science",auth:"student"},
-    {label:"Science - SOF",group:"MCQ Practice",icon:"🏆",href:"./practice.html?subject=science-sof",page:"practice.html",subject:"science-sof",auth:"student"},
-    {label:"Mathematics",group:"MCQ Practice",icon:"📐",href:"./practice.html?subject=mathematics",page:"practice.html",subject:"mathematics",auth:"student"},
-    {label:"Mathematics - SOF",group:"MCQ Practice",icon:"🏆",href:"./practice.html?subject=mathematics-sof",page:"practice.html",subject:"mathematics-sof",auth:"student"},
-    {label:"English",group:"MCQ Practice",icon:"📖",href:"./practice.html?subject=english",page:"practice.html",subject:"english",auth:"student"},
-    {label:"English - SOF",group:"MCQ Practice",icon:"🏆",href:"./practice.html?subject=english-sof",page:"practice.html",subject:"english-sof",auth:"student"},
-    {label:"Social Science",group:"MCQ Practice",icon:"🌍",href:"./practice.html?subject=social-science",page:"practice.html",subject:"social-science",auth:"student"},
-    {label:"Hindi",group:"MCQ Practice",icon:"📝",href:"./practice.html?subject=hindi",page:"practice.html",subject:"hindi",auth:"student"},
 
     {label:"Study Library",group:"Learning Hub",icon:"📖",href:"./study.html",page:"study.html",auth:"student"},
     {label:"Institution content",group:"Learning Hub",icon:"🏢",href:"./institution-learning.html",page:"institution-learning.html",auth:"student"},
@@ -124,6 +116,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"My institution hub",group:"Learning Hub",icon:"🏫",href:"./student-campus.html",page:"student-campus.html",auth:"student"},
     {label:"Exam Paper Practice",icon:"📝",href:"./exam-practice.html",page:"exam-practice.html",classIds:["6","10"],auth:"student"},
     {label:"CBSE Previous Year Papers",group:"Assessments",icon:"📚",href:"./pyq-library.html",page:"pyq-library.html",classIds:["10"],auth:"student"},
+    {label:"Class 12 PYQs, Sample & Model Papers",group:"Assessments",icon:"📄",href:"./class12-assessment-library.html",page:"class12-assessment-library.html",classIds:["12"],auth:"student"},
     {label:"CLAT UG 2027",group:"Entrance Exams",icon:"⚖️",href:"./clat.html#library",page:"clat.html",clatHref:"./clat.html#library",clatPage:"clat.html",clatHash:"#library",classIds:["CLAT"],entitlement:"competitiveExams:CLAT",auth:"student"},
     {label:"JEE Main & Advanced",group:"Entrance Exams",icon:"📐",disabled:true,status:"Coming soon",classIds:["10"],entitlement:"competitiveExams:JEE_MAIN",auth:"student"},
     {label:"NEET UG",group:"Entrance Exams",icon:"🧬",disabled:true,status:"Coming soon",classIds:["10"],auth:"student"},
@@ -344,15 +337,36 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     if(student.role==="parent")return {role:"parent",username:student.username,displayName:student.displayName||student.username};
     return {role:"student",username:student.username,classId:String(student.classId||"")};
   }
+  let studentSubjectCatalogPromise=null;
+  function loadStudentSubjectCatalog(){
+    if(window.C10StudentSubjectCatalog)return Promise.resolve(window.C10StudentSubjectCatalog);
+    if(studentSubjectCatalogPromise)return studentSubjectCatalogPromise;
+    studentSubjectCatalogPromise=new Promise((resolve,reject)=>{
+      const existing=document.querySelector('script[data-student-subject-catalog]');
+      if(existing){
+        existing.addEventListener("load",()=>window.C10StudentSubjectCatalog?resolve(window.C10StudentSubjectCatalog):reject(new Error("Subject catalogue API is unavailable.")),{once:true});
+        existing.addEventListener("error",()=>reject(new Error("Subject catalogue failed to load.")),{once:true});
+        return;
+      }
+      const script=document.createElement("script");
+      script.async=true;script.dataset.studentSubjectCatalog="true";
+      script.src=new URL("./js/student-subject-catalog.js?v=20261214-activated-subjects-v1",location.href).href;
+      script.onload=()=>window.C10StudentSubjectCatalog?resolve(window.C10StudentSubjectCatalog):reject(new Error("Subject catalogue API is unavailable."));
+      script.onerror=()=>reject(new Error("Subject catalogue failed to load."));
+      document.head.appendChild(script);
+    }).catch(error=>{studentSubjectCatalogPromise=null;throw error;});
+    return studentSubjectCatalogPromise;
+  }
   async function configuredSubjects(classId){
-    if(/^(CLS|COHORT)-/i.test(String(classId||"")))return {configured:true,subjects:[],label:"Institution curriculum not mapped"};
+    const id=String(classId||"").trim();
+    if(/^(CLS|COHORT)-/i.test(id))return {configured:true,subjects:[],items:[],label:"Institution curriculum not mapped"};
     try{
-      const response=await fetch("./data/classes.json",{cache:"no-store"});
-      if(!response.ok)return null;
-      const data=await response.json();
-      const entry=(data.classes||[]).find(item=>String(item.classId)===String(classId)&&item.active!==false);
-      return entry&&Array.isArray(entry.subjects)?{configured:true,subjects:entry.subjects.map(String),label:entry.label||("Class "+classId)}:null;
-    }catch(_){return null;}
+      const catalogue=await loadStudentSubjectCatalog();
+      const items=await catalogue.load(id);
+      return {configured:true,subjects:items.map(item=>item.id),items,label:"Class "+id};
+    }catch(_){
+      return {configured:true,subjects:[],items:[],label:id?"Class "+id:"your class"};
+    }
   }
   function applySectionFocus(){
     const current=getLocation();
@@ -492,7 +506,13 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     sidebarTop.appendChild(identity);sidebar.appendChild(sidebarTop);
     const list=node("nav","c10-nav-list");list.setAttribute("aria-label","Learning and account");
     const institutionExamLinks=auth.role==="institution"&&["school_admin","hod"].includes(auth.institutionRole)?await loadInstitutionCompetitiveExamLinks(auth):[];
-    const visibleLinks=links.filter(item=>{
+    const dynamicSubjectLinks=auth.role==="student"&&subjectConfig?.items?.length
+      ?subjectConfig.items.map(item=>({
+        label:item.label,group:"MCQ Practice",icon:item.icon,href:item.href,
+        page:"practice.html",subject:item.id,auth:"student"
+      }))
+      :[];
+    const visibleLinks=[...links,...dynamicSubjectLinks].filter(item=>{
       if(item.auth!==auth.role)return false;
       if(item.institutionOnly&&!auth.institutionId)return false;
       if(item.institutionRoles&&!item.institutionRoles.includes(auth.institutionRole)&&!(auth.institutionRole==="hod"&&item.institutionRoles.includes("teacher")))return false;

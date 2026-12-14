@@ -28,10 +28,11 @@
       const saved=JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null");
       if(saved&&saved.classId)return String(saved.classId);
     }catch(_){}
-    return "10";
+    return "";
   }
   function ledgerEntries(){
     const classId=currentClassId();
+    if(!classId)return [];
     const subjectIds=classId==="12" ? ["physics","chemistry","mathematics","biology","computer-science"]
       : classId==="6"
       ? ["science","science-sof","mathematics","mathematics-sof","english","english-sof","social-science"]
@@ -135,52 +136,39 @@
   async function renderSubjectLaunches(){
     const container=$("subjectLaunchCards");
     if(!container)return;
-    const cards=Array.from(container.querySelectorAll("[data-subject-id]"));
-    let student=null;
-    try{student=window.C10StudentAuth&&window.C10StudentAuth.currentUser?window.C10StudentAuth.currentUser():null;}catch(_){}
-    if(!student){
-      try{student=JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null");}catch(_){}
-    }
-    const classId=String(student&&student.classId||"10");
+    const classId=currentClassId();
     const class12PyqLaunch=$("class12PyqLaunch");
-    if(class12PyqLaunch){class12PyqLaunch.hidden=classId!=="12";class12PyqLaunch.style.display=classId==="12"?"":"none";}
+    if(class12PyqLaunch){
+      class12PyqLaunch.hidden=classId!=="12";
+      class12PyqLaunch.style.display=classId==="12"?"":"none";
+    }
+    container.replaceChildren();
+    const setStatus=message=>{
+      let note=$("subjectLaunchStatus");
+      if(!note){note=document.createElement("p");note.id="subjectLaunchStatus";note.className="dash-help";container.insertAdjacentElement("afterend",note);}
+      note.textContent=message;note.hidden=!message;
+    };
+    if(!classId){setStatus("Your class is not assigned. Please contact your administrator.");return;}
     try{
-      const response=await fetch("./data/classes.json",{cache:"no-store"});
-      if(!response.ok)throw new Error("Class catalogue unavailable");
-      const catalog=await response.json();
-      const record=(catalog.classes||[]).find(item=>String(item.classId)===classId&&item.active!==false);
-      const subjects=record&&Array.isArray(record.subjects)?record.subjects:[];
-      await Promise.all(cards.map(async card=>{
-        const subject=card.dataset.subjectId;
-        const allowed=subjects.includes(subject);
-        card.hidden=!allowed;
-        card.style.display=allowed?"":"none";
-        if(!allowed)return;
-        const bankId=classId==="10"?subject:"class-"+classId+"-"+subject;
-        const meta=card.querySelector("[data-bank-meta]");
-        try{
-          const bankResponse=await fetch("./data/"+bankId+".json",{cache:"no-store"});
-          if(!bankResponse.ok)throw new Error("Bank not published");
-          const bank=await bankResponse.json();
-          if(!Array.isArray(bank)||!bank.some(chapter=>Array.isArray(chapter.questions)&&chapter.questions.length)){
-            throw new Error("Published practice content is unavailable");
-          }
-          const mcqCount=bank.reduce((sum,chapter)=>sum+(Array.isArray(chapter.questions)?chapter.questions.length:0),0);
-          if(!mcqCount)throw new Error("Published MCQ practice content is unavailable");
-          if(meta)meta.textContent=mcqCount.toLocaleString()+" MCQs available";
-        }catch(_){card.hidden=true;card.style.display="none";}
-      }));
-      let note=$("subjectLaunchStatus");
-      if(!note){note=document.createElement("p");note.id="subjectLaunchStatus";note.className="dash-help";container.insertAdjacentElement("afterend",note);}
-      const visible=cards.some(card=>!card.hidden);
-      note.textContent=visible?"":"No practice banks are published for this class yet.";
-      note.hidden=visible;
-    }catch(_){
-      cards.forEach(card=>{card.hidden=true;card.style.display="none";});
-      let note=$("subjectLaunchStatus");
-      if(!note){note=document.createElement("p");note.id="subjectLaunchStatus";note.className="dash-help";container.insertAdjacentElement("afterend",note);}
-      note.textContent="Practice subjects could not be loaded. Please refresh the page.";
-      note.hidden=false;
+      const catalogue=window.C10StudentSubjectCatalog;
+      if(!catalogue||typeof catalogue.load!=="function")throw new Error("Activated subject catalogue is unavailable.");
+      const subjects=await catalogue.load(classId);
+      subjects.forEach(subject=>{
+        const card=document.createElement("a");
+        card.className="subject-launch-card eg-surface";
+        card.dataset.subjectId=subject.id;
+        card.href=subject.href;
+        const icon=document.createElement("span");
+        icon.className="subject-launch-icon";icon.textContent=subject.icon;
+        const title=document.createElement("strong");title.textContent=subject.label;
+        const meta=document.createElement("span");meta.dataset.bankMeta=true;
+        meta.textContent=subject.questionCount.toLocaleString()+" MCQs available";
+        card.append(icon,title,meta);container.appendChild(card);
+      });
+      setStatus(subjects.length?"":"No activated subjects with published practice content are available for this class yet.");
+    }catch(error){
+      setStatus("Activated subjects could not be loaded. Please refresh the page.");
+      console.error(error);
     }
   }
   function render(){
