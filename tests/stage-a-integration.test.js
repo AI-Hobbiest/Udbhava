@@ -22,7 +22,7 @@ assert.equal(pm.isValidBackup({schemaVersion:1,kind:"c10-playground-backup",prof
 assert.equal(pm.isValidBackup({schemaVersion:1,kind:"c10-playground-backup",profile,subjectData:Object.fromEntries(["science","mathematics","english","social-science","hindi"].map(id=>[id,empty]))}),true);
 assert.ok(read("js/quiz-engine.js").includes('"3":["mathematics","mathematics-sof","english"]'));
 assert.ok(read("js/admin-manager.js").includes('path:"class-3-english.json"'));
-assert.ok(read("js/dashboard-manager.js").includes('? ["mathematics","mathematics-sof","english"]'));
+assert.ok(read("js/dashboard-manager.js").includes("return activeSubjects.map(subject=>") && read("js/dashboard-manager.js").includes("subjectTitle:subject.label"));
 for(const id of ids)assert.ok(read("js/profile-manager.js").includes(id));
 assert.match(read("profile.html"),/id="exportBtn" type="button">Export JSON backup/);
 assert.match(read("profile.html"),/id="importBtn" type="button">Import JSON backup/);
@@ -48,7 +48,7 @@ for(const [file,subject] of [["class-12-physics.json","physics"],["class-12-chem
   assert.ok(read("js/profile-manager.js").includes('id:"'+file.replace(".json","")+'"'),"Profile history must register "+subject);
 }
 assert.ok(read("js/quiz-engine.js").includes('"12":["physics","chemistry","mathematics","biology","computer-science"]'));
-assert.ok(read("js/dashboard-manager.js").includes('classId==="12" ? ["physics","chemistry","mathematics","biology","computer-science"]'));
+assert.ok(read("js/dashboard-manager.js").includes("return activeSubjects.map(subject=>") && read("js/dashboard-manager.js").includes("subjectTitle:subject.label") && class12.subjects.every(subject=>read("js/student-subject-catalog.js").includes(subject)), "Class 12 dashboard analytics uses the enabled-subject catalogue rather than a separate static list.");
 assert.ok(read("js/profile-model.js").includes('banksByClass["12"]'));
 
 console.log("Stage A integration passed: SOF analytics/reporting, class-specific backups, chapter attribution, Class 3 English, Admin SOF banks and Parent sign-in.");

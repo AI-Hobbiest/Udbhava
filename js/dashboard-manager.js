@@ -6,6 +6,7 @@
     "science-sof":"Science · SOF","mathematics-sof":"Mathematics · SOF","english-sof":"English · SOF",physics:"Physics",chemistry:"Chemistry",biology:"Biology","computer-science":"Computer Science"
   };
   const $=id=>document.getElementById(id);
+  let activeSubjects=[];
   const profileStore=window.C10Storage.createLocalStore({
     kind:"local-profile-identity",recordId:"default",defaults:()=>({profileId:""}),
     validate:value=>!!value&&typeof value.profileId==="string"
@@ -33,16 +34,10 @@
   function ledgerEntries(){
     const classId=currentClassId();
     if(!classId)return [];
-    const subjectIds=classId==="12" ? ["physics","chemistry","mathematics","biology","computer-science"]
-      : classId==="6"
-      ? ["science","science-sof","mathematics","mathematics-sof","english","english-sof","social-science"]
-      : classId==="3"
-        ? ["mathematics","mathematics-sof","english"]
-        : ["science","mathematics","english","social-science","hindi"];
-    return subjectIds.map(subject=>({
-      subject,
-      subjectTitle:SUBJECTS[subject]||subject,
-      recordId:classId==="10"?subject:"class-"+classId+"-"+subject
+    return activeSubjects.map(subject=>({
+      subject:subject.id,
+      subjectTitle:subject.label,
+      recordId:classId==="10"?subject.id:"class-"+classId+"-"+subject.id
     }));
   }
   function getAttempts(){
@@ -148,11 +143,12 @@
       if(!note){note=document.createElement("p");note.id="subjectLaunchStatus";note.className="dash-help";container.insertAdjacentElement("afterend",note);}
       note.textContent=message;note.hidden=!message;
     };
-    if(!classId){setStatus("Your class is not assigned. Please contact your administrator.");return;}
+    if(!classId){activeSubjects=[];setStatus("Your class is not assigned. Please contact your administrator.");render();return;}
     try{
       const catalogue=window.C10StudentSubjectCatalog;
       if(!catalogue||typeof catalogue.load!=="function")throw new Error("Activated subject catalogue is unavailable.");
       const subjects=await catalogue.load(classId);
+      activeSubjects=subjects;
       subjects.forEach(subject=>{
         const card=document.createElement("a");
         card.className="subject-launch-card eg-surface";
@@ -166,8 +162,11 @@
         card.append(icon,title,meta);container.appendChild(card);
       });
       setStatus(subjects.length?"":"No activated subjects with published practice content are available for this class yet.");
+      render();
     }catch(error){
+      activeSubjects=[];
       setStatus("Activated subjects could not be loaded. Please refresh the page.");
+      render();
       console.error(error);
     }
   }
@@ -201,7 +200,6 @@
     renderWeek(summary.streak.last7);
     renderBadges(summary.badges,summary.earnedBadges);
   }
-  render();
   renderSubjectLaunches();
   window.addEventListener("examguru-demo-assessment-data-ready", render);
 })();

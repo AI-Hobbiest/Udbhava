@@ -107,13 +107,13 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
 
 
     {label:"Study Library",group:"Learning Hub",icon:"📖",href:"./study.html",page:"study.html",auth:"student"},
-    {label:"Institution content",group:"Learning Hub",icon:"🏢",href:"./institution-learning.html",page:"institution-learning.html",auth:"student"},
+    {label:"Institution content",group:"Learning Hub",icon:"🏢",href:"./institution-learning.html",page:"institution-learning.html",institutionOnly:true,auth:"student"},
     {label:"My Learning",group:"Learning Hub",icon:"🧠",href:"./learning.html",page:"learning.html",auth:"student"},
 
     {label:"Assessment Test",group:"Assessments",icon:"📋",href:"./dashboard.html#assigned-tests",page:"dashboard.html",hash:"#assigned-tests",clatHref:"./clat.html#library",clatPage:"clat.html",clatHash:"#library",auth:"student"},
     {label:"My examination results",group:"Assessments",icon:"📊",href:"./student-results.html",page:"student-results.html",auth:"student"},
-    {label:"Career development",group:"Learning Hub",icon:"🌱",href:"./institution-career.html",page:"institution-career.html",auth:"student"},
-    {label:"My institution hub",group:"Learning Hub",icon:"🏫",href:"./student-campus.html",page:"student-campus.html",auth:"student"},
+    {label:"Career development",group:"Learning Hub",icon:"🌱",href:"./institution-career.html",page:"institution-career.html",institutionOnly:true,auth:"student"},
+    {label:"My institution hub",group:"Learning Hub",icon:"🏫",href:"./student-campus.html",page:"student-campus.html",institutionOnly:true,auth:"student"},
     {label:"Exam Paper Practice",icon:"📝",href:"./exam-practice.html",page:"exam-practice.html",classIds:["6","10"],auth:"student"},
     {label:"CBSE Previous Year Papers",group:"Assessments",icon:"📚",href:"./pyq-library.html",page:"pyq-library.html",classIds:["10"],auth:"student"},
     {label:"Class 12 PYQs, Sample & Model Papers",group:"Assessments",icon:"📄",href:"./class12-assessment-library.html",page:"class12-assessment-library.html",classIds:["12"],auth:"student"},

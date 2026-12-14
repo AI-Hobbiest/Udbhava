@@ -67,6 +67,10 @@ assert.ok(!dashboard.includes('data-subject-id="science"') && !dashboard.include
 assert.ok(dashboardManager.includes("C10StudentSubjectCatalog") && dashboardManager.includes("catalogue.load(classId)") &&
   dashboardManager.includes("subject.questionCount.toLocaleString()"),
   "Dashboard cards are built from the verified subject catalogue and show MCQ counts.");
+assert.ok(dashboardManager.includes("let activeSubjects=[];") && dashboardManager.includes("return activeSubjects.map(subject=>") && dashboardManager.includes("subjectTitle:subject.label"),
+  "Dashboard analytics use the same class-enabled, published subject list as the practice launch cards.");
+assert.ok(!dashboardManager.includes('classId==="12" ? ["physics","chemistry","mathematics","biology","computer-science"]') && !dashboardManager.includes('classId==="6"'),
+  "Dashboard analytics do not maintain separate hard-coded subject arrays for individual classes.");
 assert.ok(appShell.includes("await loadStudentSubjectCatalog()") && appShell.includes("subjectConfig.items.map") &&
   appShell.includes("subject:item.id"),
   "Sidebar MCQ links are generated from the same verified subject catalogue.");
