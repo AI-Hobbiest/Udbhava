@@ -48,6 +48,7 @@
     "exam-practice.html":["student"],
     "profile.html":["student"],
     "pyq-library.html":["student"],
+    "class12-assessment-library.html":["student"],
     "clat.html":["student"],
     "clat-dashboard.html":["student"],
     "assigned-test.html":["student"],
