@@ -97,9 +97,10 @@
       "referenceType": "official-cbse-sample-paper",
       "generatedModelPapers": {
         "target": 25,
-        "created": 0,
-        "status": "generation-in-progress",
-        "note": "Blueprint corrected. Papers will only be counted after question content, answer keys, marking schemes and PDFs pass validation."
+        "created": 25,
+        "status": "published",
+        "catalogueUrl": "./data/class12-mathematics-model-papers-2026-27.json",
+        "note": "25 ExamGuru-generated student model papers with downloadable PDFs. Teacher answer keys and marking schemes are retained in the private content repository."
       },
       "note": "Official CBSE sample paper and marking scheme are reference documents, not ExamGuru-generated model papers."
     },

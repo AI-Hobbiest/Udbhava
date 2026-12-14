@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "exam-paper-blueprint",
-  "blueprintId": "cbse-class12-mathematics-041-2026-27-v2",
-  "version": "2.0.0",
+  "blueprintId": "cbse-class12-mathematics-041-2026-27-v3",
+  "version": "3.1.0",
   "title": "CBSE Class XII Mathematics (041) · 2026–27",
   "board": "CBSE",
   "academicYear": "2026-27",
@@ -399,8 +399,7 @@
       "chapterIds": [
         "matrices",
         "determinants"
-      ],
-      "requiresInternalChoice": true
+      ]
     },
     {
       "slotId": "B-03",
@@ -414,7 +413,8 @@
       "chapterIds": [
         "vector-algebra",
         "three-dimensional-geometry"
-      ]
+      ],
+      "requiresInternalChoice": true
     },
     {
       "slotId": "B-04",
@@ -462,8 +462,7 @@
       "chapterIds": [
         "relations-and-functions",
         "inverse-trigonometric-functions"
-      ],
-      "requiresInternalChoice": true
+      ]
     },
     {
       "slotId": "C-02",
@@ -477,8 +476,7 @@
       "chapterIds": [
         "matrices",
         "determinants"
-      ],
-      "requiresInternalChoice": true
+      ]
     },
     {
       "slotId": "C-03",
@@ -492,7 +490,8 @@
       "chapterIds": [
         "vector-algebra",
         "three-dimensional-geometry"
-      ]
+      ],
+      "requiresInternalChoice": true
     },
     {
       "slotId": "C-04",
@@ -506,7 +505,8 @@
       "chapterIds": [
         "vector-algebra",
         "three-dimensional-geometry"
-      ]
+      ],
+      "requiresInternalChoice": true
     },
     {
       "slotId": "C-05",
@@ -519,7 +519,8 @@
       "unitId": "probability",
       "chapterIds": [
         "probability"
-      ]
+      ],
+      "requiresInternalChoice": true
     },
     {
       "slotId": "C-06",
@@ -565,8 +566,7 @@
       "chapterIds": [
         "vector-algebra",
         "three-dimensional-geometry"
-      ],
-      "requiresInternalChoice": true
+      ]
     },
     {
       "slotId": "D-03",
@@ -579,7 +579,8 @@
       "unitId": "linear-programming",
       "chapterIds": [
         "linear-programming"
-      ]
+      ],
+      "requiresInternalChoice": true
     },
     {
       "slotId": "D-04",
@@ -611,7 +612,7 @@
         "probability"
       ],
       "requiresPartInternalChoiceMarks": [
-        1
+        2
       ]
     },
     {
@@ -631,7 +632,7 @@
         "differential-equations"
       ],
       "requiresPartInternalChoiceMarks": [
-        1
+        2
       ]
     },
     {
@@ -644,14 +645,7 @@
       ],
       "unitId": "calculus",
       "chapterIds": [
-        "continuity-and-differentiability",
-        "applications-of-derivatives",
-        "integrals",
-        "application-of-integrals",
-        "differential-equations"
-      ],
-      "requiresPartInternalChoiceMarks": [
-        1
+        "integrals"
       ]
     }
   ],
@@ -675,6 +669,7 @@
   "notes": [
     "Section D is four 5-mark long answers; Section E is three 4-mark case studies. The previous authoring blueprint had these reversed.",
     "Unit marks: Relations 8, Algebra 10, Calculus 35, Vectors/3D 14, Linear Programming 5, Probability 8.",
-    "ExamGuru practice blueprint; not a CBSE-issued paper."
+    "ExamGuru practice blueprint; not a CBSE-issued paper.",
+    "Internal choices follow the 2026-27 sample-paper positions: B questions 21 and 23; C questions 28, 29 and 30; D questions 32 and 34; one 2-mark subpart in each of E questions 36 and 37. E question 38 uses two 2-mark parts without internal choice."
   ]
 }

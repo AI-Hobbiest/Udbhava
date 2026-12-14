@@ -877,6 +877,11 @@ jobs:
         run: node tests/gamification.test.js && node tests/app-shell.test.js && node tests/report-print.test.js
       - name: Test Admin Workspace data handling and safety boundaries
         run: node tests/admin-workspace.test.js && node tests/account-contract.test.js && node tests/static-accounts.test.js
+      - name: Render and validate Class XII Mathematics model papers
+        run: |
+          python3 -m pip install --quiet reportlab pypdf
+          python3 scripts/render_class12_math_model_papers.py --catalogue _site/data/class12-mathematics-model-papers-2026-27.json --output-dir _site/assets/class12-model-papers/mathematics
+          python3 tests/class12-math-release.test.py --site-root _site
       - name: Configure production GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
