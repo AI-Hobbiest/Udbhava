@@ -778,7 +778,7 @@ jobs:
           for (const required of ['id="dashboardTitle"','id="levelNumber"','id="levelProgressFill"','id="scoreTrendChart"','id="subjectAccuracyChart"','id="weeklyActivityChart"','id="badgeGrid"']) {
             if (!dashboard.includes(required)) throw new Error('Dashboard feature missing: '+required);
           }
-          const dashboardScripts=['./js/storage.js','./js/profile-model.js','./js/gamification.js','./js/dashboard-manager.js','./js/app-shell.js'].map(src=>dashboard.indexOf(src));
+          const dashboardScripts=['./js/storage.js','./js/profile-model.js','./js/gamification.js','./js/student-subject-catalog.js','./js/dashboard-manager.js','./js/app-shell.js'].map(src=>dashboard.indexOf(src));
           if (dashboardScripts.some(index=>index<0) || !dashboardScripts.every((index,i)=>i===0||dashboardScripts[i-1]<index)) throw new Error('Dashboard scripts are missing or out of order.');
           // The homepage is now the sign-in landing page. Validate its current contract,
           // rather than requiring profile and subject links from the retired homepage layout.
@@ -798,8 +798,27 @@ jobs:
             if (!shell.includes(required)) throw new Error('Role-aware navigation is missing '+required);
           }
           const dashboardLanding=fs.readFileSync('_site/dashboard.html','utf8');
-          for (const slug of ['subject=science','subject=mathematics','subject=english','subject=social-science','subject=hindi','subject=mathematics-sof','subject=science-sof']) {
-            if (!dashboardLanding.includes(slug)) throw new Error('Dashboard subject launch link is missing '+slug);
+          const studentSubjectCatalog=fs.readFileSync('_site/js/student-subject-catalog.js','utf8');
+          const dashboardManager=fs.readFileSync('_site/js/dashboard-manager.js','utf8');
+          const classCatalogue=JSON.parse(fs.readFileSync('_site/data/classes.json','utf8'));
+          const class12=classCatalogue.classes.find(row=>String(row.classId)==='12'&&row.active!==false);
+          const expectedClass12=['physics','chemistry','mathematics','biology','computer-science'];
+          if (!dashboardLanding.includes('id="subjectLaunchCards"') || !dashboardLanding.includes('./js/student-subject-catalog.js') ||
+              !studentSubjectCatalog.includes('fetch("./data/classes.json"') || !dashboardManager.includes('catalogue.load(classId)')) {
+            throw new Error('Dashboard does not load the shared activated-subject catalogue.');
+          }
+          if (!class12 || JSON.stringify(class12.subjects)!==JSON.stringify(expectedClass12)) {
+            throw new Error('Class 12 activation catalogue does not contain only Physics, Chemistry, Mathematics, Biology and Computer Science.');
+          }
+          for (const subject of expectedClass12) {
+            const bankPath='_site/data/class-12-'+subject+'.json';
+            if (!fs.existsSync(bankPath)) throw new Error('Class 12 learner bank is missing: '+bankPath);
+            const bank=JSON.parse(fs.readFileSync(bankPath,'utf8'));
+            const questionCount=Array.isArray(bank)?bank.reduce((total,chapter)=>total+(Array.isArray(chapter.questions)?chapter.questions.length:0),0):0;
+            if (!questionCount) throw new Error('Class 12 learner bank is empty: '+bankPath);
+          }
+          if (studentSubjectCatalog.includes('class-12-science.json') || class12.subjects.includes('science')) {
+            throw new Error('Invalid generic Science bank or menu entry is present for Class 12.');
           }
           const pyqPage=fs.readFileSync('_site/pyq-library.html','utf8');
           const pyqScript=fs.readFileSync('_site/js/pyq-library.js','utf8');
