@@ -156,7 +156,7 @@ assert.ok(pageAccess.includes('const clatRoute=page==="clat.html"||page==="clat-
 assert.ok(homepage.includes('id="adminLoginForm"'),"landing page offers the temporary admin username/password form");
 assert.ok(homepage.includes('login-page.js'),"landing page loads the login flow");
 assert.ok(homepage.includes('Sign in as administrator'),"admin sign-in has a clear submit action");
-assert.ok(dashboard.includes('id="subjects"')&&dashboard.includes('id="subjectLaunchCards"')&&dashboard.includes("student-subject-catalog.js")&&dashboardManager.includes("C10StudentSubjectCatalog.load"),"dashboard builds subject launch cards dynamically from the activated subject catalogue");
+assert.ok(dashboard.includes('id="subjects"')&&dashboard.includes('id="subjectLaunchCards"')&&dashboard.includes("student-subject-catalog.js")&&dashboardManager.includes("C10StudentSubjectCatalog")&&dashboardManager.includes("catalogue.load(classId)"),"dashboard builds subject launch cards dynamically from the activated subject catalogue");
 assert.ok(nav.includes("aria-expanded")&&nav.includes("c10-nav-group-trigger")&&nav.includes("c10-nav-submenu"),"sidebar groups use accessible expandable submenu controls");
 assert.ok(nav.includes('event.key==="Escape"'));
 assert.ok(nav.includes('const file=last.includes(".")?last:"index.html"'),"GitHub Pages project root resolves as index");
