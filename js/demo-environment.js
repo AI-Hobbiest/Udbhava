@@ -339,6 +339,38 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     } catch (_) {}
     return {removed:targets.length};
   }
+  function orphanDemoInstitutions() {
+    if (!isPlatformAdmin()) throw new Error("Only Platform Admin can inspect orphaned demo institutions.");
+    const {iam}=services(), users=iam.allUsers();
+    const protectedIds=new Set([iam.institutionId,iam.directInstitutionId,"TEST-INSTITUTION-001","INST-DIRECT-001"]);
+    return iam.institutions().filter(inst=>{
+      if (!inst || protectedIds.has(inst.institutionId) || !String(inst.institutionId||"").startsWith("INST-LOCAL-") || !/demo/i.test(String(inst.name||""))) return false;
+      const members=users.filter(user=>(user.roles||[]).some(role=>role.institutionId===inst.institutionId));
+      if (!members.length || !members.some(user=>(user.roles||[]).some(role=>role.institutionId===inst.institutionId&&role.role==="principal"))) return false;
+      return members.every(user=>/@examguru\.demo$/i.test(String(user.username||"")) && (user.roles||[]).every(role=>role.institutionId===inst.institutionId));
+    }).map(inst=>{
+      const members=users.filter(user=>(user.roles||[]).some(role=>role.institutionId===inst.institutionId));
+      return {institutionId:inst.institutionId,name:inst.name,principalCount:members.filter(user=>(user.roles||[]).some(role=>role.role==="principal"&&role.institutionId===inst.institutionId)).length,accountCount:members.length};
+    });
+  }
+  function cleanupOrphanDemoInstitutions(institutionIds) {
+    if (!isPlatformAdmin()) throw new Error("Only Platform Admin can remove orphaned demo institutions.");
+    if (!Array.isArray(institutionIds) || !institutionIds.length) throw new Error("Select at least one verified orphaned demo institution.");
+    const selected=[...new Set(institutionIds.map(String))],candidates=orphanDemoInstitutions(),removed=[];
+    selected.forEach(institutionId=>{
+      const candidate=candidates.find(row=>row.institutionId===institutionId);
+      if (!candidate) throw new Error("Cleanup stopped: "+institutionId+" is not a verified orphaned demo institution. No unverified institution was removed.");
+      const environmentId="ORPHAN-CLEANUP-"+institutionId;
+      const {iam,data,content}=services();
+      iam.markDemoEnvironment(institutionId,environmentId);
+      if (!content || typeof content.removeDemoEnvironment!=="function" || content.removeDemoEnvironment(institutionId,environmentId)===false) throw new Error("Could not clear demo learning content for "+institutionId+".");
+      if (!data || typeof data.removeDemoEnvironment!=="function" || data.removeDemoEnvironment(institutionId,environmentId)===false) throw new Error("Could not clear demo academic data for "+institutionId+".");
+      const userIds=iam.allUsers().filter(user=>(user.roles||[]).some(role=>role.institutionId===institutionId)).map(user=>user.userId);
+      if (iam.removeDemoEnvironment(institutionId,environmentId,userIds)!==true) throw new Error("Could not remove demo accounts for "+institutionId+".");
+      removed.push({institutionId,principalCount:candidate.principalCount,accountCount:candidate.accountCount});
+    });
+    return {removed:removed.length,principals:removed.reduce((sum,row)=>sum+row.principalCount,0),accounts:removed.reduce((sum,row)=>sum+row.accountCount,0),institutions:removed};
+  }
   function cleanupOnLogout() {
     if (!isPlatformAdmin()) return {removed:0,preserved:0};
     /* Keep the one-time demo suite in this browser profile. Incognito has its own isolated storage. */
@@ -415,7 +447,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       }
     });
   }
-  const api = Object.freeze({create,cleanup,cleanupOnLogout,ensurePrincipalAccounts,previewOptions,readManifest,isPlatformAdmin});
+  const api = Object.freeze({create,cleanup,cleanupOnLogout,ensurePrincipalAccounts,previewOptions,readManifest,isPlatformAdmin,orphanDemoInstitutions,cleanupOrphanDemoInstitutions});
   window.ExamGuruDemoEnvironment = api;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",mountWizard,{once:true});
   else mountWizard();
