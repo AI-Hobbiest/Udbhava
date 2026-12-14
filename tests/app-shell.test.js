@@ -291,6 +291,7 @@ const pyqPage=fs.readFileSync("pyq-library.html","utf8");
 const pyqScript=fs.readFileSync("js/pyq-library.js","utf8");
 const pyqData=JSON.parse(fs.readFileSync("data/cbse-class10-pyq.json","utf8"));
 assert.ok(nav.includes('label:"CBSE Previous Year Papers"')&&nav.includes('href:"./pyq-library.html"')&&nav.includes('classIds:["10"]'),"Class 10 navigation exposes a dedicated CBSE previous-year paper library");
+assert.ok(nav.includes('label:"Class 12 PYQs, Sample & Model Papers"')&&nav.includes('href:"./class12-assessment-library.html"')&&nav.includes('classIds:["12"]'),"Class 12 students receive a dedicated PYQ, sample and model-paper library shortcut");
 assert.ok(pyqPage.includes('id="pyqSubject"')&&pyqPage.includes('id="pyqYear"')&&pyqPage.includes('id="pyqExam"')&&pyqPage.includes('id="pyqList"'),"Class 10 PYQ library exposes subject/year/exam filters and paper cards");
 assert.ok(pyqPage.includes("./js/pyq-library.js")&&pyqPage.includes("./js/page-access.js"),"PYQ library loads its catalogue and student route guard");
 assert.equal(pyqData.schemaVersion,2,"PYQ catalogue uses the verified record schema");
