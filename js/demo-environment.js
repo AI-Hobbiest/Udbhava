@@ -119,6 +119,10 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
   function create(input) {
     const options = input || {};
     if (!isPlatformAdmin()) throw new Error("Sign in as Platform Admin to prepare a demo workspace.");
+    const existing = readManifest();
+    if (existing.length) return clone(existing[0]);
+    const orphan = services().iam.institutions().find(item => item.demoEnvironmentId);
+    if (orphan) throw new Error("A demo institution already exists in this browser, but its manifest is missing. Restore or clean up that demo before creating another one.");
     if (window.ExamGuruBrowserMemory && !window.ExamGuruBrowserMemory.persistentBackend()) throw new Error("BROWSER MEMORY UNAVAILABLE: Safari or this browser is blocking both website storage and session storage. Enable website data for this site, then reload Udbhava and create the demo again.");
     if (options.source === "demo-account" && options.accountRulesConfirmed !== true) throw new Error("Please confirm that demo profiles should follow the standard account-creation rules.");
     const api = services(), iam = api.iam, data = api.data, storage = api.storage;
@@ -336,8 +340,9 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     return {removed:targets.length};
   }
   function cleanupOnLogout() {
-    if (!isPlatformAdmin()) return {removed:0};
-    return cleanup();
+    if (!isPlatformAdmin()) return {removed:0,preserved:0};
+    /* Keep the one-time demo suite in this browser profile. Incognito has its own isolated storage. */
+    return {removed:0,preserved:readManifest().length};
   }
   /* Upgrade demo workspaces created before the Principal persona was introduced. */
   function ensurePrincipalAccounts() {
