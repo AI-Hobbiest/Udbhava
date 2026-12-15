@@ -102,7 +102,7 @@ assert.ok(userManagementPage.includes('<option value="principal">Principal</opti
 assert.ok(institutionCss.includes('box-sizing:border-box')&&institutionCss.includes('min-width:0')&&institutionCss.includes('@media(max-width:700px)'),"Institution Operations styles prevent input overflow and adapt to mobile widths");
 assert.ok(nav.includes('auth:"parent"')&&nav.includes('href:"./parent.html"')&&nav.includes('group:"Family"'),"parent navigation is isolated to the Family submenu");
 assert.ok(nav.includes('label:"Exam Paper Practice"')&&nav.includes('href:"./exam-practice.html"'),"Class 10 students can open full-paper self-study practice");
-assert.ok(nav.includes('classIds:["6","10"]')&&nav.includes('if(item.classIds&&!item.classIds.includes(String(auth.classId||"")))return false;'),
+assert.ok(nav.includes('classIds:["6","10","12"]')&&nav.includes('if(item.classIds&&!item.classIds.includes(String(auth.classId||"")))return false;'),
   "Class 6 and Class 10 students see the class-safe Exam Paper Practice entry");
 assert.ok(nav.includes('href:"./parent.html#exam-paper-practice"')&&parentPage.includes('id="exam-paper-practice"'),
   "parents have a dedicated Exam Paper Practice guide destination");
@@ -291,8 +291,7 @@ assert.ok(examPracticeScript.includes("startTimer")&&examPracticeScript.includes
 const pyqPage=fs.readFileSync("pyq-library.html","utf8");
 const pyqScript=fs.readFileSync("js/pyq-library.js","utf8");
 const pyqData=JSON.parse(fs.readFileSync("data/cbse-class10-pyq.json","utf8"));
-assert.ok(nav.includes('label:"CBSE Previous Year Papers"')&&nav.includes('href:"./pyq-library.html"')&&nav.includes('classIds:["10"]'),"Class 10 navigation exposes a dedicated CBSE previous-year paper library");
-assert.ok(nav.includes('label:"Class 12 PYQs, Sample & Model Papers"')&&nav.includes('href:"./class12-assessment-library.html"')&&nav.includes('classIds:["12"]'),"Class 12 students receive a dedicated PYQ, sample and model-paper library shortcut");
+assert.ok(nav.includes('label:"CBSE Previous Year Papers"')&&nav.includes('href:"./pyq-library.html"')&&nav.includes('classIds:["10","12"]')&&!nav.includes('label:"Class 12 PYQs, Sample & Model Papers"'),"Classes 10 and 12 share one CBSE Previous Year Papers library entry");
 assert.ok(pyqPage.includes('id="pyqSubject"')&&pyqPage.includes('id="pyqYear"')&&pyqPage.includes('id="pyqExam"')&&pyqPage.includes('id="pyqList"'),"Class 10 PYQ library exposes subject/year/exam filters and paper cards");
 assert.ok(pyqPage.includes("./js/pyq-library.js")&&pyqPage.includes("./js/page-access.js"),"PYQ library loads its catalogue and student route guard");
 assert.equal(pyqData.schemaVersion,2,"PYQ catalogue uses the verified record schema");
@@ -307,7 +306,7 @@ assert.ok(pyqData.archives.questionPapers.includes("cbse.gov.in")&&pyqData.archi
 assert.ok(pyqPage.includes("original CBSE question-paper PDFs")&&pyqPage.includes("served unchanged")&&pyqPage.includes("CBSE Website Policy"),"The portal explains that unchanged source PDFs are extracted and attributed in the portal");
 assert.ok(pyqScript.includes("Open PDF")&&pyqScript.includes("Download PDF")&&pyqScript.includes("safeLocalPdf"),"PYQ cards validate and provide separate in-portal PDF open and download actions");
 assert.ok(pyqScript.includes("paperDownloadError")&&pyqScript.includes("Open official CBSE ZIP package")&&pyqScript.includes("!(withheld||[]).length"),"temporary extraction failures keep a source ZIP fallback but never bypass rights-review withholding");
-assert.ok(accessScript.includes('page==="pyq-library.html"')&&accessScript.includes('class10Route&&String(session.classId||"")!=="10"'),"PYQ library route is restricted to Class 10 students");
+assert.ok(accessScript.includes('page==="pyq-library.html"')&&accessScript.includes('cbsePyqRoute&&!["10","12"].includes(String(session.classId||""))'),"Shared CBSE PYQ library route is restricted to Class 10 and Class 12 students");
 new Function(pyqScript);
 
 const iamStore=fs.readFileSync("js/iam-local-store.js","utf8");
