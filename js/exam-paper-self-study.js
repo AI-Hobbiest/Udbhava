@@ -82,19 +82,38 @@ async function renderPublishedModelPaperHub(classId){
  for(const entry of entries){
   const result=await fetch(entry.catalogueUrl,{cache:"no-store"});if(!result.ok)throw Error("A published model-paper catalogue is unavailable.");
   const catalog=await result.json();
-  if(!catalog||!Array.isArray(catalog.papers)||!catalog.papers.length||String(catalog.classId)!==String(classId)||Number(catalog.paperCount)!==catalog.papers.length)throw Error("A published model-paper catalogue failed validation.");
+  if(!catalog||String(catalog.classId)!==String(classId))throw Error("A published model-paper catalogue failed validation.");
   const section=document.createElement("section");section.className="exam-card";
   const heading=document.createElement("h3");heading.textContent=entry.subjectTitle||entry.subjectId;
-  const detail=document.createElement("p");detail.className="exam-muted";detail.textContent=catalog.paperCount+" published papers · "+(entry.totalMarks||catalog.totalMarks||"")+" marks · "+(entry.durationMinutes||catalog.durationMinutes||"")+" minutes";
+  const detail=document.createElement("p");detail.className="exam-muted";
   const grid=document.createElement("div");grid.className="class6-exam-hub-grid";
-  catalog.papers.slice().sort((a,b)=>Number(a.paperNumber)-Number(b.paperNumber)).forEach(paper=>{
-   const url=String(paper.pdfUrl||"");if(!url.startsWith(entry.pdfRoot)||!url.endsWith(".pdf")||url.includes(".."))throw Error("A published model-paper PDF path failed validation.");
-   const card=document.createElement("article");card.className="class6-exam-hub-card";
-   const title=document.createElement("strong");title.textContent=paper.title||("Model Paper "+paper.paperNumber);
-   const meta=document.createElement("span");meta.textContent=(paper.totalQuestions||"")+" questions · "+(paper.totalMarks||catalog.totalMarks||entry.totalMarks||"")+" marks · "+(paper.durationMinutes||catalog.durationMinutes||entry.durationMinutes||"")+" minutes";
-   const action=document.createElement("a");action.className="class6-exam-hub-action";action.href=url;action.target="_blank";action.rel="noopener noreferrer";action.textContent="Open student paper PDF";
-   card.append(title,meta,action);grid.appendChild(card);
-  });
+  if(entry.catalogueType==="official-sqp"){
+   if(!Array.isArray(catalog.subjects)||!catalog.subjects.length)throw Error("The official sample-paper catalogue is invalid.");
+   detail.textContent=catalog.academicSession+" · Official CBSE sample papers and marking schemes";
+   catalog.subjects.forEach(subject=>{
+    const card=document.createElement("article");card.className="class6-exam-hub-card";
+    const title=document.createElement("strong");title.textContent=subject.subjectName||subject.subjectId;
+    const meta=document.createElement("span");meta.textContent=(subject.academicYear||catalog.academicSession)+" · Subject code "+subject.subjectCode+" · "+(subject.format?.totalMarks||"")+" marks";
+    const actions=document.createElement("span");actions.style.display="flex";actions.style.gap="8px";actions.style.flexWrap="wrap";
+    for(const item of [{url:subject.sampleQuestionPaperUrl,label:"Sample paper PDF"},{url:subject.markingSchemeUrl,label:"Marking scheme PDF"}]){
+     let valid=false;try{const u=new URL(item.url);valid=u.protocol==="https:"&&u.hostname==="cbseacademic.nic.in"&&u.pathname.startsWith("/web_material/SQP/")&&u.pathname.endsWith(".pdf");}catch(_){}
+     if(!valid)throw Error("An official sample-paper link failed validation.");
+     const a=document.createElement("a");a.className="class6-exam-hub-action";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.label;actions.appendChild(a);
+    }
+    card.append(title,meta,actions);grid.appendChild(card);
+   });
+  }else{
+   if(!Array.isArray(catalog.papers)||!catalog.papers.length||Number(catalog.paperCount)!==catalog.papers.length)throw Error("A published model-paper catalogue failed validation.");
+   detail.textContent=catalog.paperCount+" published papers · "+(entry.totalMarks||catalog.totalMarks||"")+" marks · "+(entry.durationMinutes||catalog.durationMinutes||"")+" minutes";
+   catalog.papers.slice().sort((a,b)=>Number(a.paperNumber)-Number(b.paperNumber)).forEach(paper=>{
+    const url=String(paper.pdfUrl||"");if(!url.startsWith(entry.pdfRoot)||!url.endsWith(".pdf")||url.includes(".."))throw Error("A published model-paper PDF path failed validation.");
+    const card=document.createElement("article");card.className="class6-exam-hub-card";
+    const title=document.createElement("strong");title.textContent=paper.title||("Model Paper "+paper.paperNumber);
+    const meta=document.createElement("span");meta.textContent=(paper.totalQuestions||"")+" questions · "+(paper.totalMarks||catalog.totalMarks||entry.totalMarks||"")+" marks · "+(paper.durationMinutes||catalog.durationMinutes||entry.durationMinutes||"")+" minutes";
+    const action=document.createElement("a");action.className="class6-exam-hub-action";action.href=url;action.target="_blank";action.rel="noopener noreferrer";action.textContent="Open student paper PDF";
+    card.append(title,meta,action);grid.appendChild(card);
+   });
+  }
   section.append(heading,detail,grid);hub.appendChild(section);
  }
  return true;
