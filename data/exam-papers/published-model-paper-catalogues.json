@@ -4,6 +4,14 @@
   "catalogues": [
     {
       "classId": "12",
+      "subjectId": "official-sample-papers",
+      "subjectTitle": "Official CBSE Sample Papers · 2026–27",
+      "catalogueType": "official-sqp",
+      "catalogueUrl": "./data/cbse-class12-model-papers.json",
+      "enabled": true
+    },
+    {
+      "classId": "12",
       "subjectId": "mathematics",
       "subjectTitle": "Mathematics (041)",
       "catalogueUrl": "./data/class12-mathematics-model-papers-2026-27.json",
