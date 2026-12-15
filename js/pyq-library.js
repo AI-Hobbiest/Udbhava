@@ -54,7 +54,7 @@ function render(){
   }else{
    const actions=document.createElement("div");actions.className="pyq-actions";
    if(safeOfficialUrl(item.paperUrl))actions.appendChild(link(item.paperUrl,item.paperFormat==="PDF"?"Open CBSE question paper PDF":"Open CBSE question paper ZIP"));
-   if(safeOfficialUrl(item.markingSchemeUrl))actions.appendChild(link(item.markingSchemeUrl,item.markingSchemeFormat==="PDF"?"Open marking scheme PDF":"Open marking scheme ZIP",true));
+   if(safeOfficialUrl(item.markingSchemeUrl))actions.appendChild(link(item.markingSchemeUrl,item.markingSchemeFormat==="PDF"?"Open marking scheme PDF":"Open marking scheme ZIP"));
    card.appendChild(actions);
   }
   if(item.schemeNote){const scheme=document.createElement("p");scheme.className="pyq-note";scheme.textContent=item.schemeNote;card.appendChild(scheme);}
