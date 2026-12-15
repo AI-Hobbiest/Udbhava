@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "cbse-pyq-catalogue-registry",
+  "catalogues": [
+    {
+      "classId": "10",
+      "catalogueUrl": "./data/cbse-class10-pyq.json",
+      "pdfManifestUrl": "./data/cbse-class10-pyq-files.json",
+      "enabled": true
+    },
+    {
+      "classId": "12",
+      "catalogueUrl": "./data/cbse-class12-pyq.json",
+      "enabled": true
+    }
+  ]
+}

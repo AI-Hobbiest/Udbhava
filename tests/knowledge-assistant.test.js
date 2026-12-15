@@ -66,7 +66,7 @@ assert.ok(shell.includes("udbhava-signature-ai.css?v=20261208-indigo-ai-v1")&&sh
 const aiSignature=fs.readFileSync("css/udbhava-signature-ai.css","utf8");
 assert.ok(aiSignature.includes(".eg-ka-messages")&&aiSignature.includes(".eg-ka-input")&&aiSignature.includes(".eg-ka-source"),"AI Signature styles preserve the existing assistant message, input and source-link components");
 const adminShellVersion="app-shell.js?v=20261215-p1-accessibility-v1";
-const learnShellVersion="app-shell.js?v=20261215-p1-accessibility-v1";
+const learnShellVersion="app-shell.js?v=20261215-shared-assessment-refactor-v1";
 const institutionShellVersion="app-shell.js?v=20261215-p1-accessibility-v1";
 const teacherSpaceShellVersion="app-shell.js?v=20261211-role-personas-v1";
 assert.ok(fs.readFileSync("admin.html","utf8").includes(adminShellVersion));

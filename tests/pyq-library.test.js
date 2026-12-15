@@ -12,7 +12,7 @@ assert.ok(script.includes('DATA_URL="./data/cbse-class10-pyq.json"'));
 assert.ok(script.includes("safeExternalLink"));
 assert.ok(!script.includes("cbse-papers/files/"),"student PYQ page must not depend on locally mirrored PDFs");
 assert.ok(!script.includes("cbse-class10-pyq-files.json"),"staging PYQ page must load the compact catalogue only");
-assert.ok(productionScript.includes("safeLocalPdf"),"production retains its existing local PDF library behavior");
+assert.ok(productionScript.includes("safeLocalPdf")&&productionScript.includes("safeOfficialUrl"),"production uses the shared validated source and local-PDF handling");
 assert.ok(workflow.includes("cp js/pyq-library.js _site/js/pyq-library.js"),"production must publish the local-PDF-capable PYQ library");
 assert.ok(!workflow.includes("cp staging-overrides/pyq-library.html _site/pyq-library.html"),"staging overrides must never replace production assets");
 assert.ok(workflow.includes("cp staging-overrides/pyq-library.html _staging/pyq-library.html"),"staging-only PYQ page is applied to the staging copy");

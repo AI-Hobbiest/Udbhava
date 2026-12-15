@@ -184,7 +184,6 @@ jobs:
           cp parent.html _site/parent.html
           cp exam-practice.html _site/exam-practice.html
           cp pyq-library.html _site/pyq-library.html
-          cp class12-assessment-library.html _site/class12-assessment-library.html
           cp clat.html _site/clat.html
           cp help.html _site/help.html
           cp assigned-test.html _site/assigned-test.html
@@ -284,7 +283,6 @@ jobs:
           cp js/parent-assessments.js _site/js/parent-assessments.js
           cp js/exam-paper-self-study.js _site/js/exam-paper-self-study.js
           cp js/pyq-library.js _site/js/pyq-library.js
-          cp js/class12-assessment-library.js _site/js/class12-assessment-library.js
           cp js/clat-engine.js _site/js/clat-engine.js
           cp js/clat-dashboard-model.js _site/js/clat-dashboard-model.js
           cp js/clat-dashboard.js _site/js/clat-dashboard.js
@@ -666,7 +664,7 @@ jobs:
             }
             console.log('Validated '+name+': '+data.length+' topics, '+questionCount+' MCQs.');
           }
-          for (const file of ['practice.html','profile.html','dashboard.html','learning.html','study.html','parent.html','admin.html','exam-practice.html','clat.html','clat-dashboard.html','help.html','class12-assessment-library.html','js/class12-assessment-library.js','js/competency-tagger.js','js/exam-paper-self-study.js','css/admin.css','js/admin-manager.js','js/cbse-mcq-review.js','js/student-auth.js','js/static-account-admin.js','js/family-access-admin.js','js/parent-dashboard.js','js/report-print.js','data/family-access.json','data/student-accounts.json','data/classes.json','data/class-12-curriculum.json','data/class12-physics-model-papers-2026-27.json','data/cbse-class12-model-papers.json','data/knowledge-base.json','css/branding.css','css/app-shell.css','css/theme-roles.css','css/theme-roles-v2.css','css/theme-soft-spectrum.css','css/udbhava-signature.css','css/udbhava-signature-dashboard.css','css/udbhava-signature-campus.css','css/udbhava-signature-ai.css','css/udbhava-signature-studio.css','css/udbhava-signature-admin.css','css/question-media.css','js/app-shell.js','js/student-subject-catalog.js','js/gamification.js','js/dashboard-manager.js','js/storage.js','js/question-bank.js','js/session-model.js','js/learning-model.js','js/learning-center.js','js/study-model.js','js/study-library.js','js/profile-model.js','js/profile-manager.js','js/quiz-engine.js','data/contracts/v1/question-bank.schema.json','data/contracts/v1/question-bank-import.schema.json','data/contracts/v1/student-profile.schema.json','data/contracts/v1/answer-record.schema.json','data/contracts/v1/test-attempt.schema.json','data/contracts/v1/local-store-envelope.schema.json','data/contracts/v1/backup.schema.json','data/science.json','data/mathematics.json','data/english.json','data/social-science.json','data/hindi.json','data/class-3-mathematics.json','data/class-3-mathematics-sof.json','data/class-6-science.json','data/class-6-mathematics.json','data/class-6-english.json','data/class-6-social-science.json','data/class-6-mathematics-sof.json','data/class-6-science-sof.json']) {
+          for (const file of ['practice.html','profile.html','dashboard.html','learning.html','study.html','parent.html','admin.html','exam-practice.html','clat.html','clat-dashboard.html','help.html','js/competency-tagger.js','js/exam-paper-self-study.js','css/admin.css','js/admin-manager.js','js/cbse-mcq-review.js','js/student-auth.js','js/static-account-admin.js','js/family-access-admin.js','js/parent-dashboard.js','js/report-print.js','data/family-access.json','data/student-accounts.json','data/classes.json','data/class-12-curriculum.json','data/class12-physics-model-papers-2026-27.json','data/cbse-class12-model-papers.json','data/knowledge-base.json','css/branding.css','css/app-shell.css','css/theme-roles.css','css/theme-roles-v2.css','css/theme-soft-spectrum.css','css/udbhava-signature.css','css/udbhava-signature-dashboard.css','css/udbhava-signature-campus.css','css/udbhava-signature-ai.css','css/udbhava-signature-studio.css','css/udbhava-signature-admin.css','css/question-media.css','js/app-shell.js','js/student-subject-catalog.js','js/gamification.js','js/dashboard-manager.js','js/storage.js','js/question-bank.js','js/session-model.js','js/learning-model.js','js/learning-center.js','js/study-model.js','js/study-library.js','js/profile-model.js','js/profile-manager.js','js/quiz-engine.js','data/contracts/v1/question-bank.schema.json','data/contracts/v1/question-bank-import.schema.json','data/contracts/v1/student-profile.schema.json','data/contracts/v1/answer-record.schema.json','data/contracts/v1/test-attempt.schema.json','data/contracts/v1/local-store-envelope.schema.json','data/contracts/v1/backup.schema.json','data/science.json','data/mathematics.json','data/english.json','data/social-science.json','data/hindi.json','data/class-3-mathematics.json','data/class-3-mathematics-sof.json','data/class-6-science.json','data/class-6-mathematics.json','data/class-6-english.json','data/class-6-social-science.json','data/class-6-mathematics-sof.json','data/class-6-science-sof.json']) {
             if (!fs.existsSync('_site/'+file)) throw new Error('Missing deployed site file: '+file);
           }
           const examPractice=fs.readFileSync('_site/exam-practice.html','utf8');
@@ -823,6 +821,8 @@ jobs:
           const pyqPage=fs.readFileSync('_site/pyq-library.html','utf8');
           const pyqScript=fs.readFileSync('_site/js/pyq-library.js','utf8');
           const pyqData=JSON.parse(fs.readFileSync('_site/data/cbse-class10-pyq.json','utf8'));
+          const pyqRegistry=JSON.parse(fs.readFileSync('_site/data/exam-papers/pyq-catalogue-registry.json','utf8'));
+          const modelPaperRegistry=JSON.parse(fs.readFileSync('_site/data/exam-papers/published-model-paper-catalogues.json','utf8'));
           const pyqFiles=JSON.parse(fs.readFileSync('_site/data/cbse-class10-pyq-files.json','utf8'));
           const mcqReview=JSON.parse(fs.readFileSync('_site/data/cbse-class10-mcq-review-queue.json','utf8'));
           if (mcqReview.kind!=='cbse-class10-mcq-review-queue' || mcqReview.classId!=='10' || mcqReview.candidateCount!==mcqReview.candidates.length) throw new Error('CBSE MCQ review queue is incomplete.');
@@ -835,7 +835,7 @@ jobs:
             if ((candidate.proposedAnswers||[]).some(answer=>answer.verificationStatus!=='unverified')) throw new Error('CBSE answer-key proposal was marked verified without review.');
           }
           const pyqIds=new Set();
-          if (!pyqPage.includes('./js/pyq-library.js') || !pyqScript.includes('safeExternalLink') || pyqData.schemaVersion!==2 || pyqData.kind!=='cbse-class10-pyq-catalog' || pyqData.records.length!==42) throw new Error('Class 10 CBSE PYQ portal catalogue is incomplete.');
+          if (!pyqPage.includes('./js/pyq-library.js') || !pyqScript.includes('safeOfficialUrl') || !pyqScript.includes('pyq-catalogue-registry.json') || pyqData.schemaVersion!==2 || pyqData.kind!=='cbse-class10-pyq-catalog' || pyqData.records.length!==42 || pyqRegistry.kind!=='cbse-pyq-catalogue-registry' || !pyqRegistry.catalogues.some(item=>item.classId==='10') || !pyqRegistry.catalogues.some(item=>item.classId==='12') || modelPaperRegistry.kind!=='published-model-paper-catalogue-registry') throw new Error('Shared CBSE assessment catalogue registry is incomplete.');
           if (pyqFiles.schemaVersion!==1 || pyqFiles.kind!=='cbse-class10-pyq-pdf-manifest' || pyqFiles.classId!=='10' || pyqFiles.records.length!==42) throw new Error('Extracted CBSE PDF manifest is incomplete.');
           if (pyqFiles.schemaVersion!==1 || pyqFiles.kind!=='cbse-class10-pyq-pdf-manifest' || pyqFiles.classId!=='10' || pyqFiles.records.length!==42) throw new Error('CBSE extraction manifest is incomplete.');
           for (const row of pyqFiles.records) {
