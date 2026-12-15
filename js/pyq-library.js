@@ -25,7 +25,7 @@ function fileGroup(title,files,withheld,fallbackUrl,downloadError){
  });
  if(!files.length){
   const empty=document.createElement("p");empty.className="pyq-note";empty.textContent=downloadError?"The PDF extraction is unavailable for this record.":"No locally published PDF is available for this file group.";list.appendChild(empty);
-  if(safeOfficialUrl(fallbackUrl))list.appendChild(link(fallbackUrl,/\.pdf$/i.test(fallbackUrl)?"Open official CBSE PDF":"Open official CBSE ZIP package"));
+  if(downloadError&&!withheld.length&&safeOfficialUrl(fallbackUrl))list.appendChild(link(fallbackUrl,/\.pdf$/i.test(fallbackUrl)?"Open official CBSE PDF":"Open official CBSE ZIP package"));
  }
  if(withheld.length){const note=document.createElement("p");note.className="pyq-review-note";note.textContent=withheld.length+" file(s) are withheld for rights review and are not redistributed.";list.appendChild(note);}
  section.appendChild(list);return section;
