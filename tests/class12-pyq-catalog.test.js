@@ -17,7 +17,7 @@ for(const entry of entries){
 const page=fs.readFileSync(path.join(root,"pyq-library.html"),"utf8"),script=fs.readFileSync(path.join(root,"js/pyq-library.js"),"utf8");
 assert.ok(page.includes('id="pyqSubject"')&&page.includes('id="pyqYear"')&&page.includes('id="pyqExam"')&&page.includes('id="pyqList"'));
 assert.ok(page.includes("./js/pyq-library.js")&&!page.includes("class12-assessment-library.js"));
-assert.ok(script.includes('cbse-class"+encodeURIComponent(activeClass)+"-pyq.json')&&script.includes("safeOfficialUrl")&&script.includes("safeLocalPdf"));
+assert.ok(script.includes('cbse-class"+encodeURIComponent(activeClass)+"-pyq.json')&&script.includes("safeOfficialUrl")&&script.includes("safeLocalPdf")&&script.includes("catalogue.pdfManifestUrl")&&!script.includes('activeClass==="10"'));
 const practice=fs.readFileSync(path.join(root,"js/exam-paper-self-study.js"),"utf8");
 assert.ok(practice.includes("renderPublishedModelPaperHub")&&!practice.includes("renderClass12ExamHub"));
 assert.ok(practice.includes("published-model-paper-catalogues.json")&&practice.includes('entry.catalogueType==="official-sqp"'));
