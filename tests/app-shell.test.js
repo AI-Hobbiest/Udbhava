@@ -306,7 +306,7 @@ assert.ok(pyqData.archives.questionPapers.includes("cbse.gov.in")&&pyqData.archi
 assert.ok(pyqPage.includes("original CBSE question-paper PDFs")&&pyqPage.includes("served unchanged")&&pyqPage.includes("CBSE Website Policy"),"The portal explains that unchanged source PDFs are extracted and attributed in the portal");
 assert.ok(pyqScript.includes("Open PDF")&&pyqScript.includes("Download PDF")&&pyqScript.includes("safeLocalPdf"),"PYQ cards validate and provide separate in-portal PDF open and download actions");
 assert.ok(pyqScript.includes("paperDownloadError")&&pyqScript.includes("Open official CBSE ZIP package")&&pyqScript.includes("!(withheld||[]).length"),"temporary extraction failures keep a source ZIP fallback but never bypass rights-review withholding");
-assert.ok(accessScript.includes('page==="pyq-library.html"')&&accessScript.includes('class10Route&&String(session.classId||"")!=="10"'),"PYQ library route is restricted to Class 10 students");
+assert.ok(accessScript.includes('page==="pyq-library.html"')&&accessScript.includes('cbsePyqRoute&&!["10","12"].includes(String(session.classId||""))'),"Shared CBSE PYQ library route is restricted to Class 10 and Class 12 students");
 new Function(pyqScript);
 
 const iamStore=fs.readFileSync("js/iam-local-store.js","utf8");
