@@ -3,11 +3,44 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="Class 10 CBSE previous-year question papers and official marking schemes, curated inside ExamGuru Quest.">
-<title>Class 10 Previous Year Papers | ExamGuru Quest</title>
+<meta name="description" content="Unified CBSE previous-year papers, official sample papers and ExamGuru model papers for supported classes.">
+<title>CBSE Previous Year Papers | Udbhava</title>
 <link rel="stylesheet" href="./css/branding.css?v=quest-theme-20261116-pyq-dark-v2">
 <link rel="stylesheet" href="./css/app-shell.css?v=20261115-pyq-theme-v1">
 <style>
+.class12-only{display:none!important}
+.assess-wrap{max-width:1120px;margin:24px auto;padding:0 18px 48px;display:grid;gap:16px;color:var(--c10-ink,#252b46);font-family:Aptos,"Segoe UI",system-ui,sans-serif}
+.assess-wrap *{font-family:inherit;box-sizing:border-box}
+.assess-hero,.assess-card{border:1px solid #e0e4ef;border-radius:18px;padding:clamp(16px,3vw,24px);background:#fff;box-shadow:0 8px 22px rgba(37,43,82,.055)}
+.assess-hero{background:linear-gradient(112deg,#eeebfa 0%,#fbfbfe 54%,#edf6ef 100%)}
+.assess-hero h1{margin:8px 0;color:#25285a;font-size:clamp(1.5rem,4vw,2.15rem)}
+.assess-hero p,.assess-note{color:#66708a;line-height:1.6;margin:0}
+.assess-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.assess-nav a,.assess-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 13px;border:1px solid #51439a;border-radius:11px;background:#51439a;color:#fff!important;text-decoration:none;font-size:.85rem;font-weight:800}
+.assess-nav a.secondary,.assess-link.secondary{background:#f0edfa;color:#4d438c!important;border-color:#dcd6f0}
+.assess-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.assess-field{display:grid;gap:6px;font-weight:800;color:#4b506f}
+.assess-field select{width:100%;min-height:44px;padding:10px;border:1px solid #d8deeb;border-radius:10px;background:#fff;color:#252b46;font:inherit}
+.assess-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.assess-item{border:1px solid #e0e4ef;border-radius:14px;padding:16px;display:grid;gap:9px;background:#fcfcff}
+.assess-item h3{margin:0;color:#302f68;font-size:1rem}
+.assess-meta{font-size:.78rem;color:#6b6e8d;font-weight:800}
+.assess-item p{margin:0;color:#66708a;font-size:.86rem;line-height:1.5}
+.assess-actions{display:flex;flex-wrap:wrap;gap:8px}
+.assess-link{flex:1 1 130px;text-align:center}
+.assess-status{border-left:4px solid #c89b4c;padding:10px 12px;background:#fff8ed;color:#76521d;border-radius:8px;font-size:.86rem;line-height:1.5}
+@media(max-width:720px){.assess-filters{grid-template-columns:1fr}.assess-list{grid-template-columns:1fr}}
+body.eg-theme-dark.c10-shell-ready .assess-wrap{color:#E8EEF4!important}
+body.eg-theme-dark.c10-shell-ready .assess-hero{background:linear-gradient(118deg,#35485A,#3B4357 60%,#354B45)!important;border-color:#536477!important}
+body.eg-theme-dark.c10-shell-ready .assess-hero h1,body.eg-theme-dark.c10-shell-ready .assess-item h3{color:#F1F5F8!important}
+body.eg-theme-dark.c10-shell-ready .assess-hero p,body.eg-theme-dark.c10-shell-ready .assess-note,body.eg-theme-dark.c10-shell-ready .assess-item p{color:#B7C5D2!important}
+body.eg-theme-dark.c10-shell-ready .assess-card,body.eg-theme-dark.c10-shell-ready .assess-item{background:#2F3E4D!important;border-color:#465767!important}
+body.eg-theme-dark.c10-shell-ready .assess-field{color:#D5E0E9!important}
+body.eg-theme-dark.c10-shell-ready .assess-field select{background:#344454!important;color:#E8EEF4!important;border-color:#526477!important}
+body.eg-theme-dark.c10-shell-ready .assess-meta{color:#B7C5D2!important}
+body.eg-theme-dark.c10-shell-ready .assess-status{background:#51483A!important;color:#F0D9AC!important;border-color:#C89B4C!important}
+
+
 .pyq-wrap{max-width:1120px;margin:24px auto;padding:0 18px 48px;display:grid;gap:16px;color:var(--c10-ink,#252b46);font-family:Aptos,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
 .pyq-wrap *{font-family:inherit}
 .pyq-wrap h1,.pyq-wrap h2,.pyq-wrap h3{font-family:inherit;letter-spacing:-.02em}
@@ -111,6 +144,7 @@ body.eg-theme-dark.c10-shell-ready .pyq-wrap a.pyq-link.secondary:active{
 </head>
 <body class="c10-theme-quest">
 <main class="pyq-wrap">
+<div id="class10PyqContent" style="display:grid;gap:16px">
 <section class="pyq-hero">
 <div class="exam-kicker">EXAMGURU QUEST · CLASS 10</div>
 <h1>CBSE Previous Year Papers</h1>
@@ -136,9 +170,41 @@ body.eg-theme-dark.c10-shell-ready .pyq-wrap a.pyq-link.secondary:active{
 <p class="pyq-note">Reproduction follows the CBSE Website Policy, Copyright Policy section B: material is reproduced accurately and without derogatory or misleading context, with prominent source acknowledgement. Any item explicitly identified as copyright of CBSE, an implementation partner or a third party is withheld pending the relevant rights-holder authorisation.</p>
 <p class="pyq-note">Files that contain an explicit copyright marker or cannot be checked for one through PDF text extraction are held back for review, not silently redistributed. 2022 entries are Term II papers.</p>
 </section>
+</div>
+<div id="class12PyqContent" class="class12-only" style="display:grid;gap:16px">
+<section class="pyq-hero"><div class="exam-kicker">UDBHAVA · CBSE CLASS XII</div><h1>CBSE Previous Year & Model Papers</h1><p>One shared CBSE paper library. Select subject, year and examination for official previous-year papers, sample papers and ExamGuru model papers.</p><div class="pyq-pills"><span class="pyq-pill">Official CBSE references</span><span class="pyq-pill">2026–27 sample papers</span><span class="pyq-pill">50 ExamGuru model papers</span></div></section>
+<section class="assess-card" id="c12PyqSection">
+<h2>Previous-year question papers</h2>
+<p class="assess-note">Choose a subject, year and examination. Historical archives open from CBSE's official download. Most subject archives are ZIP packages; some entries are direct PDFs. The files are linked, not yet mirrored in this repository.</p>
+<div class="assess-filters">
+<label class="assess-field">Subject<select id="c12Subject"><option value="all">All subjects</option></select></label>
+<label class="assess-field">Year<select id="c12Year"><option value="all">All years</option></select></label>
+<label class="assess-field">Examination<select id="c12Exam"><option value="all">All examinations</option></select></label>
+</div>
+<p id="c12PyqCount" class="assess-note" role="status" aria-live="polite">Loading archive catalogue…</p>
+<div id="c12PyqList" class="assess-list"></div>
+</section>
+<section class="assess-card" id="c12SqpSection">
+<h2>Official sample papers · 2026–27</h2>
+<p class="assess-note">These are the board-issued sample papers and marking schemes for the 2027 examination. They are reference papers, not the 25 ExamGuru-generated model papers per subject.</p>
+<div id="c12SqpList" class="assess-list"></div>
+</section>
+<section class="assess-card" id="c12GeneratedMathSection">
+<h2>ExamGuru Mathematics model papers · 2026–27</h2>
+<p class="assess-note">Twenty-five original practice papers aligned to the CBSE Class XII Mathematics (041) blueprint. Each paper contains 38 questions for 80 marks and has a downloadable student PDF. The teacher answer keys and marking schemes remain private.</p>
+<div id="c12GeneratedMathList" class="assess-list"></div>
+</section>
+<section class="assess-card" id="c12GeneratedPhysicsSection">
+<h2>ExamGuru Physics model papers · 2026–27</h2>
+<p class="assess-note">Twenty-five original practice papers aligned to the CBSE Class XII Physics (042) structure. Each paper contains 33 questions for 70 marks and three hours, with internal choices at the prescribed question positions. Teacher answer keys and marking schemes remain in the private content repository.</p>
+<div id="c12GeneratedPhysicsList" class="assess-list"></div>
+</section>
+
+</div>
 </main>
 <script src="./js/student-auth.js?v=20261211-role-personas-v1"></script>
 <script src="./js/page-access.js?v=20261211-role-personas-v1"></script>
-<script src="./js/pyq-library.js?v=20261115-cbse-pdf-v1"></script>
+<script src="./js/pyq-library.js?v=20261215-unified-cbse-assessment-v1"></script>
+<script src="./js/class12-assessment-library.js?v=20261215-unified-cbse-assessment-v1"></script>
 <script src="./js/app-shell.js?v=20261211-role-personas-v1"></script>
 </body></html>

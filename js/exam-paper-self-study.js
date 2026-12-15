@@ -4,6 +4,7 @@
 const $=id=>document.getElementById(id);
 let profile=null,profileId="",defaultProfileId="",blueprint=null,bank=null,paper=null,answers={},remaining=0,tick=null,submitted=false,paperHistory=[],assignedPaper=null,currentStudent=null,resumeAttempt=null,savedSelfStudyPaper=null;
 async function resolveStudentSession(){
+ if(window.C10StudyViewerRole==="student"&&String(window.C10StudyViewerClassId||""))return{role:"student",classId:String(window.C10StudyViewerClassId),studentId:"admin-preview-student"};
  if(window.C10StudentAuth&&typeof window.C10StudentAuth.restoreSession==="function"){
   try{
    const restored=await window.C10StudentAuth.restoreSession();
@@ -64,6 +65,27 @@ function populateProfileSelector(profiles){
   window.location.href=next.toString();
  },{once:true});
 }
+function renderClass12ExamHub(){
+ const setup=$("setup");
+ $("profileTitle").textContent="Class 12 · CBSE Exam Paper Practice";
+ $("profileDescription").textContent="Open official CBSE sample papers and published ExamGuru model-paper sets from the shared assessment library. Interactive timed Class 12 profiles will appear here when their approved mixed-format question banks and blueprints pass the release gate.";
+ $("profileMeta").innerHTML="";
+ $("loadStatus").textContent="Published Class 12 paper sets are available below.";
+ $("profileSelectWrap").hidden=true;$("startBtn").hidden=true;$("startBtn").disabled=true;
+ let hub=$("class12ExamHub");
+ if(!hub){hub=document.createElement("div");hub.id="class12ExamHub";hub.className="class6-exam-hub";$("loadStatus").insertAdjacentElement("afterend",hub);}
+ hub.innerHTML="";
+ const cards=[
+  {title:"Official CBSE sample papers",detail:"Physics, Chemistry, Mathematics, Biology and Computer Science · 2026–27",href:"./pyq-library.html#c12SqpSection"},
+  {title:"Mathematics · 25 model papers",detail:"ExamGuru original papers · 80 marks · 3 hours",href:"./pyq-library.html#c12GeneratedMathSection"},
+  {title:"Physics · 25 model papers",detail:"ExamGuru original papers · 70 marks · 3 hours",href:"./pyq-library.html#c12GeneratedPhysicsSection"},
+  {title:"CBSE previous-year papers",detail:"Official Class XII archive · 2022–2026",href:"./pyq-library.html#c12PyqSection"}
+ ];
+ const grid=document.createElement("div");grid.className="class6-exam-hub-grid";
+ cards.forEach(item=>{const card=document.createElement("a");card.className="class6-exam-hub-card";card.href=item.href;const title=document.createElement("strong");title.textContent=item.title;const detail=document.createElement("span");detail.textContent=item.detail;const action=document.createElement("span");action.className="class6-exam-hub-action";action.textContent="Open paper library →";card.append(title,detail,action);grid.appendChild(card);});
+ hub.appendChild(grid);
+ const note=document.createElement("p");note.className="exam-muted";note.textContent="Interactive timed Class 12 paper generation is intentionally not enabled until each subject has an approved CBSE blueprint and a sufficiently broad, validated mixed-format question pool. The existing published PDFs remain available in the shared library.";hub.appendChild(note);
+}
 function renderClass6OlympiadHub(){
  const setup=$("setup");
  $("profileTitle").textContent="Class 6 · SOF Olympiad Exam Practice";
@@ -122,6 +144,7 @@ async function load(){
   const available=registry.profiles.filter(item=>item&&item.enabled!==false&&String(item.classId)===studentClassId);
   if(!available.length){
    if(studentClassId==="6"){renderClass6OlympiadHub();return;}
+   if(studentClassId==="12"){renderClass12ExamHub();return;}
    throw Error("Full-paper exam mode is not configured for Class "+studentClassId+". Open a subject from your student dashboard and choose the exam mode available for that subject.");
   }
   const requested=new URLSearchParams(location.search).get("profile");

@@ -67,6 +67,12 @@ function renderGeneratedPhysics(){
 }
 async function init(){
  try{
+  const session=window.C10StudentAuth&&typeof window.C10StudentAuth.restoreSession==="function"?await window.C10StudentAuth.restoreSession():null;
+  const activeClass=String(window.C10StudyViewerClassId||session&&session.classId||"");
+  if(activeClass!=="12")return;
+  const c10=document.getElementById("class10PyqContent"),c12=document.getElementById("class12PyqContent");
+  if(c10)c10.style.display="none";if(c12){c12.classList.remove("class12-only");c12.style.display="grid";}
+
   const [a,b,c,d]=await Promise.all([
    fetch(PYQ_URL,{cache:"no-store"}),
    fetch(SQP_URL,{cache:"no-store"}),
