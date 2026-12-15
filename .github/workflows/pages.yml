@@ -821,6 +821,8 @@ jobs:
           const pyqPage=fs.readFileSync('_site/pyq-library.html','utf8');
           const pyqScript=fs.readFileSync('_site/js/pyq-library.js','utf8');
           const pyqData=JSON.parse(fs.readFileSync('_site/data/cbse-class10-pyq.json','utf8'));
+          const pyqRegistry=JSON.parse(fs.readFileSync('_site/data/exam-papers/pyq-catalogue-registry.json','utf8'));
+          const modelPaperRegistry=JSON.parse(fs.readFileSync('_site/data/exam-papers/published-model-paper-catalogues.json','utf8'));
           const pyqFiles=JSON.parse(fs.readFileSync('_site/data/cbse-class10-pyq-files.json','utf8'));
           const mcqReview=JSON.parse(fs.readFileSync('_site/data/cbse-class10-mcq-review-queue.json','utf8'));
           if (mcqReview.kind!=='cbse-class10-mcq-review-queue' || mcqReview.classId!=='10' || mcqReview.candidateCount!==mcqReview.candidates.length) throw new Error('CBSE MCQ review queue is incomplete.');
@@ -833,7 +835,7 @@ jobs:
             if ((candidate.proposedAnswers||[]).some(answer=>answer.verificationStatus!=='unverified')) throw new Error('CBSE answer-key proposal was marked verified without review.');
           }
           const pyqIds=new Set();
-          if (!pyqPage.includes('./js/pyq-library.js') || !pyqScript.includes('safeExternalLink') || pyqData.schemaVersion!==2 || pyqData.kind!=='cbse-class10-pyq-catalog' || pyqData.records.length!==42) throw new Error('Class 10 CBSE PYQ portal catalogue is incomplete.');
+          if (!pyqPage.includes('./js/pyq-library.js') || !pyqScript.includes('safeOfficialUrl') || !pyqScript.includes('pyq-catalogue-registry.json') || pyqData.schemaVersion!==2 || pyqData.kind!=='cbse-class10-pyq-catalog' || pyqData.records.length!==42 || pyqRegistry.kind!=='cbse-pyq-catalogue-registry' || !pyqRegistry.catalogues.some(item=>item.classId==='10') || !pyqRegistry.catalogues.some(item=>item.classId==='12') || modelPaperRegistry.kind!=='published-model-paper-catalogue-registry') throw new Error('Shared CBSE assessment catalogue registry is incomplete.');
           if (pyqFiles.schemaVersion!==1 || pyqFiles.kind!=='cbse-class10-pyq-pdf-manifest' || pyqFiles.classId!=='10' || pyqFiles.records.length!==42) throw new Error('Extracted CBSE PDF manifest is incomplete.');
           if (pyqFiles.schemaVersion!==1 || pyqFiles.kind!=='cbse-class10-pyq-pdf-manifest' || pyqFiles.classId!=='10' || pyqFiles.records.length!==42) throw new Error('CBSE extraction manifest is incomplete.');
           for (const row of pyqFiles.records) {
