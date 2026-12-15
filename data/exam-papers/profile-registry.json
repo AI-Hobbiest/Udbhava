@@ -77,6 +77,34 @@
       "blueprintUrl": "./data/exam-papers/blueprints/class-10-english-language-literature-2026-27.json",
       "questionBankUrl": "./data/exam-papers/question-banks/class-10-english-language-literature-2026-27-v1.json",
       "minimumCandidatesPerSlot": 20
+    },
+    {
+      "profileId": "class-12-mathematics-generator-test-2026-27",
+      "enabled": true,
+      "classId": "12",
+      "subjectId": "mathematics",
+      "subjectCode": "041",
+      "subjectTitle": "Mathematics · Generator Test",
+      "academicYear": "2026-27",
+      "title": "Class 12 · Mathematics (041) — Generator Test",
+      "description": "Internal generator integration test using the existing approved chapter MCQ bank. This is not the final CBSE-format examination profile.",
+      "blueprintUrl": "./data/exam-papers/blueprints/class-12-mathematics-generator-test-2026-27.json",
+      "questionBankUrl": "./data/exam-papers/question-banks/class-12-mathematics-generator-test-2026-27.json",
+      "minimumCandidatesPerSlot": 1
+    },
+    {
+      "profileId": "class-12-physics-generator-test-2026-27",
+      "enabled": true,
+      "classId": "12",
+      "subjectId": "physics",
+      "subjectCode": "042",
+      "subjectTitle": "Physics · Generator Test",
+      "academicYear": "2026-27",
+      "title": "Class 12 · Physics (042) — Generator Test",
+      "description": "Internal generator integration test using the existing approved chapter MCQ bank. This is not the final CBSE-format examination profile.",
+      "blueprintUrl": "./data/exam-papers/blueprints/class-12-physics-generator-test-2026-27.json",
+      "questionBankUrl": "./data/exam-papers/question-banks/class-12-physics-generator-test-2026-27.json",
+      "minimumCandidatesPerSlot": 1
     }
   ]
 }
