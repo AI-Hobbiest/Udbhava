@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "kind": "published-model-paper-catalogue-registry",
+  "catalogues": [
+    {
+      "classId": "12",
+      "subjectId": "mathematics",
+      "subjectTitle": "Mathematics (041)",
+      "catalogueUrl": "./data/class12-mathematics-model-papers-2026-27.json",
+      "pdfRoot": "./assets/class12-model-papers/mathematics/",
+      "totalMarks": 80,
+      "durationMinutes": 180,
+      "enabled": true
+    },
+    {
+      "classId": "12",
+      "subjectId": "physics",
+      "subjectTitle": "Physics (042)",
+      "catalogueUrl": "./data/class12-physics-model-papers-2026-27.json",
+      "pdfRoot": "./assets/class12-model-papers/physics/",
+      "totalMarks": 70,
+      "durationMinutes": 180,
+      "enabled": true
+    }
+  ]
+}
