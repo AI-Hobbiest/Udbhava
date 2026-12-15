@@ -4,13 +4,13 @@
 const $=id=>document.getElementById(id);
 let profile=null,profileId="",defaultProfileId="",blueprint=null,bank=null,paper=null,answers={},remaining=0,tick=null,submitted=false,paperHistory=[],assignedPaper=null,currentStudent=null,resumeAttempt=null,savedSelfStudyPaper=null;
 async function resolveStudentSession(){
+ if(window.C10StudyViewerRole==="student"&&String(window.C10StudyViewerClassId||""))return{role:"student",classId:String(window.C10StudyViewerClassId),studentId:"admin-preview-student"};
  if(window.C10StudentAuth&&typeof window.C10StudentAuth.restoreSession==="function"){
   try{
    const restored=await window.C10StudentAuth.restoreSession();
    return restored&&restored.role==="student"?restored:null;
   }catch(_){return null;}
  }
- if(window.C10StudyViewerRole==="student"&&String(window.C10StudyViewerClassId||""))return{role:"student",classId:String(window.C10StudyViewerClassId),studentId:"admin-preview-student"};
  try{
   const saved=JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null");
   if(saved&&typeof saved.username==="string"&&saved.role!=="parent"){
