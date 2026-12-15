@@ -102,7 +102,7 @@ assert.ok(userManagementPage.includes('<option value="principal">Principal</opti
 assert.ok(institutionCss.includes('box-sizing:border-box')&&institutionCss.includes('min-width:0')&&institutionCss.includes('@media(max-width:700px)'),"Institution Operations styles prevent input overflow and adapt to mobile widths");
 assert.ok(nav.includes('auth:"parent"')&&nav.includes('href:"./parent.html"')&&nav.includes('group:"Family"'),"parent navigation is isolated to the Family submenu");
 assert.ok(nav.includes('label:"Exam Paper Practice"')&&nav.includes('href:"./exam-practice.html"'),"Class 10 students can open full-paper self-study practice");
-assert.ok(nav.includes('classIds:["6","10"]')&&nav.includes('if(item.classIds&&!item.classIds.includes(String(auth.classId||"")))return false;'),
+assert.ok(nav.includes('classIds:["6","10","12"]')&&nav.includes('if(item.classIds&&!item.classIds.includes(String(auth.classId||"")))return false;'),
   "Class 6 and Class 10 students see the class-safe Exam Paper Practice entry");
 assert.ok(nav.includes('href:"./parent.html#exam-paper-practice"')&&parentPage.includes('id="exam-paper-practice"'),
   "parents have a dedicated Exam Paper Practice guide destination");
