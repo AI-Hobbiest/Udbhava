@@ -73,10 +73,11 @@ async function init(){
   if(!catalogue||!/^cbse-class\d+-pyq-catalog$/.test(String(catalogue.kind||""))||String(catalogue.classId)!==activeClass||!Array.isArray(catalogue.subjects)||!Array.isArray(catalogue.records)||!catalogue.records.length)throw Error("The CBSE paper catalogue failed validation.");
   const seen=new Set();
   for(const item of catalogue.records){if(!item.id||seen.has(item.id)||!catalogue.subjects.some(s=>s.id===item.subjectId)||!safeOfficialUrl(item.paperUrl)||(item.markingSchemeUrl&&!safeOfficialUrl(item.markingSchemeUrl)))throw Error("A paper catalogue record failed validation.");seen.add(item.id);}
-  if(activeClass==="10"){
-   try{const manifestResponse=await fetch("./data/cbse-class10-pyq-files.json",{cache:"no-store"});if(manifestResponse.ok)fileManifest=await manifestResponse.json();}catch(_){}
+  if(catalogue.pdfManifestUrl){
+   if(typeof catalogue.pdfManifestUrl!=="string"||!catalogue.pdfManifestUrl.startsWith("./data/")||catalogue.pdfManifestUrl.includes(".."))throw Error("The PDF manifest path failed validation.");
+   try{const manifestResponse=await fetch(catalogue.pdfManifestUrl,{cache:"no-store"});if(manifestResponse.ok)fileManifest=await manifestResponse.json();}catch(_){}
    if(fileManifest){
-    if(fileManifest.schemaVersion!==1||String(fileManifest.classId)!=="10"||!Array.isArray(fileManifest.records))throw Error("The extracted PDF manifest failed validation.");
+    if(fileManifest.schemaVersion!==1||String(fileManifest.classId)!==activeClass||!/^cbse-class\\d+-pyq-pdf-manifest$/.test(String(fileManifest.kind||""))||!Array.isArray(fileManifest.records))throw Error("The extracted PDF manifest failed validation.");
     const ids=new Set();for(const row of fileManifest.records){if(!row.id||ids.has(row.id)||!seen.has(row.id))throw Error("The PDF manifest contains an unsupported record.");ids.add(row.id);for(const file of [...(row.paperFiles||[]),...(row.markingSchemeFiles||[])])if(!safeLocalPdf(file))throw Error("A PDF manifest entry failed validation.");}
    }
   }
