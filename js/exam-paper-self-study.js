@@ -65,26 +65,39 @@ function populateProfileSelector(profiles){
   window.location.href=next.toString();
  },{once:true});
 }
-function renderClass12ExamHub(){
- const setup=$("setup");
- $("profileTitle").textContent="Class 12 · CBSE Exam Paper Practice";
- $("profileDescription").textContent="Open official CBSE sample papers and published ExamGuru model-paper sets from the shared assessment library. Interactive timed Class 12 profiles will appear here when their approved mixed-format question banks and blueprints pass the release gate.";
- $("profileMeta").innerHTML="";
- $("loadStatus").textContent="Published Class 12 paper sets are available below.";
+async function renderPublishedModelPaperHub(classId){
+ const response=await fetch("./data/exam-papers/published-model-paper-catalogues.json",{cache:"no-store"});
+ if(!response.ok)return false;
+ const registry=await response.json();
+ if(!registry||registry.kind!=="published-model-paper-catalogue-registry"||!Array.isArray(registry.catalogues))return false;
+ const entries=registry.catalogues.filter(item=>String(item.classId)===String(classId)&&item.enabled!==false);
+ if(!entries.length)return false;
+ $("profileTitle").textContent="CBSE · Model Papers";
+ $("profileDescription").textContent="Published model-paper sets available for your class. Subject catalogues are rendered through the shared paper-library component.";
+ $("profileMeta").replaceChildren();$("loadStatus").textContent="Published model papers are listed below.";
  $("profileSelectWrap").hidden=true;$("startBtn").hidden=true;$("startBtn").disabled=true;
- let hub=$("class12ExamHub");
- if(!hub){hub=document.createElement("div");hub.id="class12ExamHub";hub.className="class6-exam-hub";$("loadStatus").insertAdjacentElement("afterend",hub);}
- hub.innerHTML="";
- const cards=[
-  {title:"Official CBSE sample papers",detail:"Physics, Chemistry, Mathematics, Biology and Computer Science · 2026–27",href:"./pyq-library.html#c12SqpSection"},
-  {title:"Mathematics · 25 model papers",detail:"ExamGuru original papers · 80 marks · 3 hours",href:"./pyq-library.html#c12GeneratedMathSection"},
-  {title:"Physics · 25 model papers",detail:"ExamGuru original papers · 70 marks · 3 hours",href:"./pyq-library.html#c12GeneratedPhysicsSection"},
-  {title:"CBSE previous-year papers",detail:"Official Class XII archive · 2022–2026",href:"./pyq-library.html#c12PyqSection"}
- ];
- const grid=document.createElement("div");grid.className="class6-exam-hub-grid";
- cards.forEach(item=>{const card=document.createElement("a");card.className="class6-exam-hub-card";card.href=item.href;const title=document.createElement("strong");title.textContent=item.title;const detail=document.createElement("span");detail.textContent=item.detail;const action=document.createElement("span");action.className="class6-exam-hub-action";action.textContent="Open paper library →";card.append(title,detail,action);grid.appendChild(card);});
- hub.appendChild(grid);
- const note=document.createElement("p");note.className="exam-muted";note.textContent="Interactive timed Class 12 paper generation is intentionally not enabled until each subject has an approved CBSE blueprint and a sufficiently broad, validated mixed-format question pool. The existing published PDFs remain available in the shared library.";hub.appendChild(note);
+ let hub=$("publishedModelPaperHub");
+ if(!hub){hub=document.createElement("div");hub.id="publishedModelPaperHub";hub.className="class6-exam-hub";$("loadStatus").insertAdjacentElement("afterend",hub);}
+ hub.replaceChildren();
+ for(const entry of entries){
+  const result=await fetch(entry.catalogueUrl,{cache:"no-store"});if(!result.ok)throw Error("A published model-paper catalogue is unavailable.");
+  const catalog=await result.json();
+  if(!catalog||!Array.isArray(catalog.papers)||!catalog.papers.length||String(catalog.classId)!==String(classId))throw Error("A published model-paper catalogue failed validation.");
+  const section=document.createElement("section");section.className="exam-card";
+  const heading=document.createElement("h3");heading.textContent=entry.subjectTitle||entry.subjectId;
+  const detail=document.createElement("p");detail.className="exam-muted";detail.textContent=catalog.paperCount+" published papers · "+(entry.totalMarks||catalog.totalMarks||"")+" marks · "+(entry.durationMinutes||catalog.durationMinutes||"")+" minutes";
+  const grid=document.createElement("div");grid.className="class6-exam-hub-grid";
+  catalog.papers.slice().sort((a,b)=>Number(a.paperNumber)-Number(b.paperNumber)).forEach(paper=>{
+   const url=String(paper.pdfUrl||"");if(!url.startsWith(entry.pdfRoot)||!url.endsWith(".pdf")||url.includes(".."))return;
+   const card=document.createElement("article");card.className="class6-exam-hub-card";
+   const title=document.createElement("strong");title.textContent=paper.title||("Model Paper "+paper.paperNumber);
+   const meta=document.createElement("span");meta.textContent=(paper.totalQuestions||"")+" questions · "+(paper.totalMarks||catalog.totalMarks||entry.totalMarks||"")+" marks · "+(paper.durationMinutes||catalog.durationMinutes||entry.durationMinutes||"")+" minutes";
+   const action=document.createElement("a");action.className="class6-exam-hub-action";action.href=url;action.target="_blank";action.rel="noopener noreferrer";action.textContent="Open student paper PDF";
+   card.append(title,meta,action);grid.appendChild(card);
+  });
+  section.append(heading,detail,grid);hub.appendChild(section);
+ }
+ return true;
 }
 function renderClass6OlympiadHub(){
  const setup=$("setup");
@@ -144,7 +157,7 @@ async function load(){
   const available=registry.profiles.filter(item=>item&&item.enabled!==false&&String(item.classId)===studentClassId);
   if(!available.length){
    if(studentClassId==="6"){renderClass6OlympiadHub();return;}
-   if(studentClassId==="12"){renderClass12ExamHub();return;}
+   if(await renderPublishedModelPaperHub(studentClassId))return;
    throw Error("Full-paper exam mode is not configured for Class "+studentClassId+". Open a subject from your student dashboard and choose the exam mode available for that subject.");
   }
   const requested=new URLSearchParams(location.search).get("profile");
