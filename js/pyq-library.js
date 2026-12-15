@@ -77,7 +77,7 @@ async function init(){
    if(typeof catalogue.pdfManifestUrl!=="string"||!catalogue.pdfManifestUrl.startsWith("./data/")||catalogue.pdfManifestUrl.includes(".."))throw Error("The PDF manifest path failed validation.");
    try{const manifestResponse=await fetch(catalogue.pdfManifestUrl,{cache:"no-store"});if(manifestResponse.ok)fileManifest=await manifestResponse.json();}catch(_){}
    if(fileManifest){
-    if(fileManifest.schemaVersion!==1||String(fileManifest.classId)!==activeClass||!/^cbse-class\\d+-pyq-pdf-manifest$/.test(String(fileManifest.kind||""))||!Array.isArray(fileManifest.records))throw Error("The extracted PDF manifest failed validation.");
+    if(fileManifest.schemaVersion!==1||String(fileManifest.classId)!==activeClass||!/^cbse-class\d+-pyq-pdf-manifest$/.test(String(fileManifest.kind||""))||!Array.isArray(fileManifest.records))throw Error("The extracted PDF manifest failed validation.");
     const ids=new Set();for(const row of fileManifest.records){if(!row.id||ids.has(row.id)||!seen.has(row.id))throw Error("The PDF manifest contains an unsupported record.");ids.add(row.id);for(const file of [...(row.paperFiles||[]),...(row.markingSchemeFiles||[])])if(!safeLocalPdf(file))throw Error("A PDF manifest entry failed validation.");}
    }
   }
