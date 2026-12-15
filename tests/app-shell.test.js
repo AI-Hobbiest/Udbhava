@@ -101,9 +101,9 @@ const userManagementPage=fs.readFileSync("user-management.html","utf8"),iamUserM
 assert.ok(userManagementPage.includes('<option value="principal">Principal</option>')&&iamUserManagement.includes('principal:"Principal"'),"Principal is an assignable institution role through Platform Admin User Management");
 assert.ok(institutionCss.includes('box-sizing:border-box')&&institutionCss.includes('min-width:0')&&institutionCss.includes('@media(max-width:700px)'),"Institution Operations styles prevent input overflow and adapt to mobile widths");
 assert.ok(nav.includes('auth:"parent"')&&nav.includes('href:"./parent.html"')&&nav.includes('group:"Family"'),"parent navigation is isolated to the Family submenu");
-assert.ok(nav.includes('label:"Exam Paper Practice"')&&nav.includes('href:"./exam-practice.html"'),"Class 10 students can open full-paper self-study practice");
+assert.ok(nav.includes('label:"Model Papers & Exam Practice"')&&nav.includes('href:"./exam-practice.html"'),"students use the shared Model Papers and Exam Practice module");
 assert.ok(nav.includes('classIds:["6","10","12"]')&&nav.includes('if(item.classIds&&!item.classIds.includes(String(auth.classId||"")))return false;'),
-  "Class 6 and Class 10 students see the class-safe Exam Paper Practice entry");
+  "Classes 6, 10 and 12 use the same class-aware Model Papers and Exam Practice entry");
 assert.ok(nav.includes('href:"./parent.html#exam-paper-practice"')&&parentPage.includes('id="exam-paper-practice"'),
   "parents have a dedicated Exam Paper Practice guide destination");
 assert.ok(examPracticeScript.includes("renderClass6OlympiadHub")&&examPracticeScript.includes("mathematics-sof")&&examPracticeScript.includes("english-sof"),
@@ -303,9 +303,9 @@ assert.ok(pyqData.records.every(item=>item.paperUrl.startsWith("https://www.cbse
 assert.ok(pyqData.records.every(item=>!item.markingSchemeUrl||(item.markingSchemeUrl.startsWith("https://www.cbse.gov.in/")&&item.markingSchemeUrl.endsWith(".zip"))),"Every marking-scheme link points to a CBSE-hosted ZIP package");
 assert.ok(pyqData.records.every(item=>item.subjectName&&item.subjectCode&&item.examType),"Every record identifies subject, code and examination type");
 assert.ok(pyqData.archives.questionPapers.includes("cbse.gov.in")&&pyqData.archives.markingSchemes.includes("cbse.gov.in"),"PYQ and marking-scheme source notes link to the official CBSE archives");
-assert.ok(pyqPage.includes("original CBSE question-paper PDFs")&&pyqPage.includes("served unchanged")&&pyqPage.includes("CBSE Website Policy"),"The portal explains that unchanged source PDFs are extracted and attributed in the portal");
-assert.ok(pyqScript.includes("Open PDF")&&pyqScript.includes("Download PDF")&&pyqScript.includes("safeLocalPdf"),"PYQ cards validate and provide separate in-portal PDF open and download actions");
-assert.ok(pyqScript.includes("paperDownloadError")&&pyqScript.includes("Open official CBSE ZIP package")&&pyqScript.includes("!(withheld||[]).length"),"temporary extraction failures keep a source ZIP fallback but never bypass rights-review withholding");
+assert.ok(pyqPage.includes("Original PDFs are served unchanged")&&pyqPage.includes("official CBSE source package"),"The shared portal explains direct source handling without class-specific page content");
+assert.ok(pyqScript.includes("Open PDF")&&pyqScript.includes("Download PDF")&&pyqScript.includes("safeLocalPdf")&&pyqScript.includes("cbse-class"+encodeURIComponent(activeClass)+"-pyq.json"),"one shared PYQ renderer provides validated local PDFs and class-selected catalogues");
+assert.ok(pyqScript.includes("paperDownloadError")&&pyqScript.includes("Open official CBSE ZIP package")&&pyqScript.includes("!withheld.length"),"temporary extraction failures keep a source ZIP fallback but never bypass rights-review withholding");
 assert.ok(accessScript.includes('page==="pyq-library.html"')&&accessScript.includes('cbsePyqRoute&&!["10","12"].includes(String(session.classId||""))'),"Shared CBSE PYQ library route is restricted to Class 10 and Class 12 students");
 new Function(pyqScript);
 
