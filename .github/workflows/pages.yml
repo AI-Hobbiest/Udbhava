@@ -250,6 +250,8 @@ jobs:
           cp css/udbhava-signature-studio.css _site/css/udbhava-signature-studio.css
           cp css/udbhava-signature-admin.css _site/css/udbhava-signature-admin.css
           cp css/udbhava-signature-system.css _site/css/udbhava-signature-system.css
+          cp css/udbhava-p3-global-theme.css _site/css/udbhava-p3-global-theme.css
+          test -s _site/css/udbhava-p3-global-theme.css
           test -s _site/css/udbhava-signature.css
           test -s _site/css/udbhava-signature-dashboard.css
           test -s _site/css/udbhava-signature-campus.css
