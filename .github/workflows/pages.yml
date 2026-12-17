@@ -98,6 +98,7 @@ jobs:
           test -s "$queue"
       - name: Run quiz regression tests
         run: |
+          node tests/udbhava-p3-theme-model-library.test.js
           node tests/demo-environment.test.js
           node --check js/demo-student-assessment-seed.js
           node tests/demo-student-assessment-seed.test.js
