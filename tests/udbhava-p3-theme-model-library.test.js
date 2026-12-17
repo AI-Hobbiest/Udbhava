@@ -18,5 +18,5 @@ assert.ok(workflow.includes("cp css/udbhava-p3-global-theme.css _site/css/udbhav
 assert.ok(study.includes("Browse learning material"),"study material regression target must remain on Study Library");
 assert.ok(pyqPage.includes('id="pyqModelPapersSection"')&&pyqPage.includes('id="pyqModelPapersList"'),"shared PYQ page must expose the model-paper section");
 assert.ok(pyq.includes("published-model-paper-catalogues.json")&&pyq.includes("safeModelPdf"),"shared PYQ renderer must load and validate published model-paper PDFs");
-assert.ok(pyq.includes("Published model-paper documents available for Class"),"model-paper visibility must report the active class");
+assert.ok(pyq.includes("published model-paper documents available for Class"),"model-paper visibility must report the active class");
 console.log("P3 regression passed: dark sidebar identity/module surfaces, Study Library dark surfaces, PYQ contrast and published model-paper rendering.");
