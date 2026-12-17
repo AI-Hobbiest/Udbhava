@@ -93,6 +93,15 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     return link;
   };
   ensureP2PageThemeStyle();
+  const p3GlobalThemeStyleId="udbhavaP3GlobalTheme";
+  const ensureP3GlobalThemeStyle=()=>{
+    let link=document.getElementById(p3GlobalThemeStyleId);
+    if(!link){link=document.createElement("link");link.id=p3GlobalThemeStyleId;link.rel="stylesheet";
+      link.href="./css/udbhava-p3-global-theme.css?v=20261217-p3-global-theme-v1";
+      document.head.appendChild(link);}
+    return link;
+  };
+  ensureP3GlobalThemeStyle();
   const themeColor=document.querySelector('meta[name="theme-color"]');
   const themeStorageKey="examguru_theme_preference_v1";
   function readThemePreference(){
