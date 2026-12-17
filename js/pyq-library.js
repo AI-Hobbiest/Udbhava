@@ -30,6 +30,62 @@ function fileGroup(title,files,withheld,fallbackUrl,downloadError){
  if(withheld.length){const note=document.createElement("p");note.className="pyq-review-note";note.textContent=withheld.length+" file(s) are withheld for rights review and are not redistributed.";list.appendChild(note);}
  section.appendChild(list);return section;
 }
+
+function safeModelPdf(value,root){
+ return typeof value==="string"&&typeof root==="string"&&value.startsWith(root)&&value.endsWith(".pdf")&&!value.includes("..")&&!/[\\\\]/.test(value)&&!value.startsWith("/");
+}
+function modelLink(url,label){
+ const a=document.createElement("a");a.href=url;a.textContent=label;a.target="_blank";a.rel="noopener noreferrer";return a;
+}
+async function renderPublishedModelPapers(activeClass){
+ const section=$("pyqModelPapersSection"),list=$("pyqModelPapersList"),status=$("pyqModelPapersStatus");
+ if(!section||!list||!status)return;
+ try{
+  const response=await fetch("./data/exam-papers/published-model-paper-catalogues.json",{cache:"no-store"});
+  if(!response.ok)throw Error("Published model-paper registry is unavailable.");
+  const registry=await response.json();
+  if(!registry||registry.kind!=="published-model-paper-catalogue-registry"||!Array.isArray(registry.catalogues))throw Error("Published model-paper registry failed validation.");
+  const entries=registry.catalogues.filter(item=>String(item.classId)===String(activeClass)&&item.enabled!==false);
+  if(!entries.length){section.hidden=true;return;}
+  list.replaceChildren();let total=0;
+  for(const entry of entries){
+   if(typeof entry.catalogueUrl!=="string"||!entry.catalogueUrl.startsWith("./data/")||entry.catalogueUrl.includes(".."))throw Error("A model-paper catalogue path is invalid.");
+   const catalogueResponse=await fetch(entry.catalogueUrl,{cache:"no-store"});
+   if(!catalogueResponse.ok)throw Error("A published model-paper catalogue is unavailable.");
+   const data=await catalogueResponse.json();
+   if(String(data.classId)!==String(activeClass))throw Error("A model-paper catalogue belongs to a different class.");
+   const group=document.createElement("section");group.className="pyq-model-group";
+   const heading=document.createElement("h3");heading.textContent=entry.subjectTitle||entry.subjectId;
+   const grid=document.createElement("div");grid.className="pyq-model-grid";
+   if(entry.catalogueType==="official-sqp"){
+    if(!Array.isArray(data.subjects)||!data.subjects.length)throw Error("The official sample-paper catalogue is invalid.");
+    data.subjects.forEach(subject=>{
+     const card=document.createElement("article");card.className="pyq-model-card";
+     const title=document.createElement("strong");title.textContent=subject.subjectName||subject.subjectId;
+     const meta=document.createElement("small");meta.textContent=(subject.academicYear||data.academicSession||"")+(subject.format?.totalMarks?" · "+subject.format.totalMarks+" marks":"");
+     const actions=document.createElement("div");actions.className="pyq-model-actions";
+     for(const item of [{url:subject.sampleQuestionPaperUrl,label:"Sample paper PDF"},{url:subject.markingSchemeUrl,label:"Marking scheme PDF"}]){
+      let valid=false;try{const u=new URL(item.url);valid=u.protocol==="https:"&&u.hostname==="cbseacademic.nic.in"&&u.pathname.startsWith("/web_material/SQP/")&&u.pathname.endsWith(".pdf");}catch(_){}
+      if(valid)actions.appendChild(modelLink(item.url,item.label));
+     }
+     card.append(title,meta,actions);grid.appendChild(card);total++;
+    });
+   }else{
+    if(!Array.isArray(data.papers)||!data.papers.length||Number(data.paperCount)!==data.papers.length||!safeModelPdf(data.papers[0].pdfUrl,entry.pdfRoot))throw Error("A model-paper catalogue failed validation.");
+    data.papers.slice().sort((a,b)=>Number(a.paperNumber)-Number(b.paperNumber)).forEach(paper=>{
+     if(!safeModelPdf(paper.pdfUrl,entry.pdfRoot))throw Error("A model-paper PDF path failed validation.");
+     const card=document.createElement("article");card.className="pyq-model-card";
+     const title=document.createElement("strong");title.textContent=paper.title||("Model Paper "+paper.paperNumber);
+     const meta=document.createElement("small");meta.textContent=(paper.totalQuestions||"")+" questions · "+(paper.totalMarks||data.totalMarks||entry.totalMarks||"")+" marks · "+(paper.durationMinutes||data.durationMinutes||entry.durationMinutes||"")+" minutes";
+     const actions=document.createElement("div");actions.className="pyq-model-actions";actions.appendChild(modelLink(paper.pdfUrl,"Open paper PDF"));
+     card.append(title,meta,actions);grid.appendChild(card);total++;
+    });
+   }
+   group.append(heading,grid);list.appendChild(group);
+  }
+  section.hidden=total===0;status.textContent=total+" published model-paper documents available for Class "+activeClass+".";
+ }catch(error){section.hidden=false;list.replaceChildren();status.textContent=error.message||"Unable to load published model papers.";}
+}
 function render(){
  if(!catalogue)return;
  const subject=$("pyqSubject").value,year=$("pyqYear").value,exam=$("pyqExam").value;
@@ -66,6 +122,7 @@ async function init(){
  try{
   const session=window.C10StudentAuth&&typeof window.C10StudentAuth.restoreSession==="function"?await window.C10StudentAuth.restoreSession():null;
   const activeClass=String(window.C10StudyViewerClassId||session&&session.classId||"");
+  renderPublishedModelPapers(activeClass);
   if(!["10","12"].includes(activeClass))throw Error("The shared CBSE paper library is available for supported CBSE classes only.");
   const registryResponse=await fetch("./data/exam-papers/pyq-catalogue-registry.json",{cache:"no-store"});
   if(!registryResponse.ok)throw Error("The CBSE paper catalogue registry is unavailable.");
