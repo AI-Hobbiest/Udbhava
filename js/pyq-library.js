@@ -32,7 +32,7 @@ function fileGroup(title,files,withheld,fallbackUrl,downloadError){
 }
 
 function safeModelPdf(value,root){
- return typeof value==="string"&&typeof root==="string"&&value.startsWith(root)&&value.endsWith(".pdf")&&!value.includes("..")&&!value.includes("\\\\")&&!value.startsWith("/");
+ return typeof value==="string"&&typeof root==="string"&&value.startsWith(root)&&value.endsWith(".pdf")&&!value.includes("..")&&!/[\\\\]/.test(value)&&!value.startsWith("/");
 }
 function modelLink(url,label){
  const a=document.createElement("a");a.href=url;a.textContent=label;a.target="_blank";a.rel="noopener noreferrer";return a;
