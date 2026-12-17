@@ -1,0 +1,106 @@
+/* P3: final, route-independent theme correction layer.
+   Loaded after Signature System and P2 so page-level hard-coded light colours cannot win. */
+html.eg-theme-dark, body.eg-theme-dark { color-scheme:dark; }
+body.eg-theme-dark.c10-shell-ready {
+  --ud-page:#191d2b; --ud-paper:#252b3d; --ud-surface:#252b3d; --ud-surface-soft:#30384b;
+  --ud-ink:#edf1f7; --ud-muted:#c2cada; --ud-line:#465066;
+  background:#191d2b!important;color:#edf1f7!important;
+}
+body.eg-theme-dark.c10-shell-ready .c10-sidebar,
+body.eg-theme-dark.c10-shell-ready .c10-sidebar-top,
+body.eg-theme-dark.c10-shell-ready .c10-mobilebar {
+  background:#202638!important;color:#edf1f7!important;border-color:#465066!important;
+}
+body.eg-theme-dark.c10-shell-ready .c10-nav-label,
+body.eg-theme-dark.c10-shell-ready .c10-sidebar-bottom {color:#aeb9cb!important}
+body.eg-theme-dark.c10-shell-ready .c10-module-switcher {
+  background:#283146!important;border:1px solid #465066!important;color:#edf1f7!important;
+}
+body.eg-theme-dark.c10-shell-ready .c10-module-switcher-title {color:#c6d0df!important}
+body.eg-theme-dark.c10-shell-ready .c10-module-tab,
+body.eg-theme-dark.c10-shell-ready .c10-module-tab:not(.active),
+body.eg-theme-dark.c10-shell-ready .c10-module-tab:hover,
+body.eg-theme-dark.c10-shell-ready .c10-module-tab:focus-visible {
+  background:#343d53!important;color:#e7edf7!important;border:1px solid #56627b!important;
+}
+body.eg-theme-dark.c10-shell-ready .c10-module-tab.active,
+body.eg-theme-dark.c10-shell-ready .c10-module-tab.active:hover {
+  background:#46517b!important;color:#fff!important;border-color:#7887b7!important;
+}
+body.eg-theme-dark.c10-shell-ready .c10-user-card {
+  background:#283146!important;color:#edf1f7!important;border:1px solid #465066!important;
+}
+body.eg-theme-dark.c10-shell-ready .c10-user-name {color:#fff!important}
+body.eg-theme-dark.c10-shell-ready .c10-user-class {color:#c2cada!important}
+body.eg-theme-dark.c10-shell-ready .c10-nav-action,
+body.eg-theme-dark.c10-shell-ready .c10-menu-toggle,
+body.eg-theme-dark.c10-shell-ready .c10-header-signout,
+body.eg-theme-dark.c10-shell-ready .c10-role-switcher {
+  background:#303a50!important;color:#edf1f7!important;border-color:#56627b!important;
+}
+body.eg-theme-dark.c10-shell-ready .c10-nav-action:hover,
+body.eg-theme-dark.c10-shell-ready .c10-menu-toggle:hover,
+body.eg-theme-dark.c10-shell-ready .c10-header-signout:hover,
+body.eg-theme-dark.c10-shell-ready .c10-role-switcher:hover {background:#3b4760!important;color:#fff!important}
+body.eg-theme-dark.c10-shell-ready .c10-nav-link-status {background:#38445a!important;color:#d0d9e7!important}
+
+/* Study Library has page-local inline/light styles; normalize every material surface. */
+body.eg-theme-dark.c10-shell-ready .study-hero {
+  background:linear-gradient(115deg,#252d43,#202b35 58%,#343044)!important;
+  border-color:#465066!important;color:#edf1f7!important;
+}
+body.eg-theme-dark.c10-shell-ready .study-hero :is(h1,h2,h3,a,.eyebrow) {color:#edf1f7!important}
+body.eg-theme-dark.c10-shell-ready .study-hero p,
+body.eg-theme-dark.c10-shell-ready .study-meta,
+body.eg-theme-dark.c10-shell-ready .study-summary-text,
+body.eg-theme-dark.c10-shell-ready .study-footer {color:#c2cada!important}
+body.eg-theme-dark.c10-shell-ready .study-panel,
+body.eg-theme-dark.c10-shell-ready .study-stat,
+body.eg-theme-dark.c10-shell-ready .study-card,
+body.eg-theme-dark.c10-shell-ready .study-empty {
+  background:#252d40!important;color:#edf1f7!important;border-color:#465066!important;
+}
+body.eg-theme-dark.c10-shell-ready .study-panel h2,
+body.eg-theme-dark.c10-shell-ready .study-card h2,
+body.eg-theme-dark.c10-shell-ready .study-empty strong {color:#f1f4fa!important}
+body.eg-theme-dark.c10-shell-ready .study-toolbar :is(input,select) {
+  background:#303a50!important;color:#f1f4fa!important;border-color:#596680!important;
+}
+body.eg-theme-dark.c10-shell-ready .study-toolbar input::placeholder {color:#bac5d5!important}
+body.eg-theme-dark.c10-shell-ready .study-type {background:#3a3d61!important;color:#e7e4ff!important}
+body.eg-theme-dark.c10-shell-ready .study-chip {background:#29483d!important;color:#d8f0df!important}
+body.eg-theme-dark.c10-shell-ready .study-actions a,
+body.eg-theme-dark.c10-shell-ready .study-actions button {
+  background:#343d54!important;color:#eaf0fa!important;border-color:#5a6680!important;
+}
+body.eg-theme-dark.c10-shell-ready .study-actions button[aria-pressed="true"] {
+  background:#29483d!important;color:#d8f0df!important;border-color:#52745f!important;
+}
+
+/* PYQ: secondary/download actions must keep readable contrast in both themes. */
+body.c10-shell-ready .pyq-wrap a.pyq-link.secondary,
+body.c10-shell-ready .pyq-wrap a.pyq-link.secondary:link,
+body.c10-shell-ready .pyq-wrap a.pyq-link.secondary:visited,
+body.c10-shell-ready .pyq-wrap a.pyq-link.secondary:hover,
+body.c10-shell-ready .pyq-wrap a.pyq-link.secondary:focus-visible,
+body.c10-shell-ready .pyq-wrap a.pyq-link.secondary:active {
+  background:#f0edfa!important;color:#3e347f!important;border-color:#d6cfee!important;
+}
+body.eg-theme-dark.c10-shell-ready .pyq-wrap a.pyq-link.secondary,
+body.eg-theme-dark.c10-shell-ready .pyq-wrap a.pyq-link.secondary:link,
+body.eg-theme-dark.c10-shell-ready .pyq-wrap a.pyq-link.secondary:visited,
+body.eg-theme-dark.c10-shell-ready .pyq-wrap a.pyq-link.secondary:hover,
+body.eg-theme-dark.c10-shell-ready .pyq-wrap a.pyq-link.secondary:focus-visible,
+body.eg-theme-dark.c10-shell-ready .pyq-wrap a.pyq-link.secondary:active {
+  background:#343b50!important;color:#f0edf7!important;border-color:#626b86!important;
+}
+.pyq-model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.pyq-model-card{display:grid;gap:8px;padding:15px;border:1px solid #dfe2ed;border-radius:14px;background:#fbfbff;color:#303653;min-width:0}
+.pyq-model-card strong{color:#292e55;line-height:1.35}
+.pyq-model-card small{color:#626b84;line-height:1.45}
+.pyq-model-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pyq-model-actions a{font-weight:800;color:#51439a!important;text-decoration:none}
+body.eg-theme-dark.c10-shell-ready .pyq-model-card{background:#283146!important;color:#edf1f7!important;border-color:#465066!important}
+body.eg-theme-dark.c10-shell-ready .pyq-model-card strong{color:#f1f4fa!important}
+body.eg-theme-dark.c10-shell-ready .pyq-model-card small{color:#c2cada!important}
+body.eg-theme-dark.c10-shell-ready .pyq-model-actions a{color:#d8d1ff!important}
