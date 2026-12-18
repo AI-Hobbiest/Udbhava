@@ -230,6 +230,8 @@ async function loadClass12PracticeProfile(subjectId){
  }else{
   blueprint=buildClass12PhysicsBlueprint(catalogue,firstQuestions);
  }
+ const sourceById=new Map();
+ chapterData.forEach(chapter=>(chapter.questions||[]).forEach(question=>{if(question&&question.id)sourceById.set(String(question.id),question);}));
  const candidatesBySlot={},slotDefinitions=new Map();
  if(subjectId==="mathematics"){
   blueprint.slotPlan.forEach(slot=>{
@@ -278,7 +280,6 @@ async function loadClass12PracticeProfile(subjectId){
   }
   if(inPaper.size!==slotDefinitions.size)throw Error("A published model paper is missing one or more required slots.");
  }
- const sourceById=new Map();
  const chapterQuestionsById=new Map();
  chapterData.forEach(chapter=>{
   const chapterId=String(chapter.key||"").trim();
@@ -296,7 +297,6 @@ async function loadClass12PracticeProfile(subjectId){
     difficulty:String(source.difficulty||"Medium").toLowerCase()==="easy"?"easy":String(source.difficulty||"").toLowerCase()==="hard"?"hard":"medium"
    };
    if(!normalized.prompt)throw Error("A chapter-wise MCQ is missing its question text.");
-   sourceById.set(String(source.id),normalized);
    list.push(normalized);
   });
   chapterQuestionsById.set(chapterId,list);
