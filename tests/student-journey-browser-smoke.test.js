@@ -73,6 +73,32 @@ async function dashboardSmoke(browser,baseUrl){
  await context.close();
  return{dashboard:"passed",mobileViewport:"390x844",metrics:summary.metricCount,assignedTests:summary.assignedText,darkTheme:"passed"};
 }
+async function pyqNavigationSmoke(browser,baseUrl){
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
+ await prepareStudentPreview(context,"12");
+ const page=await context.newPage();page.setDefaultTimeout(60000);
+ const errors=[];page.on("pageerror",error=>errors.push(error.message));
+ await page.goto(baseUrl+"/dashboard.html",{waitUntil:"domcontentloaded"});
+ await page.waitForFunction(()=>document.body.classList.contains("c10-shell-ready"));
+ const pyqLink=page.locator("#class12PyqLaunch");
+ await page.waitForFunction(()=>{const link=document.querySelector("#class12PyqLaunch");return !!link&&!link.hidden&&getComputedStyle(link).display!=="none";});
+ assert.equal(await pyqLink.getAttribute("href"),"./pyq-library.html",
+  "Class 12 dashboard PYQ shortcut must point to the shared supported PYQ library page");
+ await pyqLink.click();
+ await page.waitForFunction(()=>location.pathname.endsWith("/pyq-library.html"));
+ await page.waitForFunction(()=>document.querySelector("#pyqCount")?.textContent.includes("Class 12"));
+ const result=await page.evaluate(()=>({
+  count:document.querySelector("#pyqCount")?.textContent||"",
+  items:document.querySelectorAll("#pyqList .pyq-item").length,
+  listText:document.querySelector("#pyqList")?.textContent||"",
+  title:document.title
+ }));
+ assert.ok(result.items>0,"Class 12 PYQ page must render paper records after following the dashboard shortcut: "+JSON.stringify(result));
+ assert.match(result.count,/Class 12/);
+ assert.equal(errors.length,0,"PYQ navigation browser errors: "+errors.join(" | "));
+ await context.close();
+ return{dashboardPYQ:"passed",destination:"pyq-library.html",class12Records:result.items};
+}
 async function examRecoverySmoke(browser,baseUrl){
  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
  await prepareStudentPreview(context,"10");
@@ -153,8 +179,9 @@ async function examRecoverySmoke(browser,baseUrl){
  try{
   browser=await chromium.launch({headless:true});
   const dashboard=await dashboardSmoke(browser,baseUrl);
+  const dashboardPYQ=await pyqNavigationSmoke(browser,baseUrl);
   const exam=await examRecoverySmoke(browser,baseUrl);
-  console.log("Student journey browser regression passed: "+JSON.stringify({dashboard,exam}));
+  console.log("Student journey browser regression passed: "+JSON.stringify({dashboard,dashboardPYQ,exam}));
  }finally{
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));
