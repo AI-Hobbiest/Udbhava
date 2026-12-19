@@ -8,6 +8,12 @@ const productionScript=fs.readFileSync("js/pyq-library.js","utf8");
 const stagingReview=fs.readFileSync("staging-overrides/js/cbse-mcq-review.js","utf8");
 assert.equal(catalogue.kind,"cbse-class10-pyq-catalog");
 assert.equal(catalogue.records.length,42);
+const englishMain=catalogue.records.find(row=>row.id==="2026-main-board-english");
+assert.ok(englishMain,"Class 10 English 2026 Main Board record must remain in the PYQ catalogue");
+assert.equal(englishMain.paperUrl,"https://www.cbse.gov.in/cbsenew/question-paper/2026/X/English_Language_Literature.zip");
+assert.equal(englishMain.markingSchemeUrl,"https://www.cbse.gov.in/cbsenew/marking-scheme/2026/X/184_ENGLISH_LANGUAGE_AND_LITERATURE.zip");
+assert.ok(productionScript.includes("function isOfficialPdf(url)")&&productionScript.includes("target=\"_blank\""),
+  "official CBSE PDF/ZIP links must open safely in a new browser tab");
 assert.ok(script.includes('DATA_URL="./data/cbse-class10-pyq.json"'));
 assert.ok(script.includes("safeExternalLink"));
 assert.ok(!script.includes("cbse-papers/files/"),"student PYQ page must not depend on locally mirrored PDFs");
