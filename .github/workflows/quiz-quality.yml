@@ -79,7 +79,7 @@ jobs:
       - name: Validate quiz timers, navigation and result flow
         run: node tests/quiz-engine.test.js
       - name: Validate responsive portal and dashboard shell
-        run: node tests/app-shell.test.js && node tests/institution-form-layout.test.js && node tests/udbhava-p1-forms.test.js && node tests/udbhava-p2-page-theme.test.js
+        run: node tests/app-shell.test.js && node tests/institution-form-layout.test.js && node tests/udbhava-p1-forms.test.js && node tests/udbhava-p2-page-theme.test.js && node tests/assigned-tests-dashboard.test.js
       - name: Validate institution admin dashboard metrics and role views
         run: node --check js/institution-dashboard.js && node tests/institution-dashboard.test.js && node tests/institution-hod-workspace.test.js
       - name: Install Playwright Chromium for Mathematics browser QA
@@ -90,3 +90,5 @@ jobs:
         run: node tests/mathematics-browser-smoke.test.js
       - name: Smoke-test online Class 10 English Language & Literature examination
         run: node tests/english-browser-smoke.test.js
+      - name: Smoke-test mobile learner dashboard and timed-paper recovery
+        run: node tests/student-journey-browser-smoke.test.js
