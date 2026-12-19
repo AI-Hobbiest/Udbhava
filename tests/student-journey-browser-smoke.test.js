@@ -98,6 +98,10 @@ async function examRecoverySmoke(browser,baseUrl){
  await start.click();
  await page.locator("#attempt").waitFor({state:"visible"});
  assert.equal(await page.locator("#questions .exam-question").count(),39,"the generated paper must contain all 39 approved question slots");
+ const firstAnswer=page.locator('input[type="radio"][name="q0"]').first();
+ assert.ok(await firstAnswer.count()>0,"the first MCQ slot must expose an answer option");
+ const chosenAnswer=await firstAnswer.getAttribute("value");
+ await firstAnswer.check();
  await page.waitForFunction(()=>document.querySelector("#historyStatus")?.textContent.includes("session storage for reload recovery"));
  const stored=await page.evaluate(()=>{
   const keys=Object.keys(localStorage);
@@ -119,6 +123,8 @@ async function examRecoverySmoke(browser,baseUrl){
  await page.locator("#startBtn").click();
  await page.locator("#attempt").waitFor({state:"visible"});
  assert.equal(await page.locator("#paperTitle").innerText(),title,"same-tab reload must restore the exact active paper");
+ assert.equal(await page.locator('input[type="radio"][name="q0"]:checked').getAttribute("value"),chosenAnswer,
+  "the student's selected answer must survive same-tab reload and resume");
  await page.locator("#questions .exam-question").first().scrollIntoViewIfNeeded();
  const horizontal=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:window.innerWidth}));
  assert.ok(horizontal.width<=horizontal.viewport+2,"the timed exam page must not overflow horizontally on mobile");
