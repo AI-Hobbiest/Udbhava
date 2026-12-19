@@ -53,7 +53,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     document.head.appendChild(link);
   };
   if(studioSignatureRoutes.includes(signatureRouteFile)){
-    loadSignatureRouteStyle("udbhavaSignatureStudioTheme","./css/udbhava-signature-studio.css?v=20261206-signature-polish-v1");
+    loadSignatureRouteStyle("udbhavaSignatureStudioTheme","./css/udbhava-signature-studio.css?v=20261219-mcq-theme-fix-v1");
   }
   if(adminSignatureRoutes.includes(signatureRouteFile)){
     loadSignatureRouteStyle("udbhavaSignatureAdminTheme","./css/udbhava-signature-admin.css?v=20261208-people-directory-v1");
