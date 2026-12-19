@@ -128,8 +128,27 @@ async function class10PyqPackageLinksSmoke(browser,baseUrl){
   label:link.textContent.trim(),href:link.href,target:link.target,rel:link.rel
  })));
  const actionPaint=await card.locator("a.pyq-link").evaluateAll(links=>links.map(link=>{
-  const style=getComputedStyle(link);
-  return{color:style.color,textFill:style.webkitTextFillColor,backgroundImage:style.backgroundImage};
+  const style=getComputedStyle(link),matches=[];
+  function scan(rules,source){
+   for(const rule of rules){
+    if(rule.selectorText){
+     try{
+      if(link.matches(rule.selectorText)){
+       const properties=["color","-webkit-text-fill-color","background-image"];
+       const values={};for(const property of properties){const value=rule.style.getPropertyValue(property);if(value)values[property]=value+(rule.style.getPropertyPriority(property)?" !important":"");}
+       if(Object.keys(values).length)matches.push({source,selector:rule.selectorText,values});
+      }
+     }catch(_){}
+    }
+    if(rule.cssRules)try{scan(rule.cssRules,source);}catch(_){}
+   }
+  }
+  const sheets=[...document.styleSheets].map((sheet,index)=>{
+   const source=sheet.href||"inline-style-"+index;
+   try{scan(sheet.cssRules,source);}catch(error){matches.push({source,error:String(error)});}
+   return{index,source,ownerId:sheet.ownerNode?.id||"",disabled:sheet.disabled};
+  });
+  return{color:style.color,textFill:style.webkitTextFillColor,backgroundImage:style.backgroundImage,sheets,matches};
  }));
  assert.ok(actionPaint.every(style=>style.color==="rgb(255, 255, 255)"&&style.textFill==="rgb(255, 255, 255)"&&style.backgroundImage.includes("linear-gradient")),
   "PYQ primary links must use white text and WebKit text fill on the shared indigo button gradient: "+JSON.stringify(actionPaint));
