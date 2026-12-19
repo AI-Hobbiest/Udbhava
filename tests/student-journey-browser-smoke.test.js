@@ -14,7 +14,7 @@ function startServer(){
   const file=path.resolve(ROOT,relative);
   if(file!==ROOT&&!file.startsWith(ROOT+path.sep)){res.writeHead(403).end("Forbidden");return;}
   fs.readFile(file,(error,data)=>{
-   if(error){res.writeHead(404).end("Not found: "+relative);return;}
+   if(error){console.error("Student journey smoke server missing file:",relative,error.code);res.writeHead(404).end("Not found: "+relative);return;}
    res.writeHead(200,{"Content-Type":MIME[path.extname(file).toLowerCase()]||"application/octet-stream","Cache-Control":"no-store"});
    res.end(data);
   });
@@ -84,7 +84,11 @@ async function examRecoverySmoke(browser,baseUrl){
   };
  });
  const page=await context.newPage();page.setDefaultTimeout(60000);
- const errors=[];page.on("pageerror",error=>errors.push(error.message));
+ const errors=[],assetResponses=[];page.on("pageerror",error=>errors.push(error.message));
+ page.on("response",response=>{const url=new URL(response.url());if(url.pathname.startsWith("/data/exam-papers/"))assetResponses.push({path:url.pathname,status:response.status()});});
+ for(const asset of ["data/exam-papers/profile-registry.json","data/exam-papers/blueprints/class-10-science-2026-27.json","data/exam-papers/question-banks/class-10-science-2026-27-v1.json"]){
+  assert.ok(fs.existsSync(path.join(ROOT,asset)),"checkout must contain the exam profile asset: "+asset);
+ }
  const url=baseUrl+"/exam-practice.html?profile=class-10-science-2026-27";
  await page.goto(url,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>{
@@ -98,7 +102,7 @@ async function examRecoverySmoke(browser,baseUrl){
   previewRole:window.C10StudyViewerRole||"",
   previewClass:window.C10StudyViewerClassId||""
  }));
- assert.match(loadState.status,/Ready:/,"Class 10 Science profile did not load in Student Preview: "+JSON.stringify({loadState,pageErrors:errors}));
+ assert.match(loadState.status,/Ready:/,"Class 10 Science profile did not load in Student Preview: "+JSON.stringify({loadState,pageErrors:errors,assetResponses}));
  assert.match(loadState.title,/Class 10 · Science \\(086\\)/);
  const start=page.locator("#startBtn");
  assert.equal(await start.isEnabled(),true);
