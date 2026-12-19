@@ -11,8 +11,10 @@ function startServer(){
   let pathname;
   try{pathname=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);}catch{res.writeHead(400).end("Bad request");return;}
   const relative=pathname==="/ "||pathname==="/"? "index.html":pathname.replace(/^\/+/, "");
-  const file=path.resolve(ROOT,relative);
-  if(file!==ROOT&&!file.startsWith(ROOT+path.sep)){res.writeHead(403).end("Forbidden");return;}
+  const sourceFile=path.resolve(ROOT,relative);
+  const builtFile=path.resolve(ROOT,"_site",relative);
+  if(sourceFile!==ROOT&&!sourceFile.startsWith(ROOT+path.sep)){res.writeHead(403).end("Forbidden");return;}
+  const file=fs.existsSync(builtFile)?builtFile:sourceFile;
   fs.readFile(file,(error,data)=>{
    if(error){console.error("Student journey smoke server missing file:",relative,error.code);res.writeHead(404).end("Not found: "+relative);return;}
    res.writeHead(200,{"Content-Type":MIME[path.extname(file).toLowerCase()]||"application/octet-stream","Cache-Control":"no-store"});
@@ -89,6 +91,8 @@ async function examRecoverySmoke(browser,baseUrl){
  for(const asset of ["data/exam-papers/profile-registry.json","data/exam-papers/blueprints/class-10-science-2026-27.json","data/exam-papers/question-banks/class-10-science-2026-27-v1.json"]){
   assert.ok(fs.existsSync(path.join(ROOT,asset)),"checkout must contain the exam profile asset: "+asset);
  }
+ assert.ok(fs.existsSync(path.join(ROOT,"_site/data/science.json")),
+  "the published-site fixture must build the Science practice bank into _site/data/science.json");
  const url=baseUrl+"/exam-practice.html?profile=class-10-science-2026-27";
  await page.goto(url,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>{
