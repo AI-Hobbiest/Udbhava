@@ -22,13 +22,15 @@ function startServer(){
  return new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",()=>resolve(server));});
 }
 async function prepareStudentPreview(context,classId){
- await context.addInitScript(({classId})=>{
+ const script=`(()=>{
+  const classId=${JSON.stringify(String(classId))};
   sessionStorage.setItem("examguru_mvp_admin_session_v1",JSON.stringify({
    role:"admin",username:"Jayaprakashganathe@gmail.com",rbacTestMode:"local-platform-admin"
   }));
   sessionStorage.setItem("examguru_rbac_test_role_v1","student");
-  sessionStorage.setItem("examguru_preview_content_class_v1",String(classId));
- },{classId});
+  sessionStorage.setItem("examguru_preview_content_class_v1",classId);
+ })();`;
+ await context.addInitScript(script);
 }
 async function dashboardSmoke(browser,baseUrl){
  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
