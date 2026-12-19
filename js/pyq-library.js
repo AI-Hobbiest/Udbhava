@@ -11,6 +11,9 @@ function link(url,label){
  const a=document.createElement("a");a.className="pyq-link";a.href=url;a.textContent=label;
  a.target="_blank";a.rel="noopener noreferrer";return a;
 }
+function isOfficialPdf(url){
+ try{return new URL(url).pathname.toLowerCase().endsWith(".pdf");}catch(_){return false;}
+}
 function safeModelPdf(value,root){
  return typeof value==="string"&&typeof root==="string"&&value.startsWith(root)&&value.endsWith(".pdf")&&!value.includes("..")&&!/[\\\\]/.test(value)&&!value.startsWith("/");
 }
@@ -82,10 +85,10 @@ function render(){
   note.textContent=item.paperNote||item.importNote||(item.paperFormat==="PDF"?"Official CBSE question paper supplied as a direct PDF.":"Open the original question-paper package from the official CBSE archive.");
   const actions=document.createElement("div");actions.className="pyq-actions";
   if(safeOfficialUrl(item.paperUrl)){
-   actions.appendChild(link(item.paperUrl,"Question paper package (CBSE ZIP)"));
+   actions.appendChild(link(item.paperUrl,isOfficialPdf(item.paperUrl)?"Open official CBSE question paper PDF":"Question paper package (CBSE ZIP)"));
   }
   if(safeOfficialUrl(item.markingSchemeUrl)){
-   actions.appendChild(link(item.markingSchemeUrl,"Official marking scheme (CBSE ZIP)"));
+   actions.appendChild(link(item.markingSchemeUrl,isOfficialPdf(item.markingSchemeUrl)?"Open official marking scheme PDF":"Official marking scheme (CBSE ZIP)"));
   }
   if(!actions.children.length){
    const unavailable=document.createElement("p");unavailable.className="pyq-review-note";
