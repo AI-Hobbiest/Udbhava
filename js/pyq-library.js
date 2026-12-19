@@ -1,36 +1,16 @@
 /* Shared CBSE previous-year paper library. Class-specific differences live only in catalogues. */
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
-let catalogue=null,fileManifest=null;
+let catalogue=null;
 function addOption(select,value,label){const option=document.createElement("option");option.value=value;option.textContent=label;select.appendChild(option);}
 function safeOfficialUrl(value){
  try{const u=new URL(value);return u.protocol==="https:"&&u.hostname==="www.cbse.gov.in"&&/^\/cbsenew\/(question-paper|marking-scheme)\//i.test(u.pathname)&&/\.(zip|pdf)$/i.test(u.pathname);}
  catch(_){return false;}
 }
-function safeLocalPdf(file){
- return !!file&&typeof file.path==="string"&&/^\.\/cbse-papers\/files\/[a-f0-9]{24}-[A-Za-z0-9._() -]+\.pdf$/i.test(file.path)&&/^[a-f0-9]{64}$/i.test(String(file.sha256||""))&&Number.isFinite(Number(file.sizeBytes))&&Number(file.sizeBytes)>0;
+function link(url,label){
+ const a=document.createElement("a");a.className="pyq-link";a.href=url;a.textContent=label;
+ a.target="_blank";a.rel="noopener noreferrer";return a;
 }
-function link(url,label,download=false){
- const a=document.createElement("a");a.className="pyq-link"+(download?" secondary":"");a.href=url;a.textContent=label;a.rel="noopener noreferrer";
- if(download)a.download="";else a.target="_blank";return a;
-}
-function fileGroup(title,files,withheld,fallbackUrl,downloadError){
- const section=document.createElement("details");section.className="pyq-file-group";if(files.length===1)section.open=true;
- const summary=document.createElement("summary");summary.textContent=title+" ("+files.length+")";section.appendChild(summary);
- const list=document.createElement("div");list.className="pyq-file-list";
- files.forEach(file=>{if(!safeLocalPdf(file))return;const row=document.createElement("div");row.className="pyq-file-row";
-  const copy=document.createElement("div");copy.className="pyq-file-copy";const name=document.createElement("strong");name.textContent=file.filename||"CBSE paper PDF";
-  const meta=document.createElement("small");meta.textContent=Math.max(1,Math.round(Number(file.sizeBytes)/1024))+" KB · original PDF";copy.append(name,meta);
-  const actions=document.createElement("div");actions.className="pyq-file-actions";actions.append(link(file.path,"Open PDF"),link(file.path,"Download PDF",true));row.append(copy,actions);list.appendChild(row);
- });
- if(!files.length){
-  const empty=document.createElement("p");empty.className="pyq-note";empty.textContent=downloadError?"The PDF extraction is unavailable for this record.":"No locally published PDF is available for this file group.";list.appendChild(empty);
-  if(downloadError&&!withheld.length&&safeOfficialUrl(fallbackUrl))list.appendChild(link(fallbackUrl,/\.pdf$/i.test(fallbackUrl)?"Open official CBSE PDF":"Open official CBSE ZIP package"));
- }
- if(withheld.length){const note=document.createElement("p");note.className="pyq-review-note";note.textContent=withheld.length+" file(s) are withheld for rights review and are not redistributed.";list.appendChild(note);}
- section.appendChild(list);return section;
-}
-
 function safeModelPdf(value,root){
  return typeof value==="string"&&typeof root==="string"&&value.startsWith(root)&&value.endsWith(".pdf")&&!value.includes("..")&&!/[\\\\]/.test(value)&&!value.startsWith("/");
 }
@@ -91,30 +71,32 @@ function render(){
  const subject=$("pyqSubject").value,year=$("pyqYear").value,exam=$("pyqExam").value;
  const rows=catalogue.records.filter(r=>(subject==="all"||r.subjectId===subject)&&(year==="all"||String(r.year)===year)&&(exam==="all"||r.examType===exam));
  const list=$("pyqList");list.replaceChildren();
- const manifestRows=fileManifest&&Array.isArray(fileManifest.records)?fileManifest.records:[];
- const pdfCount=manifestRows.filter(r=>rows.some(x=>x.id===r.id)).reduce((n,r)=>n+(r.paperFiles||[]).length+(r.markingSchemeFiles||[]).length,0);
- $("pyqCount").textContent=rows.length+" paper records · "+pdfCount+" locally published PDFs · Class "+catalogue.classId;
+ $("pyqCount").textContent=rows.length+" paper records · official CBSE archive packages linked directly · Class "+catalogue.classId;
  if(!rows.length){const empty=document.createElement("p");empty.className="pyq-empty";empty.textContent="No verified papers match these filters.";list.appendChild(empty);return;}
  rows.slice().sort((a,b)=>Number(b.year)-Number(a.year)||String(a.subjectName).localeCompare(String(b.subjectName))).forEach(item=>{
-  const files=manifestRows.find(r=>r.id===item.id),card=document.createElement("article");card.className="pyq-item";
+  const card=document.createElement("article");card.className="pyq-item";
   const meta=document.createElement("div");meta.className="pyq-meta";meta.textContent=item.year+" · "+(item.examType||"Board examination")+" · Subject code "+(item.subjectCode||"—");
   const title=document.createElement("h3");title.textContent=item.subjectName||catalogue.subjects.find(s=>s.id===item.subjectId)?.name||item.subjectId;
   const format=document.createElement("span");format.className="pyq-format";format.textContent="OFFICIAL CBSE SOURCE";
-  const note=document.createElement("p");note.textContent=item.paperNote||item.importNote||(item.paperFormat==="PDF"?"Official CBSE question paper supplied as a direct PDF.":"Official CBSE question-paper archive package.");
-  card.append(meta,title,format,note);
-  if(files){
-   card.appendChild(fileGroup("Question paper PDFs",files.paperFiles||[],files.paperWithheldFiles||[],item.paperUrl,files.paperDownloadError));
-   if((files.markingSchemeFiles||[]).length||(files.markingSchemeWithheldFiles||[]).length||files.markingSchemeDownloadError||item.markingSchemeUrl){
-    card.appendChild(fileGroup("Official marking-scheme PDFs",files.markingSchemeFiles||[],files.markingSchemeWithheldFiles||[],item.markingSchemeUrl,files.markingSchemeDownloadError));
-   }
-  }else{
-   const actions=document.createElement("div");actions.className="pyq-actions";
-   if(safeOfficialUrl(item.paperUrl))actions.appendChild(link(item.paperUrl,item.paperFormat==="PDF"?"Open CBSE question paper PDF":"Open CBSE question paper ZIP"));
-   if(safeOfficialUrl(item.markingSchemeUrl))actions.appendChild(link(item.markingSchemeUrl,item.markingSchemeFormat==="PDF"?"Open marking scheme PDF":"Open marking scheme ZIP"));
-   card.appendChild(actions);
+  const note=document.createElement("p");
+  note.textContent=item.paperNote||item.importNote||(item.paperFormat==="PDF"?"Official CBSE question paper supplied as a direct PDF.":"Open the original question-paper package from the official CBSE archive.");
+  const actions=document.createElement("div");actions.className="pyq-actions";
+  if(safeOfficialUrl(item.paperUrl)){
+   actions.appendChild(link(item.paperUrl,"Question paper package (CBSE ZIP)"));
   }
+  if(safeOfficialUrl(item.markingSchemeUrl)){
+   actions.appendChild(link(item.markingSchemeUrl,"Official marking scheme (CBSE ZIP)"));
+  }
+  if(!actions.children.length){
+   const unavailable=document.createElement("p");unavailable.className="pyq-review-note";
+   unavailable.textContent="Official CBSE package links are not available for this catalogue record.";
+   card.appendChild(unavailable);
+  }
+  card.append(meta,title,format,note,actions);
   if(item.schemeNote){const scheme=document.createElement("p");scheme.className="pyq-note";scheme.textContent=item.schemeNote;card.appendChild(scheme);}
-  const source=document.createElement("p");source.className="pyq-source-note";source.textContent="Source: "+(catalogue.source||"Central Board of Secondary Education (CBSE)")+" · Class "+catalogue.classId+" · "+item.year+" "+(item.examType||"");card.appendChild(source);
+  const sourceNote=document.createElement("p");sourceNote.className="pyq-source-note";
+  sourceNote.textContent="Source: "+(catalogue.source||"Central Board of Secondary Education (CBSE)")+" · Class "+catalogue.classId+" · "+item.year+" "+(item.examType||"");
+  card.appendChild(sourceNote);
   list.appendChild(card);
  });
 }
@@ -136,14 +118,6 @@ async function init(){
   if(!catalogue||!/^cbse-class\d+-pyq-catalog$/.test(String(catalogue.kind||""))||String(catalogue.classId)!==activeClass||!Array.isArray(catalogue.subjects)||!Array.isArray(catalogue.records)||!catalogue.records.length)throw Error("The CBSE paper catalogue failed validation.");
   const seen=new Set();
   for(const item of catalogue.records){if(!item.id||seen.has(item.id)||!catalogue.subjects.some(s=>s.id===item.subjectId)||!safeOfficialUrl(item.paperUrl)||(item.markingSchemeUrl&&!safeOfficialUrl(item.markingSchemeUrl)))throw Error("A paper catalogue record failed validation.");seen.add(item.id);}
-  if(entry.pdfManifestUrl){
-   if(typeof entry.pdfManifestUrl!=="string"||!entry.pdfManifestUrl.startsWith("./data/")||entry.pdfManifestUrl.includes(".."))throw Error("The PDF manifest path failed validation.");
-   try{const manifestResponse=await fetch(entry.pdfManifestUrl,{cache:"no-store"});if(manifestResponse.ok)fileManifest=await manifestResponse.json();}catch(_){}
-   if(fileManifest){
-    if(fileManifest.schemaVersion!==1||String(fileManifest.classId)!==activeClass||!/^cbse-class\d+-pyq-pdf-manifest$/.test(String(fileManifest.kind||""))||!Array.isArray(fileManifest.records))throw Error("The extracted PDF manifest failed validation.");
-    const ids=new Set();for(const row of fileManifest.records){if(!row.id||ids.has(row.id)||!seen.has(row.id))throw Error("The PDF manifest contains an unsupported record.");ids.add(row.id);for(const file of [...(row.paperFiles||[]),...(row.markingSchemeFiles||[])])if(!safeLocalPdf(file))throw Error("A PDF manifest entry failed validation.");}
-   }
-  }
   catalogue.subjects.forEach(s=>addOption($("pyqSubject"),s.id,s.name));
   [...new Set(catalogue.records.map(r=>String(r.year)))].sort((a,b)=>Number(b)-Number(a)).forEach(y=>addOption($("pyqYear"),y,y));
   [...new Set(catalogue.records.map(r=>r.examType).filter(Boolean))].forEach(e=>addOption($("pyqExam"),e,e));
