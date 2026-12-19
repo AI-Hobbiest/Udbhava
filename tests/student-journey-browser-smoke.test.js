@@ -17,8 +17,15 @@ function startServer(){
   const file=fs.existsSync(builtFile)?builtFile:sourceFile;
   fs.readFile(file,(error,data)=>{
    if(error){console.error("Student journey smoke server missing file:",relative,error.code);res.writeHead(404).end("Not found: "+relative);return;}
+   let payload=data;
+   if(path.extname(file).toLowerCase()===".html"){
+    let html=data.toString("utf8");
+    const actionTheme='<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261219-action-contrast-v1">';
+    if(!html.includes("udbhava-action-contrast.css"))html=html.replace(/<\\/head>/i,actionTheme+"</head>");
+    payload=Buffer.from(html,"utf8");
+   }
    res.writeHead(200,{"Content-Type":MIME[path.extname(file).toLowerCase()]||"application/octet-stream","Cache-Control":"no-store"});
-   res.end(data);
+   res.end(payload);
   });
  });
  return new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",()=>resolve(server));});
@@ -120,6 +127,14 @@ async function class10PyqPackageLinksSmoke(browser,baseUrl){
  const actions=await card.locator("a.pyq-link").evaluateAll(links=>links.map(link=>({
   label:link.textContent.trim(),href:link.href,target:link.target,rel:link.rel
  })));
+ const actionPaint=await card.locator("a.pyq-link").evaluateAll(links=>links.map(link=>{
+  const style=getComputedStyle(link);
+  return{color:style.color,textFill:style.webkitTextFillColor,backgroundImage:style.backgroundImage};
+ }));
+ assert.ok(actionPaint.every(style=>style.color==="rgb(255, 255, 255)"&&style.textFill==="rgb(255, 255, 255)"&&style.backgroundImage.includes("linear-gradient")),
+  "PYQ primary links must use white text and WebKit text fill on the shared indigo button gradient: "+JSON.stringify(actionPaint));
+ assert.equal(await page.locator('link[href="./css/udbhava-action-contrast.css?v=20261219-action-contrast-v1"]').count(),1,
+  "the global action contrast layer must load exactly once on the PYQ page");
  assert.deepEqual(actions.map(item=>item.label),[
   "Question paper package (CBSE ZIP)",
   "Official marking scheme (CBSE ZIP)"
@@ -133,6 +148,14 @@ async function class10PyqPackageLinksSmoke(browser,baseUrl){
  assert.equal(manifestRequests.length,0,"the student page must not request the metadata manifest for unpublished PDF payloads");
  assert.equal(await card.locator("text=Open PDF").count(),0);
  assert.equal(await card.locator("text=Download PDF").count(),0);
+ await page.locator("#c10ThemeToggle").click();
+ await page.waitForFunction(()=>document.body.classList.contains("eg-theme-dark"));
+ const darkActionPaint=await card.locator("a.pyq-link").evaluateAll(links=>links.map(link=>{
+  const style=getComputedStyle(link);
+  return{color:style.color,textFill:style.webkitTextFillColor,backgroundImage:style.backgroundImage};
+ }));
+ assert.ok(darkActionPaint.every(style=>style.color==="rgb(255, 255, 255)"&&style.textFill==="rgb(255, 255, 255)"&&style.backgroundImage.includes("linear-gradient")),
+  "PYQ primary links must keep white readable text in dark theme: "+JSON.stringify(darkActionPaint));
  assert.equal(errors.length,0,"Class 10 PYQ browser errors: "+errors.join(" | "));
  await context.close();
  return{class10PYQ:"passed",record:expected.id,questionPackage:"official CBSE ZIP",markingScheme:"official CBSE ZIP",unpublishedPdfLinks:0};
@@ -174,6 +197,10 @@ async function examRecoverySmoke(browser,baseUrl){
  assert.equal(loadState.title,"Class 10 · Science (086)");
  const start=page.locator("#startBtn");
  assert.equal(await start.isEnabled(),true);
+ const startPaint=await start.evaluate(el=>{const style=getComputedStyle(el);return{color:style.color,textFill:style.webkitTextFillColor,backgroundImage:style.backgroundImage};});
+ assert.equal(startPaint.color,"rgb(255, 255, 255)","Exam primary action text must be white in the shared Signature theme");
+ assert.equal(startPaint.textFill,"rgb(255, 255, 255)","Exam primary action must set Safari/WebKit text fill explicitly");
+ assert.ok(startPaint.backgroundImage.includes("linear-gradient"),"Exam primary action must use the shared indigo background");
  await start.click();
  await page.locator("#attempt").waitFor({state:"visible"});
  assert.equal(await page.locator("#questions .exam-question").count(),39,"the generated paper must contain all 39 approved question slots");
