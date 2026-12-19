@@ -37,7 +37,7 @@ async function dashboardSmoke(browser,baseUrl){
  await prepareStudentPreview(context,"10");
  const page=await context.newPage();page.setDefaultTimeout(60000);
  const errors=[];page.on("pageerror",error=>errors.push(error.message));
- await page.goto(baseUrl+"/dashboard.html",{waitUntil:"networkidle"});
+ await page.goto(baseUrl+"/dashboard.html",{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.body.classList.contains("c10-shell-ready"));
  await page.waitForFunction(()=>{
   const el=document.querySelector("#assignedTestList");
@@ -86,7 +86,7 @@ async function examRecoverySmoke(browser,baseUrl){
  const page=await context.newPage();page.setDefaultTimeout(60000);
  const errors=[];page.on("pageerror",error=>errors.push(error.message));
  const url=baseUrl+"/exam-practice.html?profile=class-10-science-2026-27";
- await page.goto(url,{waitUntil:"networkidle"});
+ await page.goto(url,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>{
   const text=document.querySelector("#loadStatus")?.textContent||"";
   return text.includes("Ready:")||text.includes("Unable to prepare");
@@ -118,7 +118,7 @@ async function examRecoverySmoke(browser,baseUrl){
  assert.equal(stored.activeSnapshotInSession,true,"the active paper snapshot must fall back to same-tab sessionStorage when localStorage quota is hit");
  assert.equal(stored.activeSnapshotInLocal,false,"the simulated quota-failed active snapshot must not be reported as saved in localStorage");
  const title=await page.locator("#paperTitle").innerText();
- await page.reload({waitUntil:"networkidle"});
+ await page.reload({waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#startBtn")?.textContent.includes("Resume saved attempt"));
  await page.locator("#startBtn").click();
  await page.locator("#attempt").waitFor({state:"visible"});
