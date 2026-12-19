@@ -91,8 +91,15 @@ async function examRecoverySmoke(browser,baseUrl){
   const text=document.querySelector("#loadStatus")?.textContent||"";
   return text.includes("Ready:")||text.includes("Unable to prepare");
  });
- assert.match(await page.locator("#loadStatus").innerText(),/Ready:/,"the Class 10 Science paper profile must load in Student Preview");
- assert.match(await page.locator("#profileTitle").innerText(),/Class 10 · Science \(086\)/);
+ const loadState=await page.evaluate(()=>({
+  status:document.querySelector("#loadStatus")?.textContent||"missing",
+  title:document.querySelector("#profileTitle")?.textContent||"missing",
+  startDisabled:document.querySelector("#startBtn")?.disabled??null,
+  previewRole:window.C10StudyViewerRole||"",
+  previewClass:window.C10StudyViewerClassId||""
+ }));
+ assert.match(loadState.status,/Ready:/,"Class 10 Science profile did not load in Student Preview: "+JSON.stringify({loadState,pageErrors:errors}));
+ assert.match(loadState.title,/Class 10 · Science \\(086\\)/);
  const start=page.locator("#startBtn");
  assert.equal(await start.isEnabled(),true);
  await start.click();
