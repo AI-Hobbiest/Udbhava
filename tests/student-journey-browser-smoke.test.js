@@ -99,6 +99,44 @@ async function pyqNavigationSmoke(browser,baseUrl){
  await context.close();
  return{dashboardPYQ:"passed",destination:"pyq-library.html",class12Records:result.items};
 }
+async function class10PyqPackageLinksSmoke(browser,baseUrl){
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
+ await prepareStudentPreview(context,"10");
+ const page=await context.newPage();page.setDefaultTimeout(60000);
+ const errors=[],manifestRequests=[];
+ page.on("pageerror",error=>errors.push(error.message));
+ page.on("request",request=>{if(request.url().includes("cbse-class10-pyq-files.json"))manifestRequests.push(request.url());});
+ await page.goto(baseUrl+"/pyq-library.html",{waitUntil:"domcontentloaded"});
+ await page.waitForFunction(()=>document.body.classList.contains("c10-shell-ready"));
+ await page.waitForFunction(()=>document.querySelector("#pyqCount")?.textContent.includes("Class 10"));
+ await page.locator("#pyqSubject").selectOption("english");
+ await page.locator("#pyqYear").selectOption("2026");
+ await page.locator("#pyqExam").selectOption("Main Board");
+ const expected=JSON.parse(fs.readFileSync(path.join(ROOT,"data/cbse-class10-pyq.json"),"utf8"))
+  .records.find(item=>item.id==="2026-main-board-english");
+ assert.ok(expected,"the Class 10 English 2026 Main Board catalogue record must exist");
+ const card=page.locator("#pyqList .pyq-item").filter({hasText:"English Language & Literature"}).filter({hasText:"2026 · Main Board"});
+ assert.equal(await card.count(),1,"the Class 10 English Main Board record must render exactly once");
+ const actions=await card.locator("a.pyq-link").evaluateAll(links=>links.map(link=>({
+  label:link.textContent.trim(),href:link.href,target:link.target,rel:link.rel
+ })));
+ assert.deepEqual(actions.map(item=>item.label),[
+  "Question paper package (CBSE ZIP)",
+  "Official marking scheme (CBSE ZIP)"
+ ],"Class 10 question-paper and marking-scheme actions must both be visible");
+ assert.equal(actions[0].href,expected.paperUrl,"question paper action must point to the official CBSE archive package");
+ assert.equal(actions[1].href,expected.markingSchemeUrl,"marking scheme action must point to the official CBSE archive package");
+ assert.ok(actions.every(item=>item.target==="_blank"&&item.rel.includes("noopener")&&item.rel.includes("noreferrer")),
+  "official CBSE packages must open safely in a new tab");
+ assert.ok(actions.every(item=>!item.href.includes("/cbse-papers/files/")),
+  "the published page must never link to extracted PDFs excluded from GitHub Pages");
+ assert.equal(manifestRequests.length,0,"the student page must not request the metadata manifest for unpublished PDF payloads");
+ assert.equal(await card.locator("text=Open PDF").count(),0);
+ assert.equal(await card.locator("text=Download PDF").count(),0);
+ assert.equal(errors.length,0,"Class 10 PYQ browser errors: "+errors.join(" | "));
+ await context.close();
+ return{class10PYQ:"passed",record:expected.id,questionPackage:"official CBSE ZIP",markingScheme:"official CBSE ZIP",unpublishedPdfLinks:0};
+}
 async function examRecoverySmoke(browser,baseUrl){
  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
  await prepareStudentPreview(context,"10");
@@ -180,8 +218,9 @@ async function examRecoverySmoke(browser,baseUrl){
   browser=await chromium.launch({headless:true});
   const dashboard=await dashboardSmoke(browser,baseUrl);
   const dashboardPYQ=await pyqNavigationSmoke(browser,baseUrl);
+  const class10PYQ=await class10PyqPackageLinksSmoke(browser,baseUrl);
   const exam=await examRecoverySmoke(browser,baseUrl);
-  console.log("Student journey browser regression passed: "+JSON.stringify({dashboard,dashboardPYQ,exam}));
+  console.log("Student journey browser regression passed: "+JSON.stringify({dashboard,dashboardPYQ,class10PYQ,exam}));
  }finally{
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));

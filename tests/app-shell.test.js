@@ -309,9 +309,9 @@ assert.ok(pyqData.records.every(item=>item.paperUrl.startsWith("https://www.cbse
 assert.ok(pyqData.records.every(item=>!item.markingSchemeUrl||(item.markingSchemeUrl.startsWith("https://www.cbse.gov.in/")&&item.markingSchemeUrl.endsWith(".zip"))),"Every marking-scheme link points to a CBSE-hosted ZIP package");
 assert.ok(pyqData.records.every(item=>item.subjectName&&item.subjectCode&&item.examType),"Every record identifies subject, code and examination type");
 assert.ok(pyqData.archives.questionPapers.includes("cbse.gov.in")&&pyqData.archives.markingSchemes.includes("cbse.gov.in"),"PYQ and marking-scheme source notes link to the official CBSE archives");
-assert.ok(pyqPage.includes("Original PDFs are served unchanged")&&pyqPage.includes("official CBSE source package"),"The shared portal explains direct source handling without class-specific page content");
-assert.ok(pyqScript.includes("Open PDF")&&pyqScript.includes("Download PDF")&&pyqScript.includes("safeLocalPdf")&&pyqScript.includes("pyq-catalogue-registry.json")&&pyqScript.includes("entry.catalogueUrl"),"one shared PYQ renderer provides validated local PDFs and class-selected catalogues");
-assert.ok(pyqScript.includes("paperDownloadError")&&pyqScript.includes("Open official CBSE ZIP package")&&pyqScript.includes("!withheld.length"),"temporary extraction failures keep a source ZIP fallback but never bypass rights-review withholding");
+assert.ok(pyqPage.includes("Original PDFs and ZIP packages are linked directly from CBSE")&&pyqPage.includes("does not publish extracted copies"),"The shared portal explains official CBSE ZIP handling without publishing extracted copies");
+assert.ok(pyqScript.includes("Question paper package (CBSE ZIP)")&&pyqScript.includes("Official marking scheme (CBSE ZIP)")&&!pyqScript.includes("safeLocalPdf")&&!pyqScript.includes("cbse-papers/files/")&&pyqScript.includes("pyq-catalogue-registry.json")&&pyqScript.includes("entry.catalogueUrl"),"one shared PYQ renderer uses published official package links and class-selected catalogues");
+assert.ok(pyqScript.includes("safeOfficialUrl")&&pyqScript.includes("noopener noreferrer")&&pyqScript.includes("Official CBSE package links are not available"),"PYQ links are restricted to validated official CBSE URLs and fail closed when unavailable");
 assert.ok(accessScript.includes('page==="pyq-library.html"')&&accessScript.includes('cbsePyqRoute&&!["10","12"].includes(String(session.classId||""))'),"Shared CBSE PYQ library route is restricted to Class 10 and Class 12 students");
 new Function(pyqScript);
 

@@ -44,6 +44,8 @@ jobs:
         run: node tests/canonical-url.test.js
       - name: Validate CBSE PYQ catalogue and Second Board coverage
         run: node tests/pyq-catalog.test.js
+      - name: Validate production CBSE PYQ package links
+        run: node --check js/pyq-library.js && node tests/pyq-library.test.js
       - name: Validate exact CBSE PDF extraction
         run: python3 -m pip install --quiet pypdf && python3 -m py_compile scripts/extract_cbse_papers.py && python3 tests/test_cbse_extract.py && python3 -m py_compile scripts/extract_cbse_mcq_candidates.py && python3 tests/test_cbse_mcq_candidates.py
       - name: Validate Stage D Study Library model and rendering
