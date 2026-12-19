@@ -113,6 +113,10 @@ assert.ok(selfStudy.includes('generateUniquePaper'),"self-study must request a n
 assert.ok(selfStudy.includes('recentPaperFingerprints'),"self-study must reject exact repeats from saved paper history");
 assert.ok(selfStudy.includes('profile-registry.json'),"self-study must resolve profile-specific blueprint and question-bank paths from the registry");
 assert.ok(selfStudy.includes('storageKey(HISTORY_KEY)'),"self-study repeat history must be namespaced by exam profile");
+assert.ok(practicePage.includes("./js/browser-memory.js")&&practicePage.indexOf("./js/browser-memory.js")<practicePage.indexOf("./js/storage.js"),"Exam Practice must load browser-memory before the versioned storage adapter");
+assert.ok(selfStudy.includes("function readRecoveryRecord(base)")&&selfStudy.includes("function saveRecoveryRecord(base,value)")&&selfStudy.includes('saveRecoveryRecord("eg_exam_active_paper_v1",paper)'),"self-study active paper and attempt snapshots must use resilient same-tab recovery storage");
+assert.ok(selfStudy.includes('localStorage.getItem(storageKey(HISTORY_KEY))')&&selfStudy.includes('localStorage.setItem(storageKey(HISTORY_KEY)'),"the rolling paper repeat history must remain in durable localStorage rather than session-only fallback");
+assert.ok(selfStudy.includes("recoveryUsingSession")&&selfStudy.includes("keep this tab open until you submit"),"session-storage recovery must be disclosed so students know it is scoped to the current tab");
 assert.ok(!selfStudy.includes('of 39 slots'),"student Exam Practice must not hardcode a Science question count");
 assert.ok(practicePage.includes('id="profileSelect"'),"Exam Practice must expose a profile selector when multiple verified profiles are enabled");
 assert.ok(selfStudy.includes('data-choice-panel="main"')&&selfStudy.includes('data-choice-panel="alternative"'),"main and alternative answer areas must both render");

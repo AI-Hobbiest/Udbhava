@@ -123,6 +123,9 @@ assert.ok(examPracticeScript.includes("return restored&&restored.role===\"studen
 assert.ok(!nav.includes("36 starter MCQs · 12 chapters"),"student navigation does not disclose Class 6 bank inventory");
 const dashboardManager=fs.readFileSync("js/dashboard-manager.js","utf8");
 assert.ok(studentSubjectCatalog.includes("const questionCount = bank.reduce")&&dashboardManager.includes('subject.questionCount.toLocaleString()+" MCQs available"'),"student dashboard shows the MCQ-only count for each content-verified activated subject");
+assert.ok(dashboardManager.includes('window.C10StudyViewerRole==="student"')&&dashboardManager.includes("window.C10StudyViewerClassId"),"dashboard subject cards and Class 12 entry points use the class explicitly supplied by Admin Student Preview");
+assert.ok(dashboard.includes("./js/dashboard-manager.js?v=20261219-preview-class-context-v1")&&dashboard.includes("./js/assigned-tests-dashboard.js?v=20261219-preview-state-v1"),"dashboard publishes the updated class-context and assigned-tests modules with fresh cache keys");
+assert.ok(examPractice.includes("./js/exam-paper-self-study.js?v=20261219-exam-storage-recovery-v1"),"Exam Practice publishes the recovery-aware self-study module with a fresh cache key");
 assert.ok(!dashboardManager.includes("typeCounts")&&!dashboardManager.includes("Assertion–Reason"),"student dashboard never exposes non-MCQ question-bank inventory");
 assert.ok(!dashboardManager.includes('toLocaleString()+" MCQs · "+bank.length+" chapter sets"'),
   "student dashboard never displays question-bank inventory");

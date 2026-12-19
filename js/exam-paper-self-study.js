@@ -25,6 +25,32 @@ function storageKey(base){
  if(!profileId||profileId===defaultProfileId)return base;
  return base+"_"+profileId.replace(/[^a-z0-9_-]/gi,"_");
 }
+/* Large recovery snapshots use the resilient same-tab adapter. The 50-paper
+   repeat history below intentionally remains localStorage-only and durable. */
+let recoveryUsingSession=false;
+function readRecoveryRecord(base){
+ try{
+  const memory=window.ExamGuruBrowserMemory;
+  return memory?memory.getItem(storageKey(base)):localStorage.getItem(storageKey(base));
+ }catch(_){return null;}
+}
+function saveRecoveryRecord(base,value){
+ try{
+  const key=storageKey(base),raw=JSON.stringify(value),memory=window.ExamGuruBrowserMemory;
+  if(memory){
+   const saved=memory.setItem(key,raw);
+   return{saved:!!saved,mode:memory.getMode?memory.getMode():"unknown"};
+  }
+  localStorage.setItem(key,raw);
+  return{saved:true,mode:"localStorage"};
+ }catch(_){return{saved:false,mode:"unavailable"};}
+}
+function removeRecoveryRecord(base){
+ try{
+  const key=storageKey(base),memory=window.ExamGuruBrowserMemory;
+  if(memory)memory.removeItem(key);else localStorage.removeItem(key);
+ }catch(_){}
+}
 function subjectTitle(){
  return String(profile&&profile.subjectTitle||blueprint&&(blueprint.subjectTitle||blueprint.subjectName)||blueprint&&blueprint.subjectId||"");
 }
@@ -337,8 +363,8 @@ async function loadClass12PracticeProfile(subjectId){
  paperHistory=readPaperHistory();
  savedSelfStudyPaper=null;resumeAttempt=null;
  try{
-  const savedPaper=JSON.parse(localStorage.getItem(storageKey("eg_exam_active_paper_v1"))||"null");
-  const savedState=JSON.parse(localStorage.getItem(storageKey("eg_exam_attempt_v1"))||"null");
+  const savedPaper=JSON.parse(readRecoveryRecord("eg_exam_active_paper_v1")||"null");
+  const savedState=JSON.parse(readRecoveryRecord("eg_exam_attempt_v1")||"null");
   const validSaved=savedPaper&&savedPaper.class12Mode===true&&savedPaper.subjectId===subjectId&&Array.isArray(savedPaper.questions)&&savedPaper.questions.length===blueprint.totalQuestions&&Number(savedPaper.totalMarks)===Number(blueprint.totalMarks);
   if(validSaved&&savedState&&savedPaper.paperId===savedState.paperId){savedSelfStudyPaper=savedPaper;resumeAttempt=savedState;}
  }catch(_){savedSelfStudyPaper=null;resumeAttempt=null;}
@@ -514,14 +540,14 @@ async function load(){
    if(assignedPaper.deliveryMode==="printable")throw Error("This assignment is for handwritten completion. Open it from Assigned Tests to print the paper and answer booklet.");
    const frozen=ExamPaperGenerator.validatePaper(assignedPaper.paperSnapshot,blueprint);
    if(!frozen.valid)throw Error("Assigned paper validation failed: "+frozen.errors.slice(0,3).join(" "));
-   try{const saved=JSON.parse(localStorage.getItem(storageKey("eg_exam_attempt_v1"))||"null");if(saved&&saved.paperId===assignedPaper.paperSnapshot.paperId)resumeAttempt=saved;}catch(_){}
+   try{const saved=JSON.parse(readRecoveryRecord("eg_exam_attempt_v1")||"null");if(saved&&saved.paperId===assignedPaper.paperSnapshot.paperId)resumeAttempt=saved;}catch(_){}
    $("startBtn").textContent="Start assigned examination";
   }
   const assignment=!!assignmentId,preparedDelivery=new URLSearchParams(location.search).get("delivery")==="latest";
   if(!assignment&&!preparedDelivery){
    try{
-    const savedPaper=JSON.parse(localStorage.getItem(storageKey("eg_exam_active_paper_v1"))||"null");
-    const savedState=JSON.parse(localStorage.getItem(storageKey("eg_exam_attempt_v1"))||"null");
+    const savedPaper=JSON.parse(readRecoveryRecord("eg_exam_active_paper_v1")||"null");
+    const savedState=JSON.parse(readRecoveryRecord("eg_exam_attempt_v1")||"null");
     const savedValid=class12PracticeContext
      ?savedPaper&&savedPaper.class12Mode===true&&savedPaper.subjectId===profile.subjectId&&Array.isArray(savedPaper.questions)&&savedPaper.questions.length===blueprint.totalQuestions&&Number(savedPaper.totalMarks)===Number(blueprint.totalMarks)
      :savedPaper&&ExamPaperGenerator.validatePaper(savedPaper,blueprint).valid;
@@ -555,7 +581,7 @@ function makePaper(){
  }
  if(!assignedPaper&&wantsDelivered){
   try{
-   const saved=JSON.parse(localStorage.getItem(storageKey("eg_exam_paper_delivery_v1"))||"null");
+   const saved=JSON.parse(readRecoveryRecord("eg_exam_paper_delivery_v1")||"null");
    const check=saved&&ExamPaperGenerator.validatePaper(saved,blueprint);
    if(!saved||!check||!check.valid)throw Error("The prepared paper is missing or no longer matches the selected approved blueprint. Ask the Parent/Teacher to prepare it again.");
    paper=saved;delivered=true;
@@ -574,16 +600,24 @@ function makePaper(){
  const fingerprint=class12PracticeContext?(paper.paperFingerprint||class12PaperFingerprint(paper.questions)):(paper.paperFingerprint||ExamPaperGenerator.paperFingerprint(paper));
  const alreadyRecorded=paperHistory.some(item=>item.paperId===paper.paperId||item.fingerprint===fingerprint);
  if(!alreadyRecorded)paperHistory=[...paperHistory,{paperId:paper.paperId,generatedAt:paper.generatedAt,questionIds,fingerprint,mcqQuestionIds:paper.questions.filter(q=>q.type==="mcq").map(q=>String(q.questionId))}].slice(-HISTORY_LIMIT);
+ let activeRecovery={saved:true,mode:""};
+ if(!assignedPaper&&!delivered){
+  activeRecovery=saveRecoveryRecord("eg_exam_active_paper_v1",paper);
+  if(!activeRecovery.saved)throw Error("This browser could not save the active paper for reload recovery. Enable site storage and try again.");
+ }
+ recoveryUsingSession=activeRecovery.mode==="sessionStorage";
  if(!savePaperHistory()){
+  if(!assignedPaper&&!delivered)removeRecoveryRecord("eg_exam_active_paper_v1");
   paperHistory=previousHistory;
   throw Error("This browser could not save the 50-paper repeat history for this profile. Enable site storage and try again; no paper was started.");
  }
- if(!assignedPaper&&!delivered){try{localStorage.setItem(storageKey("eg_exam_active_paper_v1"),JSON.stringify(paper));}catch(_){throw Error("This browser could not save the active paper for reload recovery. Enable site storage and try again.");}}
  render();$("setup").classList.add("exam-hidden");$("review").classList.add("exam-hidden");$("attempt").classList.remove("exam-hidden");
  $("historyStatus").textContent=class12PracticeContext
   ?(resumingSelfStudy?"Resuming your saved Class 12 attempt. ":"Fresh Class 12 paper generated. ")+"Paper combinations are stored on this browser; questions are held out from the latest five attempts wherever alternative questions exist in that slot."+(class12PracticeContext.subjectId==="physics"&&class12PracticeContext.lowestVariantCount<3?" Some Physics long-answer slots have limited published variation.":"")+" History does not sync to other devices."
   :(delivered?"This is the frozen paper prepared by your Parent/Teacher. ":resumingSelfStudy?"Resuming your saved attempt. ":"")+"50-paper repeat protection is active for this profile on this browser. This exact "+paper.totalQuestions+"-question combination will not repeat within the latest 50 generated papers; All question formats from the previous five papers are held out wherever the eligible pool supports it. History is profile-specific and does not sync to other devices.";
- saveAnswers();startTimer();window.scrollTo(0,0);
+ saveAnswers();
+ if(recoveryUsingSession)$("historyStatus").textContent+=" This tab is using session storage for reload recovery; keep this tab open until you submit.";
+ startTimer();window.scrollTo(0,0);
 }
 function responseContent(item,i){
  let html="";
@@ -702,11 +736,11 @@ function saveAnswers(){
   answers[i]={optionId:radio?.value||null,text:textareas,choice,alternative:choice==="alternative"?0:null,parts:partAnswers};
  });
  updateProgress();
- try{localStorage.setItem(storageKey("eg_exam_attempt_v1"),JSON.stringify({paperId:paper.paperId,answers,remaining}));}catch(_){}
+ const saved=saveRecoveryRecord("eg_exam_attempt_v1",{paperId:paper.paperId,answers,remaining});if(saved.saved&&saved.mode==="sessionStorage")recoveryUsingSession=true;
 }
 function updateProgress(){const count=Object.values(answers).filter(a=>a&&(a.optionId||a.parts?.some(p=>p.attempted!==false&&(p.optionId||p.text?.trim()))||a.text?.some(t=>t.trim()))).length;$("progress").textContent=count+" / "+paper.questions.length+" answered";}
-function startTimer(){clearInterval(tick);tick=setInterval(()=>{remaining--;const h=String(Math.floor(remaining/3600)).padStart(2,"0"),m=String(Math.floor(remaining%3600/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");$("timer").textContent=h+":"+m+":"+s;try{const saved=JSON.parse(localStorage.getItem(storageKey("eg_exam_attempt_v1"))||"null");if(saved&&saved.paperId===paper.paperId){saved.remaining=remaining;localStorage.setItem(storageKey("eg_exam_attempt_v1"),JSON.stringify(saved));}}catch(_){}if(remaining<=0){clearInterval(tick);submit(true);}},1000);}
-function submit(auto=false){if(submitted)return;saveAnswers();submitted=true;clearInterval(tick);let mcq=0,correct=0,answered=0,ungradedObjective=0;paper.questions.forEach((q,i)=>{const a=answers[i];if(a&&(a.optionId||a.parts?.some(p=>p.attempted!==false&&(p.optionId||p.text?.trim()))||a.text?.some(t=>t.trim())))answered++;if(q.type==="mcq"||q.type==="assertion-reason"){if(q.correctOptionId){mcq++;if(a?.optionId===q.correctOptionId)correct++;}else ungradedObjective++;}if(Array.isArray(q.parts))q.parts.forEach((part,j)=>{const response=a?.parts?.[j];if(Array.isArray(part.options)){if(part.correctOptionId){mcq++;if(response?.optionId===part.correctOptionId)correct++;}else ungradedObjective++;}});});$("attempt").classList.add("exam-hidden");$("review").classList.remove("exam-hidden");$("score").textContent=(auto?"Time is up. ":"")+"Submitted "+answered+" of "+paper.questions.length+" questions. MCQ score: "+correct+" / "+mcq+"."+(ungradedObjective?" "+ungradedObjective+" objective item(s) were left ungraded because their answer keys are not in the student question bank.":"")+" Written answers require self-review.";const box=$("reviewAnswers");box.innerHTML="";paper.questions.forEach((q,i)=>{const d=document.createElement("div");d.className="exam-question";const selected=answers[i]?.choice==="alternative"&&q.alternatives?.length?q.alternatives[0]:q;const partReview=Array.isArray(selected.parts)?selected.parts.map((part,j)=>{const response=answers[i]?.parts?.[j]||{},chosen=response.choice==="alternative"&&part.alternatives?.length?part.alternatives[0]:part;const user=response.optionId||response.text||"Not attempted";const key=chosen.answerKey?.modelAnswer||chosen.answerKey||(class12PracticeContext?"The public student pack does not include a model answer or marking scheme for this written part.":"Refer to the marking points.");const optionKey=chosen.options&&response.optionId?String(chosen.correctOptionId||"")+" — "+(chosen.options.find(o=>o.optionId===chosen.correctOptionId)?.text||""):"";return"("+String.fromCharCode(97+j)+(response.attempted===false?" · not selected":response.choice==="alternative"?" · alternative":"")+") "+(chosen.prompt||part.prompt)+"\nYour answer: "+user+"\nModel answer: "+(optionKey||key);}).join("\n\n"):"";const correctOption=selected.correctOptionId&&Array.isArray(selected.options)?("Correct option: "+selected.correctOptionId+" — "+(selected.options.find(option=>option.optionId===selected.correctOptionId)?.text||"")):"";const key=partReview||correctOption||selected.answerKey?.modelAnswer||selected.answerKey?.answer||selected.answerKey?.correctAnswer||(class12PracticeContext?"The public student pack does not include a model answer or marking scheme for this written question.":"Refer to your textbook and marking points.");const userResponse=Array.isArray(selected.parts)?"See selected response for each case-study subpart.":(answers[i]?.optionId||answers[i]?.text?.join(" / ")||"Not attempted");d.innerHTML='<h3>Q'+(i+1)+': '+esc(selected.prompt||q.prompt)+'</h3><p><strong>Your answer:</strong> '+esc(userResponse)+'</p><p><strong>Model answer / review:</strong><br>'+esc(key).replace(/\n/g,"<br>")+'</p>';box.appendChild(d);});try{localStorage.setItem(storageKey("eg_exam_last_result_v1"),JSON.stringify({paperId:paper.paperId,answers,submittedAt:new Date().toISOString(),mcqCorrect:correct,mcqTotal:mcq}));localStorage.removeItem(storageKey("eg_exam_attempt_v1"));localStorage.removeItem(storageKey("eg_exam_active_paper_v1"));savedSelfStudyPaper=null;resumeAttempt=null;const queued=JSON.parse(localStorage.getItem(storageKey("eg_exam_paper_delivery_v1"))||"null");if(queued&&queued.paperId===paper.paperId)localStorage.removeItem(storageKey("eg_exam_paper_delivery_v1"));if(assignedPaper&&currentStudent)window.C10AssessmentService.submitPaper(assignedPaper.assignmentId,currentStudent.studentId,answers);}catch(e){status(e.message||"Answers were saved, but assignment submission needs attention.");}window.scrollTo(0,0);}
+function startTimer(){clearInterval(tick);tick=setInterval(()=>{remaining--;const h=String(Math.floor(remaining/3600)).padStart(2,"0"),m=String(Math.floor(remaining%3600/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");$("timer").textContent=h+":"+m+":"+s;try{const saved=JSON.parse(readRecoveryRecord("eg_exam_attempt_v1")||"null");if(saved&&saved.paperId===paper.paperId){saved.remaining=remaining;const result=saveRecoveryRecord("eg_exam_attempt_v1",saved);if(result.saved&&result.mode==="sessionStorage")recoveryUsingSession=true;}}catch(_){}if(remaining<=0){clearInterval(tick);submit(true);}},1000);}
+function submit(auto=false){if(submitted)return;saveAnswers();submitted=true;clearInterval(tick);let mcq=0,correct=0,answered=0,ungradedObjective=0;paper.questions.forEach((q,i)=>{const a=answers[i];if(a&&(a.optionId||a.parts?.some(p=>p.attempted!==false&&(p.optionId||p.text?.trim()))||a.text?.some(t=>t.trim())))answered++;if(q.type==="mcq"||q.type==="assertion-reason"){if(q.correctOptionId){mcq++;if(a?.optionId===q.correctOptionId)correct++;}else ungradedObjective++;}if(Array.isArray(q.parts))q.parts.forEach((part,j)=>{const response=a?.parts?.[j];if(Array.isArray(part.options)){if(part.correctOptionId){mcq++;if(response?.optionId===part.correctOptionId)correct++;}else ungradedObjective++;}});});$("attempt").classList.add("exam-hidden");$("review").classList.remove("exam-hidden");$("score").textContent=(auto?"Time is up. ":"")+"Submitted "+answered+" of "+paper.questions.length+" questions. MCQ score: "+correct+" / "+mcq+"."+(ungradedObjective?" "+ungradedObjective+" objective item(s) were left ungraded because their answer keys are not in the student question bank.":"")+" Written answers require self-review.";const box=$("reviewAnswers");box.innerHTML="";paper.questions.forEach((q,i)=>{const d=document.createElement("div");d.className="exam-question";const selected=answers[i]?.choice==="alternative"&&q.alternatives?.length?q.alternatives[0]:q;const partReview=Array.isArray(selected.parts)?selected.parts.map((part,j)=>{const response=answers[i]?.parts?.[j]||{},chosen=response.choice==="alternative"&&part.alternatives?.length?part.alternatives[0]:part;const user=response.optionId||response.text||"Not attempted";const key=chosen.answerKey?.modelAnswer||chosen.answerKey||(class12PracticeContext?"The public student pack does not include a model answer or marking scheme for this written part.":"Refer to the marking points.");const optionKey=chosen.options&&response.optionId?String(chosen.correctOptionId||"")+" — "+(chosen.options.find(o=>o.optionId===chosen.correctOptionId)?.text||""):"";return"("+String.fromCharCode(97+j)+(response.attempted===false?" · not selected":response.choice==="alternative"?" · alternative":"")+") "+(chosen.prompt||part.prompt)+"\nYour answer: "+user+"\nModel answer: "+(optionKey||key);}).join("\n\n"):"";const correctOption=selected.correctOptionId&&Array.isArray(selected.options)?("Correct option: "+selected.correctOptionId+" — "+(selected.options.find(option=>option.optionId===selected.correctOptionId)?.text||"")):"";const key=partReview||correctOption||selected.answerKey?.modelAnswer||selected.answerKey?.answer||selected.answerKey?.correctAnswer||(class12PracticeContext?"The public student pack does not include a model answer or marking scheme for this written question.":"Refer to your textbook and marking points.");const userResponse=Array.isArray(selected.parts)?"See selected response for each case-study subpart.":(answers[i]?.optionId||answers[i]?.text?.join(" / ")||"Not attempted");d.innerHTML='<h3>Q'+(i+1)+': '+esc(selected.prompt||q.prompt)+'</h3><p><strong>Your answer:</strong> '+esc(userResponse)+'</p><p><strong>Model answer / review:</strong><br>'+esc(key).replace(/\n/g,"<br>")+'</p>';box.appendChild(d);});try{saveRecoveryRecord("eg_exam_last_result_v1",{paperId:paper.paperId,answers,submittedAt:new Date().toISOString(),mcqCorrect:correct,mcqTotal:mcq});removeRecoveryRecord("eg_exam_attempt_v1");removeRecoveryRecord("eg_exam_active_paper_v1");savedSelfStudyPaper=null;resumeAttempt=null;const queued=JSON.parse(readRecoveryRecord("eg_exam_paper_delivery_v1")||"null");if(queued&&queued.paperId===paper.paperId)removeRecoveryRecord("eg_exam_paper_delivery_v1");if(assignedPaper&&currentStudent)window.C10AssessmentService.submitPaper(assignedPaper.assignmentId,currentStudent.studentId,answers);}catch(e){status(e.message||"Answers were saved, but assignment submission needs attention.");}window.scrollTo(0,0);}
 $("startBtn").addEventListener("click",()=>{try{makePaper();}catch(e){status("Cannot generate this paper: "+e.message);}});
 $("submitBtn").addEventListener("click",()=>{if(confirm("Submit your paper now? You cannot change answers after submission."))submit(false);});
 $("printBtn").addEventListener("click",()=>window.print());

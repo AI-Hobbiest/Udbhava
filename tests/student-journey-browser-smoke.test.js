@@ -1,0 +1,189 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const http=require("node:http");
+const path=require("node:path");
+const {chromium}=require("playwright");
+const ROOT=process.cwd();
+const MIME={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"application/javascript; charset=utf-8",".json":"application/json; charset=utf-8",".png":"image/png",".svg":"image/svg+xml",".ico":"image/x-icon"};
+function startServer(){
+ const server=http.createServer((req,res)=>{
+  let pathname;
+  try{pathname=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);}catch{res.writeHead(400).end("Bad request");return;}
+  const relative=pathname==="/ "||pathname==="/"? "index.html":pathname.replace(/^\/+/, "");
+  const sourceFile=path.resolve(ROOT,relative);
+  const builtFile=path.resolve(ROOT,"_site",relative);
+  if(sourceFile!==ROOT&&!sourceFile.startsWith(ROOT+path.sep)){res.writeHead(403).end("Forbidden");return;}
+  const file=fs.existsSync(builtFile)?builtFile:sourceFile;
+  fs.readFile(file,(error,data)=>{
+   if(error){console.error("Student journey smoke server missing file:",relative,error.code);res.writeHead(404).end("Not found: "+relative);return;}
+   res.writeHead(200,{"Content-Type":MIME[path.extname(file).toLowerCase()]||"application/octet-stream","Cache-Control":"no-store"});
+   res.end(data);
+  });
+ });
+ return new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",()=>resolve(server));});
+}
+async function prepareStudentPreview(context,classId){
+ const script=`(()=>{
+  const classId=${JSON.stringify(String(classId))};
+  sessionStorage.setItem("examguru_mvp_admin_session_v1",JSON.stringify({
+   role:"admin",username:"Jayaprakashganathe@gmail.com",rbacTestMode:"local-platform-admin"
+  }));
+  sessionStorage.setItem("examguru_rbac_test_role_v1","student");
+  sessionStorage.setItem("examguru_preview_content_class_v1",classId);
+ })();`;
+ await context.addInitScript(script);
+}
+async function dashboardSmoke(browser,baseUrl){
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
+ await prepareStudentPreview(context,"10");
+ const page=await context.newPage();page.setDefaultTimeout(60000);
+ const errors=[];page.on("pageerror",error=>errors.push(error.message));
+ await page.goto(baseUrl+"/dashboard.html",{waitUntil:"domcontentloaded"});
+ await page.waitForFunction(()=>document.body.classList.contains("c10-shell-ready"));
+ await page.waitForFunction(()=>{
+  const el=document.querySelector("#assignedTestList");
+  return !!el&&el.textContent.trim()!=="Checking for assigned tests…";
+ });
+ const summary=await page.evaluate(()=>{
+  const grid=document.querySelector(".dash-stat-grid");
+  const boxes=[...document.querySelectorAll(".dash-stat")].map(el=>{
+   const rect=el.getBoundingClientRect();
+   return{left:rect.left,right:rect.right,width:rect.width};
+  });
+  return{
+   viewport:window.innerWidth,documentWidth:document.documentElement.scrollWidth,
+   metricCount:boxes.length,metricColumns:getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length,
+   metricBoxes:boxes,assignedText:document.querySelector("#assignedTestList").textContent.trim()
+  };
+ });
+ assert.equal(summary.metricCount,4,"the dashboard must render all four learning metric cards");
+ assert.equal(summary.metricColumns,2,"the 390px mobile dashboard must place metrics in two balanced columns");
+ assert.ok(summary.documentWidth<=summary.viewport+2,"the learner dashboard must not overflow horizontally on mobile: "+JSON.stringify(summary));
+ assert.ok(summary.metricBoxes.every(box=>box.width>0&&box.left>=-1&&box.right<=summary.viewport+1),"metric cards must remain inside the mobile viewport");
+ assert.match(summary.assignedText,/No tests are assigned|assigned/i,"Student Preview must resolve the Assigned tests panel instead of leaving a spinner");
+ await page.waitForFunction(()=>document.querySelectorAll("#subjectLaunchCards a").length>0||
+  (document.querySelector("#subjectLaunchStatus")?.textContent||"").length>0);
+ assert.ok(await page.locator("#subjectLaunchCards a").count()>0,"Class 10 Student Preview must render activated subject cards");
+ await page.locator("#c10ThemeToggle").click();
+ await page.waitForFunction(()=>document.body.classList.contains("eg-theme-dark"));
+ const darkWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+ assert.ok(darkWidth<=390+2,"dark theme must retain the same mobile width without horizontal overflow");
+ assert.equal(errors.length,0,"dashboard browser errors: "+errors.join(" | "));
+ await context.close();
+ return{dashboard:"passed",mobileViewport:"390x844",metrics:summary.metricCount,assignedTests:summary.assignedText,darkTheme:"passed"};
+}
+async function pyqNavigationSmoke(browser,baseUrl){
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
+ await prepareStudentPreview(context,"12");
+ const page=await context.newPage();page.setDefaultTimeout(60000);
+ const errors=[];page.on("pageerror",error=>errors.push(error.message));
+ await page.goto(baseUrl+"/dashboard.html",{waitUntil:"domcontentloaded"});
+ await page.waitForFunction(()=>document.body.classList.contains("c10-shell-ready"));
+ const pyqLink=page.locator("#class12PyqLaunch");
+ await page.waitForFunction(()=>{const link=document.querySelector("#class12PyqLaunch");return !!link&&!link.hidden&&getComputedStyle(link).display!=="none";});
+ assert.equal(await pyqLink.getAttribute("href"),"./pyq-library.html",
+  "Class 12 dashboard PYQ shortcut must point to the shared supported PYQ library page");
+ await pyqLink.click();
+ await page.waitForFunction(()=>location.pathname.endsWith("/pyq-library.html"));
+ await page.waitForFunction(()=>document.querySelector("#pyqCount")?.textContent.includes("Class 12"));
+ const result=await page.evaluate(()=>({
+  count:document.querySelector("#pyqCount")?.textContent||"",
+  items:document.querySelectorAll("#pyqList .pyq-item").length,
+  listText:document.querySelector("#pyqList")?.textContent||"",
+  title:document.title
+ }));
+ assert.ok(result.items>0,"Class 12 PYQ page must render paper records after following the dashboard shortcut: "+JSON.stringify(result));
+ assert.match(result.count,/Class 12/);
+ assert.equal(errors.length,0,"PYQ navigation browser errors: "+errors.join(" | "));
+ await context.close();
+ return{dashboardPYQ:"passed",destination:"pyq-library.html",class12Records:result.items};
+}
+async function examRecoverySmoke(browser,baseUrl){
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
+ await prepareStudentPreview(context,"10");
+ await context.addInitScript(()=>{
+  const original=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(key,value){
+   if(this===window.localStorage&&String(key).startsWith("eg_exam_active_paper_v1")){
+    throw new DOMException("Simulated localStorage quota failure","QuotaExceededError");
+   }
+   return original.call(this,key,value);
+  };
+ });
+ const page=await context.newPage();page.setDefaultTimeout(60000);
+ const errors=[],assetResponses=[];page.on("pageerror",error=>errors.push(error.message));
+ page.on("response",response=>{const url=new URL(response.url());if(url.pathname.startsWith("/data/exam-papers/"))assetResponses.push({path:url.pathname,status:response.status()});});
+ for(const asset of ["data/exam-papers/profile-registry.json","data/exam-papers/blueprints/class-10-science-2026-27.json","data/exam-papers/question-banks/class-10-science-2026-27-v1.json"]){
+  assert.ok(fs.existsSync(path.join(ROOT,asset)),"checkout must contain the exam profile asset: "+asset);
+ }
+ assert.ok(fs.existsSync(path.join(ROOT,"_site/data/science.json")),
+  "the published-site fixture must build the Science practice bank into _site/data/science.json");
+ const url=baseUrl+"/exam-practice.html?profile=class-10-science-2026-27";
+ await page.goto(url,{waitUntil:"domcontentloaded"});
+ await page.waitForFunction(()=>{
+  const text=document.querySelector("#loadStatus")?.textContent||"";
+  return text.includes("Ready:")||text.includes("Unable to prepare");
+ });
+ const loadState=await page.evaluate(()=>({
+  status:document.querySelector("#loadStatus")?.textContent||"missing",
+  title:document.querySelector("#profileTitle")?.textContent||"missing",
+  startDisabled:document.querySelector("#startBtn")?.disabled??null,
+  previewRole:window.C10StudyViewerRole||"",
+  previewClass:window.C10StudyViewerClassId||""
+ }));
+ assert.match(loadState.status,/Ready:/,"Class 10 Science profile did not load in Student Preview: "+JSON.stringify({loadState,pageErrors:errors,assetResponses}));
+ assert.equal(loadState.title,"Class 10 · Science (086)");
+ const start=page.locator("#startBtn");
+ assert.equal(await start.isEnabled(),true);
+ await start.click();
+ await page.locator("#attempt").waitFor({state:"visible"});
+ assert.equal(await page.locator("#questions .exam-question").count(),39,"the generated paper must contain all 39 approved question slots");
+ const firstAnswer=page.locator('input[type="radio"][name="q0"]').first();
+ assert.ok(await firstAnswer.count()>0,"the first MCQ slot must expose an answer option");
+ const chosenAnswer=await firstAnswer.getAttribute("value");
+ await firstAnswer.check();
+ await page.waitForFunction(()=>document.querySelector("#historyStatus")?.textContent.includes("session storage for reload recovery"));
+ const stored=await page.evaluate(()=>{
+  const keys=Object.keys(localStorage);
+  const historyKey=keys.find(key=>key.startsWith("eg_exam_paper_history_v1"));
+  const activeKey=Object.keys(sessionStorage).find(key=>key.startsWith("eg_exam_active_paper_v1"));
+  return{
+   durableHistory:!!historyKey,
+   historyBackend:historyKey?"localStorage":"missing",
+   activeSnapshotInSession:!!activeKey,
+   activeSnapshotInLocal:keys.some(key=>key.startsWith("eg_exam_active_paper_v1"))
+  };
+ });
+ assert.equal(stored.durableHistory,true,"the rolling 50-paper repeat history must remain in durable localStorage");
+ assert.equal(stored.activeSnapshotInSession,true,"the active paper snapshot must fall back to same-tab sessionStorage when localStorage quota is hit");
+ assert.equal(stored.activeSnapshotInLocal,false,"the simulated quota-failed active snapshot must not be reported as saved in localStorage");
+ const title=await page.locator("#paperTitle").innerText();
+ await page.reload({waitUntil:"domcontentloaded"});
+ await page.waitForFunction(()=>document.querySelector("#startBtn")?.textContent.includes("Resume saved attempt"));
+ await page.locator("#startBtn").click();
+ await page.locator("#attempt").waitFor({state:"visible"});
+ assert.equal(await page.locator("#paperTitle").innerText(),title,"same-tab reload must restore the exact active paper");
+ assert.equal(await page.locator('input[type="radio"][name="q0"]:checked').getAttribute("value"),chosenAnswer,
+  "the student's selected answer must survive same-tab reload and resume");
+ await page.locator("#questions .exam-question").first().scrollIntoViewIfNeeded();
+ const horizontal=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:window.innerWidth}));
+ assert.ok(horizontal.width<=horizontal.viewport+2,"the timed exam page must not overflow horizontally on mobile");
+ assert.equal(errors.length,0,"exam browser errors: "+errors.join(" | "));
+ await context.close();
+ return{examPractice:"passed",paper:"Class 10 Science · 39 questions",storageFallback:"sessionStorage after simulated localStorage quota failure",durableHistory:"localStorage",reloadRecovery:"passed"};
+}
+(async()=>{
+ const server=await startServer(),baseUrl="http://127.0.0.1:"+server.address().port;
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true});
+  const dashboard=await dashboardSmoke(browser,baseUrl);
+  const dashboardPYQ=await pyqNavigationSmoke(browser,baseUrl);
+  const exam=await examRecoverySmoke(browser,baseUrl);
+  console.log("Student journey browser regression passed: "+JSON.stringify({dashboard,dashboardPYQ,exam}));
+ }finally{
+  if(browser)await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+ }
+})().catch(error=>{console.error(error);process.exitCode=1;});

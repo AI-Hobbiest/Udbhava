@@ -98,7 +98,7 @@ const selfStudy=fs.readFileSync("js/exam-paper-self-study.js","utf8");
 assert.ok(selfStudy.includes('data-part-attempt'),"online exam must let students choose the required number of nested items");
 assert.ok(selfStudy.includes('data-part-option'),"online exam must support MCQs inside nested parts");
 assert.ok(selfStudy.includes("questionContentIds(q)"),"five-paper history must store nested item identities");
-assert.ok(selfStudy.includes("questionIds=paper.questions.flatMap(q=>ExamPaperGenerator.questionContentIds(q))"),"student history must persist all parent, nested and alternative IDs");
+assert.ok(selfStudy.includes("class12PracticeContext?paper.questions.map(q=>class12QuestionIdentity(q)):paper.questions.flatMap(q=>ExamPaperGenerator.questionContentIds(q))"),"student history must persist all parent, nested and alternative IDs");
 assert.ok(!selfStudy.includes("questionIds:paper.questions.map(question=>question.questionId)"),"student history must not overwrite full content IDs with parent-only IDs");
 const adminStudio=fs.readFileSync("js/exam-paper-studio.js","utf8");
 assert.ok(adminStudio.includes("candidate.questions.flatMap(q=>g.questionContentIds(q))"),"Admin history must persist all parent, nested and alternative IDs");
