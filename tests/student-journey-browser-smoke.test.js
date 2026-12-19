@@ -21,7 +21,7 @@ function startServer(){
    if(path.extname(file).toLowerCase()===".html"){
     let html=data.toString("utf8");
     const actionTheme='<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261219-action-contrast-v1">';
-    if(!html.includes("udbhava-action-contrast.css"))html=html.replace(/<\\/head>/i,actionTheme+"</head>");
+    if(!html.includes("udbhava-action-contrast.css"))html=html.split("</head>").join(actionTheme+"</head>");
     payload=Buffer.from(html,"utf8");
    }
    res.writeHead(200,{"Content-Type":MIME[path.extname(file).toLowerCase()]||"application/octet-stream","Cache-Control":"no-store"});
