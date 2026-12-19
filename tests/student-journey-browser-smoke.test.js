@@ -107,7 +107,7 @@ async function examRecoverySmoke(browser,baseUrl){
   previewClass:window.C10StudyViewerClassId||""
  }));
  assert.match(loadState.status,/Ready:/,"Class 10 Science profile did not load in Student Preview: "+JSON.stringify({loadState,pageErrors:errors,assetResponses}));
- assert.match(loadState.title,/Class 10 · Science \\(086\\)/);
+ assert.equal(loadState.title,"Class 10 · Science (086)");
  const start=page.locator("#startBtn");
  assert.equal(await start.isEnabled(),true);
  await start.click();
