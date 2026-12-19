@@ -21,6 +21,9 @@
     }).load();
   }
   function currentClassId(){
+    if(window.C10StudyViewerRole==="student"&&window.C10StudyViewerClassId){
+      return String(window.C10StudyViewerClassId);
+    }
     try{
       const student=window.C10StudentAuth&&window.C10StudentAuth.currentUser?window.C10StudentAuth.currentUser():null;
       if(student&&student.classId)return String(student.classId);
