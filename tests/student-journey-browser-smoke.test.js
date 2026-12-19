@@ -38,7 +38,7 @@ async function dashboardSmoke(browser,baseUrl){
  const page=await context.newPage();page.setDefaultTimeout(60000);
  const errors=[];page.on("pageerror",error=>errors.push(error.message));
  await page.goto(baseUrl+"/dashboard.html",{waitUntil:"networkidle"});
- await page.locator("#c10Sidebar").waitFor({state:"visible"});
+ await page.waitForFunction(()=>document.body.classList.contains("c10-shell-ready"));
  await page.waitForFunction(()=>{
   const el=document.querySelector("#assignedTestList");
   return !!el&&el.textContent.trim()!=="Checking for assigned tests…";
@@ -60,6 +60,9 @@ async function dashboardSmoke(browser,baseUrl){
  assert.ok(summary.documentWidth<=summary.viewport+2,"the learner dashboard must not overflow horizontally on mobile: "+JSON.stringify(summary));
  assert.ok(summary.metricBoxes.every(box=>box.width>0&&box.left>=-1&&box.right<=summary.viewport+1),"metric cards must remain inside the mobile viewport");
  assert.match(summary.assignedText,/No tests are assigned|assigned/i,"Student Preview must resolve the Assigned tests panel instead of leaving a spinner");
+ await page.waitForFunction(()=>document.querySelectorAll("#subjectLaunchCards a").length>0||
+  (document.querySelector("#subjectLaunchStatus")?.textContent||"").length>0);
+ assert.ok(await page.locator("#subjectLaunchCards a").count()>0,"Class 10 Student Preview must render activated subject cards");
  await page.locator("#c10ThemeToggle").click();
  await page.waitForFunction(()=>document.body.classList.contains("eg-theme-dark"));
  const darkWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
