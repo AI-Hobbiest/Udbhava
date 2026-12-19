@@ -31,14 +31,8 @@ body,body.c10-theme-quest,body.c10-theme-admin,body.c10-shell-ready{
 }
 body.c10-shell-ready :is(h1,h2,h3,h4,h5,h6){color:var(--ud-primary-strong)!important;letter-spacing:-.025em}
 body.c10-shell-ready :is(p,.muted,.dash-help,.exam-muted,.learning-help,.study-meta,.microcopy){color:var(--ud-muted)}
-body.c10-shell-ready a:not(.btn):not(.admin-btn):not(.exam-btn):not(.paper-btn):not(.test-btn)
- :not(.pyq-link):not(.button-primary):not(.btn-primary):not(.primary-btn)
- :not(.action-button):not(.action-link):not(.button-secondary):not(.btn-secondary)
- :not(.secondary-button):not(.action-secondary):not(.action-danger):not(.button-danger)
- :not(.github-admin):not(.detail-close):not(.chapter-picker-trigger):not(.learning-hub-link)
- :not(:is(.pyq-actions,.pyq-file-actions,.pyq-model-actions,.study-actions,.learning-actions,.chapter-picker-actions,.admin-actions) a){color:var(--ud-primary)!important}
-body.c10-shell-ready a:not(.btn):not(.admin-btn):not(.exam-btn):not(.paper-btn):not(.test-btn)
- :not(.pyq-link):not(.button-primary):not(.btn-primary):not(.primary-btn)
+body.c10-shell-ready a:not(.btn):not(.admin-btn):not(.exam-btn):not(.paper-btn):not(.test-btn):not(.pyq-link):not(.button-primary):not(.btn-primary):not(.primary-btn):not(.action-button):not(.action-link):not(.secondary-button):not(.button-secondary):not(.btn-secondary):not(.action-secondary):not(.action-danger):not(.button-danger):not(.github-admin):not(.detail-close):not(.chapter-picker-trigger):not(.learning-hub-link):not(.login-submit):not(.secondary):not([role="button"]):not([download]):not(:is(.pyq-actions,.pyq-file-actions,.pyq-model-actions,.study-actions,.learning-actions,.chapter-picker-actions,.admin-actions,.io-actions) a){color:var(--ud-primary)!important}
+body.c10-shell-ready a:not(.btn):not(.admin-btn):not(.exam-btn):not(.paper-btn):not(.test-btn):not(.pyq-link):not(.button-primary):not(.btn-primary):not(.primary-btn):not(.action-button):not(.action-link):not(.secondary-button):not(.button-secondary):not(.btn-secondary):not(.action-secondary):not(.action-danger):not(.button-danger):not(.github-admin):not(.detail-close):not(.chapter-picker-trigger):not(.learning-hub-link):not(.login-submit):not(.secondary):not([role="button"]):not([download]):not(:is(.pyq-actions,.pyq-file-actions,.pyq-model-actions,.study-actions,.learning-actions,.chapter-picker-actions,.admin-actions,.io-actions) a):hover{color:var(--ud-primary-strong)!important} :not(.pyq-link):not(.button-primary):not(.btn-primary):not(.primary-btn)
  :not(.action-button):not(.action-link):not(.button-secondary):not(.btn-secondary)
  :not(.secondary-button):not(.action-secondary):not(.action-danger):not(.button-danger)
  :not(.github-admin):not(.detail-close):not(.chapter-picker-trigger):not(.learning-hub-link)
