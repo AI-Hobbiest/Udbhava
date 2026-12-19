@@ -152,3 +152,109 @@ body.eg-theme-dark.udbhava-studio-page .io-wrap .field :is(input,select,textarea
   body.udbhava-studio-page .io-wrap{margin:17px auto!important;padding-inline:15px!important}
 }
 @media(prefers-reduced-motion:reduce){body.udbhava-studio-page *{transition:none!important;animation:none!important}}
+
+/* MCQ Question Bank editor — keep the prompt field and summary metrics inside
+   the active Udbhava Signature theme instead of the legacy lavender form skin. */
+body.udbhava-studio-page .admin-bank-selection{
+  background:linear-gradient(145deg,var(--ud-paper,#fffefa),var(--ud-surface-soft,#f2f0e8))!important;
+  border-color:var(--ud-line,#e4e0d4)!important;
+  color:var(--ud-ink,#2d304f)!important;
+}
+body.udbhava-studio-page .admin-bank-metrics,
+body.udbhava-studio-page .lms-admin-metrics{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important;
+  gap:12px!important;
+}
+body.udbhava-studio-page .admin-bank-metric,
+body.udbhava-studio-page .lms-admin-metrics .admin-stat{
+  min-width:0!important;
+  min-height:94px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:7px!important;
+  padding:16px 17px!important;
+  border:1px solid var(--ud-line,#e4e0d4)!important;
+  border-radius:16px!important;
+  background:var(--ud-paper,#fffefa)!important;
+  box-shadow:0 6px 18px rgba(45,40,76,.055)!important;
+  color:var(--ud-ink,#2d304f)!important;
+}
+body.udbhava-studio-page .admin-bank-metric strong,
+body.udbhava-studio-page .lms-admin-metrics .admin-stat strong{
+  color:var(--ud-indigo-strong,#2c3158)!important;
+  font-family:"Aptos","Segoe UI",Inter,system-ui,-apple-system,sans-serif!important;
+  font-size:clamp(1.2rem,2vw,1.65rem)!important;
+  line-height:1.2!important;
+  overflow-wrap:anywhere!important;
+}
+body.udbhava-studio-page .admin-bank-metric span,
+body.udbhava-studio-page .lms-admin-metrics .admin-stat span{
+  color:var(--ud-muted,#6f7184)!important;
+  font-size:.78rem!important;
+  line-height:1.4!important;
+}
+body.udbhava-studio-page .admin-field #qPrompt,
+body.udbhava-studio-page .admin-field #qExplanation{
+  width:100%!important;
+  min-height:116px!important;
+  padding:13px 15px!important;
+  border:1px solid var(--ud-line,#e4e0d4)!important;
+  border-radius:13px!important;
+  background:var(--ud-paper,#fffefa)!important;
+  color:var(--ud-ink,#2d304f)!important;
+  font-family:"Aptos","Segoe UI",Inter,system-ui,-apple-system,sans-serif!important;
+  font-size:1rem!important;
+  font-weight:450!important;
+  line-height:1.65!important;
+  letter-spacing:normal!important;
+  box-shadow:none!important;
+}
+body.udbhava-studio-page .admin-field #qPrompt::placeholder,
+body.udbhava-studio-page .admin-field #qExplanation::placeholder{
+  color:var(--ud-muted,#6f7184)!important;
+  opacity:.82!important;
+  font:inherit!important;
+}
+body.udbhava-studio-page .admin-field #qPrompt:focus,
+body.udbhava-studio-page .admin-field #qExplanation:focus{
+  outline:none!important;
+  border-color:var(--ud-sage,#7b927c)!important;
+  box-shadow:0 0 0 3px rgba(123,146,124,.18)!important;
+}
+body.eg-theme-dark.udbhava-studio-page .admin-bank-selection{
+  background:linear-gradient(145deg,#252b3d,#30384b)!important;
+  border-color:#465066!important;
+  color:#edf1f7!important;
+}
+body.eg-theme-dark.udbhava-studio-page .admin-bank-metric,
+body.eg-theme-dark.udbhava-studio-page .lms-admin-metrics .admin-stat,
+body.eg-theme-dark.udbhava-studio-page .admin-field #qPrompt,
+body.eg-theme-dark.udbhava-studio-page .admin-field #qExplanation{
+  background:#252b3d!important;
+  border-color:#465066!important;
+  color:#edf1f7!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.16)!important;
+}
+body.eg-theme-dark.udbhava-studio-page .admin-bank-metric strong,
+body.eg-theme-dark.udbhava-studio-page .lms-admin-metrics .admin-stat strong{
+  color:#f0f0f7!important;
+}
+body.eg-theme-dark.udbhava-studio-page .admin-bank-metric span,
+body.eg-theme-dark.udbhava-studio-page .lms-admin-metrics .admin-stat span,
+body.eg-theme-dark.udbhava-studio-page .admin-bank-context span{
+  color:#c2cada!important;
+}
+@media(max-width:700px){
+  body.udbhava-studio-page .admin-bank-metrics,
+  body.udbhava-studio-page .lms-admin-metrics{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+  }
+  body.udbhava-studio-page .admin-bank-metric,
+  body.udbhava-studio-page .lms-admin-metrics .admin-stat{
+    min-height:82px!important;
+    padding:12px!important;
+  }
+}
