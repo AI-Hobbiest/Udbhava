@@ -1,0 +1,136 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const http=require("node:http");
+const path=require("node:path");
+const {chromium}=require("playwright");
+const ROOT=process.cwd();
+const MIME={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"application/javascript; charset=utf-8",".json":"application/json; charset=utf-8",".png":"image/png",".svg":"image/svg+xml",".ico":"image/x-icon"};
+function startServer(){
+ const server=http.createServer((req,res)=>{
+  let pathname;
+  try{pathname=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);}catch{res.writeHead(400).end("Bad request");return;}
+  const relative=pathname==="/ "||pathname==="/"? "index.html":pathname.replace(/^\/+/, "");
+  const file=path.resolve(ROOT,relative);
+  if(file!==ROOT&&!file.startsWith(ROOT+path.sep)){res.writeHead(403).end("Forbidden");return;}
+  fs.readFile(file,(error,data)=>{
+   if(error){res.writeHead(404).end("Not found: "+relative);return;}
+   res.writeHead(200,{"Content-Type":MIME[path.extname(file).toLowerCase()]||"application/octet-stream","Cache-Control":"no-store"});
+   res.end(data);
+  });
+ });
+ return new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",()=>resolve(server));});
+}
+async function prepareStudentPreview(context,classId){
+ await context.addInitScript(({classId})=>{
+  sessionStorage.setItem("examguru_mvp_admin_session_v1",JSON.stringify({
+   role:"admin",username:"Jayaprakashganathe@gmail.com",rbacTestMode:"local-platform-admin"
+  }));
+  sessionStorage.setItem("examguru_rbac_test_role_v1","student");
+  sessionStorage.setItem("examguru_preview_content_class_v1",String(classId));
+ },{classId});
+}
+async function dashboardSmoke(browser,baseUrl){
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
+ await prepareStudentPreview(context,"10");
+ const page=await context.newPage();page.setDefaultTimeout(60000);
+ const errors=[];page.on("pageerror",error=>errors.push(error.message));
+ await page.goto(baseUrl+"/dashboard.html",{waitUntil:"networkidle"});
+ await page.locator("#c10Sidebar").waitFor({state:"visible"});
+ await page.waitForFunction(()=>{
+  const el=document.querySelector("#assignedTestList");
+  return !!el&&el.textContent.trim()!=="Checking for assigned tests…";
+ });
+ const summary=await page.evaluate(()=>{
+  const grid=document.querySelector(".dash-stat-grid");
+  const boxes=[...document.querySelectorAll(".dash-stat")].map(el=>{
+   const rect=el.getBoundingClientRect();
+   return{left:rect.left,right:rect.right,width:rect.width};
+  });
+  return{
+   viewport:window.innerWidth,documentWidth:document.documentElement.scrollWidth,
+   metricCount:boxes.length,metricColumns:getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length,
+   metricBoxes:boxes,assignedText:document.querySelector("#assignedTestList").textContent.trim()
+  };
+ });
+ assert.equal(summary.metricCount,4,"the dashboard must render all four learning metric cards");
+ assert.equal(summary.metricColumns,2,"the 390px mobile dashboard must place metrics in two balanced columns");
+ assert.ok(summary.documentWidth<=summary.viewport+2,"the learner dashboard must not overflow horizontally on mobile: "+JSON.stringify(summary));
+ assert.ok(summary.metricBoxes.every(box=>box.width>0&&box.left>=-1&&box.right<=summary.viewport+1),"metric cards must remain inside the mobile viewport");
+ assert.match(summary.assignedText,/No tests are assigned|assigned/i,"Student Preview must resolve the Assigned tests panel instead of leaving a spinner");
+ await page.locator("#c10ThemeToggle").click();
+ await page.waitForFunction(()=>document.body.classList.contains("eg-theme-dark"));
+ const darkWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+ assert.ok(darkWidth<=390+2,"dark theme must retain the same mobile width without horizontal overflow");
+ assert.equal(errors.length,0,"dashboard browser errors: "+errors.join(" | "));
+ await context.close();
+ return{dashboard:"passed",mobileViewport:"390x844",metrics:summary.metricCount,assignedTests:summary.assignedText,darkTheme:"passed"};
+}
+async function examRecoverySmoke(browser,baseUrl){
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
+ await prepareStudentPreview(context,"10");
+ await context.addInitScript(()=>{
+  const original=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(key,value){
+   if(this===window.localStorage&&String(key).startsWith("eg_exam_active_paper_v1")){
+    throw new DOMException("Simulated localStorage quota failure","QuotaExceededError");
+   }
+   return original.call(this,key,value);
+  };
+ });
+ const page=await context.newPage();page.setDefaultTimeout(60000);
+ const errors=[];page.on("pageerror",error=>errors.push(error.message));
+ const url=baseUrl+"/exam-practice.html?profile=class-10-science-2026-27";
+ await page.goto(url,{waitUntil:"networkidle"});
+ await page.waitForFunction(()=>{
+  const text=document.querySelector("#loadStatus")?.textContent||"";
+  return text.includes("Ready:")||text.includes("Unable to prepare");
+ });
+ assert.match(await page.locator("#loadStatus").innerText(),/Ready:/,"the Class 10 Science paper profile must load in Student Preview");
+ assert.match(await page.locator("#profileTitle").innerText(),/Class 10 · Science \(086\)/);
+ const start=page.locator("#startBtn");
+ assert.equal(await start.isEnabled(),true);
+ await start.click();
+ await page.locator("#attempt").waitFor({state:"visible"});
+ assert.equal(await page.locator("#questions .exam-question").count(),39,"the generated paper must contain all 39 approved question slots");
+ await page.waitForFunction(()=>document.querySelector("#historyStatus")?.textContent.includes("session storage for reload recovery"));
+ const stored=await page.evaluate(()=>{
+  const keys=Object.keys(localStorage);
+  const historyKey=keys.find(key=>key.startsWith("eg_exam_paper_history_v1"));
+  const activeKey=Object.keys(sessionStorage).find(key=>key.startsWith("eg_exam_active_paper_v1"));
+  return{
+   durableHistory:!!historyKey,
+   historyBackend:historyKey?"localStorage":"missing",
+   activeSnapshotInSession:!!activeKey,
+   activeSnapshotInLocal:keys.some(key=>key.startsWith("eg_exam_active_paper_v1"))
+  };
+ });
+ assert.equal(stored.durableHistory,true,"the rolling 50-paper repeat history must remain in durable localStorage");
+ assert.equal(stored.activeSnapshotInSession,true,"the active paper snapshot must fall back to same-tab sessionStorage when localStorage quota is hit");
+ assert.equal(stored.activeSnapshotInLocal,false,"the simulated quota-failed active snapshot must not be reported as saved in localStorage");
+ const title=await page.locator("#paperTitle").innerText();
+ await page.reload({waitUntil:"networkidle"});
+ await page.waitForFunction(()=>document.querySelector("#startBtn")?.textContent.includes("Resume saved attempt"));
+ await page.locator("#startBtn").click();
+ await page.locator("#attempt").waitFor({state:"visible"});
+ assert.equal(await page.locator("#paperTitle").innerText(),title,"same-tab reload must restore the exact active paper");
+ await page.locator("#questions .exam-question").first().scrollIntoViewIfNeeded();
+ const horizontal=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:window.innerWidth}));
+ assert.ok(horizontal.width<=horizontal.viewport+2,"the timed exam page must not overflow horizontally on mobile");
+ assert.equal(errors.length,0,"exam browser errors: "+errors.join(" | "));
+ await context.close();
+ return{examPractice:"passed",paper:"Class 10 Science · 39 questions",storageFallback:"sessionStorage after simulated localStorage quota failure",durableHistory:"localStorage",reloadRecovery:"passed"};
+}
+(async()=>{
+ const server=await startServer(),baseUrl="http://127.0.0.1:"+server.address().port;
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true});
+  const dashboard=await dashboardSmoke(browser,baseUrl);
+  const exam=await examRecoverySmoke(browser,baseUrl);
+  console.log("Student journey browser regression passed: "+JSON.stringify({dashboard,exam}));
+ }finally{
+  if(browser)await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+ }
+})().catch(error=>{console.error(error);process.exitCode=1;});
