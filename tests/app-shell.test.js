@@ -120,6 +120,7 @@ assert.ok(examPracticeScript.includes("return restored&&restored.role===\"studen
 assert.ok(!nav.includes("36 starter MCQs · 12 chapters"),"student navigation does not disclose Class 6 bank inventory");
 const dashboardManager=fs.readFileSync("js/dashboard-manager.js","utf8");
 assert.ok(studentSubjectCatalog.includes("const questionCount = bank.reduce")&&dashboardManager.includes('subject.questionCount.toLocaleString()+" MCQs available"'),"student dashboard shows the MCQ-only count for each content-verified activated subject");
+assert.ok(dashboardManager.includes('window.C10StudyViewerRole==="student"')&&dashboardManager.includes("window.C10StudyViewerClassId"),"dashboard subject cards and Class 12 entry points use the class explicitly supplied by Admin Student Preview");
 assert.ok(!dashboardManager.includes("typeCounts")&&!dashboardManager.includes("Assertion–Reason"),"student dashboard never exposes non-MCQ question-bank inventory");
 assert.ok(!dashboardManager.includes('toLocaleString()+" MCQs · "+bank.length+" chapter sets"'),
   "student dashboard never displays question-bank inventory");
