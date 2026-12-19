@@ -220,7 +220,7 @@ jobs:
           cp rbac-role-matrix.html _site/rbac-role-matrix.html
           cp .nojekyll _site/.nojekyll
           # Bust every route's shared-shell cache so the latest Udbhava module and assistant presentation is loaded.
-          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261217-p3-global-theme-v1|g' _site/*.html
+          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261219-action-contrast-v2|g' _site/*.html
           # Refresh shared navigation CSS so browsers do not retain the older collapsed-tablet sidebar.
           sed -E -i 's|app-shell\.css(\?v=[^"]+)?|app-shell.css?v=20261210-persistent-sidebar-v1|g' _site/*.html
           sed -E -i 's|theme-soft-spectrum\.css(\?v=[^"]+)?|theme-soft-spectrum.css?v=20261210-persistent-sidebar-v1|g' _site/*.html
