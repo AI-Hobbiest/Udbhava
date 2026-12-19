@@ -1,0 +1,299 @@
+/* Udbhava action contrast contract
+   Loaded last by the production Pages build on every published HTML page.
+   Primary actions use the Signature indigo with white text; secondary actions
+   use a calm sage/ivory surface with dark indigo text. Text paint is explicit
+   for WebKit/Safari as well as the standard color property. */
+
+:root{
+  --ud-action-primary-ink:#FFFFFF;
+  --ud-action-primary-start:#3C416F;
+  --ud-action-primary-end:#535A8B;
+  --ud-action-primary-border:#3C416F;
+  --ud-action-secondary-ink:#30345F;
+  --ud-action-secondary-bg:#EFF2EA;
+  --ud-action-secondary-border:#CED9CA;
+  --ud-action-danger-ink:#8A3E44;
+  --ud-action-danger-bg:#FBEDEC;
+  --ud-action-danger-border:#E8C8C5;
+  --ud-action-focus:rgba(60,65,111,.34);
+}
+
+body.eg-theme-dark{
+  --ud-action-primary-ink:#FFFFFF;
+  --ud-action-primary-start:#59648F;
+  --ud-action-primary-end:#454E76;
+  --ud-action-primary-border:#7784B1;
+  --ud-action-secondary-ink:#F0EDF7;
+  --ud-action-secondary-bg:#343B50;
+  --ud-action-secondary-border:#626B86;
+  --ud-action-danger-ink:#F4DADB;
+  --ud-action-danger-bg:#493438;
+  --ud-action-danger-border:#745257;
+}
+
+/* Primary actions: include native buttons and button-shaped anchor links.
+   Exclusions are deliberate: selection controls, chips and status badges are not CTAs. */
+html body :is(
+  .btn:not(.secondary):not(.danger),
+  button.btn:not(.secondary):not(.danger),
+  .admin-btn:not(.secondary):not(.danger),
+  .exam-btn:not(.secondary):not(.danger),
+  .paper-btn:not(.secondary):not(.danger),
+  .test-btn:not(.secondary):not(.danger),
+  .report-button:not(.secondary):not(.danger),
+  .login-submit,
+  .eg-ka-send,
+  .pyq-link:not(.secondary):not(.danger),
+  .pyq-actions a:not(.secondary):not(.danger),
+  .pyq-file-actions a:not(.secondary):not(.danger),
+  .pyq-model-actions a:not(.secondary):not(.danger),
+  .study-actions a:not(.secondary):not(.danger),
+  .learning-actions a:not(.secondary):not(.danger),
+  .chapter-picker-actions a:not(.secondary):not(.danger),
+  .admin-actions a:not(.secondary):not(.danger),
+  .action-button:not(.secondary):not(.danger),
+  .action-link:not(.secondary):not(.danger),
+  .button-primary,
+  .btn-primary,
+  .primary-btn,
+  [data-action-variant="primary"],
+  a[role="button"].primary
+),
+html body :is(
+  .btn:not(.secondary):not(.danger),
+  .admin-btn:not(.secondary):not(.danger),
+  .exam-btn:not(.secondary):not(.danger),
+  .paper-btn:not(.secondary):not(.danger),
+  .test-btn:not(.secondary):not(.danger),
+  .report-button:not(.secondary):not(.danger),
+  .login-submit,
+  .eg-ka-send,
+  .pyq-link:not(.secondary):not(.danger),
+  .pyq-actions a:not(.secondary):not(.danger),
+  .pyq-file-actions a:not(.secondary):not(.danger),
+  .pyq-model-actions a:not(.secondary):not(.danger),
+  .study-actions a:not(.secondary):not(.danger),
+  .learning-actions a:not(.secondary):not(.danger),
+  .chapter-picker-actions a:not(.secondary):not(.danger),
+  .admin-actions a:not(.secondary):not(.danger),
+  .action-button:not(.secondary):not(.danger),
+  .action-link:not(.secondary):not(.danger),
+  .button-primary,
+  .btn-primary,
+  .primary-btn,
+  [data-action-variant="primary"],
+  a[role="button"].primary
+) :is(span,strong,small,em,i){
+  color:var(--ud-action-primary-ink)!important;
+  -webkit-text-fill-color:var(--ud-action-primary-ink)!important;
+}
+
+html body :is(
+  .btn:not(.secondary):not(.danger),
+  button.btn:not(.secondary):not(.danger),
+  .admin-btn:not(.secondary):not(.danger),
+  .exam-btn:not(.secondary):not(.danger),
+  .paper-btn:not(.secondary):not(.danger),
+  .test-btn:not(.secondary):not(.danger),
+  .report-button:not(.secondary):not(.danger),
+  .login-submit,
+  .eg-ka-send,
+  .pyq-link:not(.secondary):not(.danger),
+  .pyq-actions a:not(.secondary):not(.danger),
+  .pyq-file-actions a:not(.secondary):not(.danger),
+  .pyq-model-actions a:not(.secondary):not(.danger),
+  .study-actions a:not(.secondary):not(.danger),
+  .learning-actions a:not(.secondary):not(.danger),
+  .chapter-picker-actions a:not(.secondary):not(.danger),
+  .admin-actions a:not(.secondary):not(.danger),
+  .action-button:not(.secondary):not(.danger),
+  .action-link:not(.secondary):not(.danger),
+  .button-primary,
+  .btn-primary,
+  .primary-btn,
+  [data-action-variant="primary"],
+  a[role="button"].primary
+){
+  color:var(--ud-action-primary-ink)!important;
+  -webkit-text-fill-color:var(--ud-action-primary-ink)!important;
+  background-color:var(--ud-action-primary-start)!important;
+  background-image:linear-gradient(115deg,var(--ud-action-primary-start),var(--ud-action-primary-end))!important;
+  border-color:var(--ud-action-primary-border)!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+}
+
+/* Secondary / neutral actions. */
+html body :is(
+  .btn.secondary,
+  button.btn.secondary,
+  button.secondary,
+  a.secondary,
+  .admin-btn.secondary,
+  .exam-btn.secondary,
+  .paper-btn.secondary,
+  .test-btn.secondary,
+  .report-button.secondary,
+  .github-admin,
+  .detail-close,
+  .chapter-picker-trigger,
+  .learning-hub-link,
+  .study-actions button,
+  .learning-actions button,
+  .chapter-picker-actions button,
+  .secondary-button,
+  .button-secondary,
+  .btn-secondary,
+  .action-secondary,
+  [data-action-variant="secondary"]
+),
+html body :is(
+  .btn.secondary,
+  .admin-btn.secondary,
+  .exam-btn.secondary,
+  .paper-btn.secondary,
+  .test-btn.secondary,
+  .report-button.secondary,
+  .github-admin,
+  .detail-close,
+  .chapter-picker-trigger,
+  .learning-hub-link,
+  .study-actions button,
+  .learning-actions button,
+  .chapter-picker-actions button,
+  .secondary-button,
+  .button-secondary,
+  .btn-secondary,
+  .action-secondary,
+  [data-action-variant="secondary"]
+) :is(span,strong,small,em,i){
+  color:var(--ud-action-secondary-ink)!important;
+  -webkit-text-fill-color:var(--ud-action-secondary-ink)!important;
+}
+
+html body :is(
+  .btn.secondary,
+  button.btn.secondary,
+  button.secondary,
+  a.secondary,
+  .admin-btn.secondary,
+  .exam-btn.secondary,
+  .paper-btn.secondary,
+  .test-btn.secondary,
+  .report-button.secondary,
+  .github-admin,
+  .detail-close,
+  .chapter-picker-trigger,
+  .learning-hub-link,
+  .study-actions button,
+  .learning-actions button,
+  .chapter-picker-actions button,
+  .secondary-button,
+  .button-secondary,
+  .btn-secondary,
+  .action-secondary,
+  [data-action-variant="secondary"]
+){
+  color:var(--ud-action-secondary-ink)!important;
+  -webkit-text-fill-color:var(--ud-action-secondary-ink)!important;
+  background-color:var(--ud-action-secondary-bg)!important;
+  background-image:none!important;
+  border-color:var(--ud-action-secondary-border)!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+}
+
+/* Destructive actions keep a pale danger surface with a readable red label. */
+html body :is(
+  .btn.danger,
+  button.danger,
+  .admin-btn.danger,
+  .exam-btn.danger,
+  .paper-btn.danger,
+  .test-btn.danger,
+  .report-button.danger,
+  .action-danger,
+  .button-danger,
+  [data-action-variant="danger"]
+),
+html body :is(
+  .btn.danger,
+  .admin-btn.danger,
+  .exam-btn.danger,
+  .paper-btn.danger,
+  .test-btn.danger,
+  .report-button.danger,
+  .action-danger,
+  .button-danger,
+  [data-action-variant="danger"]
+) :is(span,strong,small,em,i){
+  color:var(--ud-action-danger-ink)!important;
+  -webkit-text-fill-color:var(--ud-action-danger-ink)!important;
+}
+
+html body :is(
+  .btn.danger,
+  button.danger,
+  .admin-btn.danger,
+  .exam-btn.danger,
+  .paper-btn.danger,
+  .test-btn.danger,
+  .report-button.danger,
+  .action-danger,
+  .button-danger,
+  [data-action-variant="danger"]
+){
+  color:var(--ud-action-danger-ink)!important;
+  -webkit-text-fill-color:var(--ud-action-danger-ink)!important;
+  background:var(--ud-action-danger-bg)!important;
+  border-color:var(--ud-action-danger-border)!important;
+  text-decoration:none!important;
+}
+
+/* Hover/visited/focus must not reintroduce browser-default or inherited link colours. */
+html body a.pyq-link:hover,
+html body a.pyq-link:visited,
+html body a.pyq-actions:hover,
+html body .study-actions a:hover,
+html body .learning-actions a:hover,
+html body .admin-actions a:hover,
+html body a.button-primary:hover,
+html body a.btn-primary:hover,
+html body a.primary-btn:hover{
+  text-decoration:none!important;
+}
+
+html body :is(
+  .btn,.admin-btn,.exam-btn,.paper-btn,.test-btn,.report-button,
+  .login-submit,.eg-ka-send,.pyq-link,.pyq-actions a,.pyq-file-actions a,
+  .pyq-model-actions a,.study-actions a,.study-actions button,
+  .learning-actions a,.learning-actions button,.chapter-picker-actions a,
+  .chapter-picker-actions button,.chapter-picker-trigger,.learning-hub-link,
+  .github-admin,.detail-close,.action-button,.action-link,
+  .button-primary,.btn-primary,.primary-btn,.button-secondary,.btn-secondary,
+  .secondary-button,.action-secondary,.action-danger,.button-danger
+):focus-visible{
+  outline:3px solid var(--ud-action-focus)!important;
+  outline-offset:3px!important;
+}
+
+html body :is(
+  button:disabled,.btn:disabled,.admin-btn:disabled,.exam-btn:disabled,
+  .paper-btn:disabled,.test-btn:disabled,.report-button:disabled,
+  .login-submit:disabled,.eg-ka-send:disabled,
+  .pyq-link[aria-disabled="true"],[data-action-variant][disabled]
+){
+  opacity:.58!important;
+  cursor:not-allowed!important;
+  transform:none!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  html body :is(
+    .btn,.admin-btn,.exam-btn,.paper-btn,.test-btn,.report-button,
+    .login-submit,.eg-ka-send,.pyq-link,.pyq-actions a,.pyq-file-actions a,
+    .pyq-model-actions a,.study-actions a,.learning-actions a,.action-button,.action-link
+  ){transition:none!important}
+}
