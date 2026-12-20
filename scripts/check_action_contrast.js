@@ -8,6 +8,7 @@ const CSS_VERSION="20261219-action-contrast-v1";
 const LINK='href="./css/udbhava-action-contrast.css?v='+CSS_VERSION+'"';
 const css=fs.readFileSync(path.join(ROOT,CSS_PATH),"utf8");
 const signatureSystem=fs.readFileSync(path.join(ROOT,"css/udbhava-signature-system.css"),"utf8");
+assert.ok(signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.secondary")&&signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn:not(.secondary):not(.danger)"),"dark Practice secondary and primary buttons must use contrasting text and surfaces");
 assert.ok(signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .qtext")&&signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt")&&signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .quiz"),
  "the active Signature system stylesheet must keep Class 10/12 Practice question text, answer options and card surfaces readable in dark mode");
 
