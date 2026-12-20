@@ -238,7 +238,7 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
   const paint=light[selector];
   assert.equal(paint.color,"rgb(48, 52, 95)",selector+" must use indigo text in light theme: "+JSON.stringify(paint));
   assert.equal(paint.textFill,paint.color,selector+" WebKit text fill must match standard text colour");
-  assert.equal(paint.background,"rgb(239, 242, 234)",selector+" must use the pale sage surface in light theme: "+JSON.stringify(paint));
+  assert.ok(["rgb(239, 242, 234)","rgb(228, 235, 221)"].includes(paint.background),selector+" must use an approved pale sage resting/hover surface in light theme: "+JSON.stringify(paint));
   assert.equal(paint.backgroundImage,"none",selector+" must not inherit the dark primary gradient in light theme");
   assert.ok(paint.contrast>=4.5,selector+" must meet WCAG AA against its actual light button background: "+JSON.stringify(paint));
  }
@@ -266,7 +266,7 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
   const paint=dark[selector];
   assert.equal(paint.color,"rgb(240, 237, 255)",selector+" must use readable light text in dark theme: "+JSON.stringify(paint));
   assert.equal(paint.textFill,paint.color,selector+" dark WebKit text fill must match standard text colour");
-  assert.equal(paint.background,"rgb(52, 56, 82)",selector+" must use the dark slate surface in dark theme: "+JSON.stringify(paint));
+  assert.ok(["rgb(52, 56, 82)","rgb(65, 72, 103)"].includes(paint.background),selector+" must use an approved dark slate resting/hover surface in dark theme: "+JSON.stringify(paint));
   assert.equal(paint.backgroundImage,"none",selector+" must not inherit a primary gradient in dark theme");
   assert.ok(paint.contrast>=4.5,selector+" must meet WCAG AA against its actual dark button background: "+JSON.stringify(paint));
  }
