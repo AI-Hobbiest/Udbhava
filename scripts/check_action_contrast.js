@@ -4,7 +4,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const ROOT=path.resolve(__dirname,"..");
 const CSS_PATH="css/udbhava-action-contrast.css";
-const CSS_VERSION="20261219-action-contrast-v1";
+const CSS_VERSION="20261220-practice-action-contrast-v2";
 const LINK='href="./css/udbhava-action-contrast.css?v='+CSS_VERSION+'"';
 const css=fs.readFileSync(path.join(ROOT,CSS_PATH),"utf8");
 const signatureSystem=fs.readFileSync(path.join(ROOT,"css/udbhava-signature-system.css"),"utf8");
