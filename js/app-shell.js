@@ -114,7 +114,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       link.href="./css/udbhava-action-contrast.css?v=20261220-practice-theme-final-v4";
     }
     link.id=actionContrastStyleId;
-    const styles=[...document.head.querySelectorAll('link[rel="stylesheet"]')];
+    const styles=[...document.head.querySelectorAll('link[rel="stylesheet"],style')];
     if(styles[styles.length-1]!==link)document.head.appendChild(link);
     return link;
   };
