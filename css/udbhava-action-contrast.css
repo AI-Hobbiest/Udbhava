@@ -489,3 +489,96 @@ html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.topic,.section-result-
 html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.topic span,.section-result-card p){
   color:#C2C7DC!important;-webkit-text-fill-color:#C2C7DC!important;
 }
+
+
+/* Practice secondary controls target legacy ID-scoped rules in the old Quest
+   theme. Override those exact controls by ID, not only by generic .btn class,
+   so light-mode secondary text cannot inherit a dark indigo CTA background. */
+html body.eg-quiz-page.c10-theme-quest #navigatorInlineBtn,
+html body.eg-quiz-page.c10-theme-quest #markReviewBtn,
+html body.eg-quiz-page.c10-theme-quest #bookmarkQuestionBtn,
+html body.eg-quiz-page.c10-theme-quest #mobileNavigatorBtn,
+html body.eg-quiz-page.c10-theme-quest #closeQuestionNavigator,
+html body.eg-quiz-page.c10-theme-quest #navigatorReturnBtn,
+html body.eg-quiz-page.c10-theme-quest #mobilePreviousBtn,
+html body.eg-quiz-page.c10-theme-quest #skipBtn,
+html body.eg-quiz-page.c10-theme-quest #submitBtn,
+html body.eg-quiz-page.c10-theme-quest #reviewAnswersBtn,
+html body.eg-quiz-page.c10-theme-quest #reportPdfBtn,
+html body.eg-quiz-page.c10-theme-quest #reportExcelBtn,
+html body.eg-quiz-page.c10-theme-quest #reviewPdfBtn,
+html body.eg-quiz-page.c10-theme-quest #reviewExcelBtn,
+html body.eg-quiz-page.c10-theme-quest #retrySetBtn{
+  color:#30345F!important;
+  -webkit-text-fill-color:#30345F!important;
+  background-color:#EFF2EA!important;
+  background-image:none!important;
+  border:1px solid #CED9CA!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+html body.eg-quiz-page.c10-theme-quest #navigatorInlineBtn,
+html body.eg-quiz-page.c10-theme-quest #markReviewBtn,
+html body.eg-quiz-page.c10-theme-quest #bookmarkQuestionBtn,
+html body.eg-quiz-page.c10-theme-quest #mobileNavigatorBtn,
+html body.eg-quiz-page.c10-theme-quest #closeQuestionNavigator,
+html body.eg-quiz-page.c10-theme-quest #navigatorReturnBtn,
+html body.eg-quiz-page.c10-theme-quest #mobilePreviousBtn,
+html body.eg-quiz-page.c10-theme-quest #skipBtn,
+html body.eg-quiz-page.c10-theme-quest #submitBtn,
+html body.eg-quiz-page.c10-theme-quest #reviewAnswersBtn,
+html body.eg-quiz-page.c10-theme-quest #reportPdfBtn,
+html body.eg-quiz-page.c10-theme-quest #reportExcelBtn,
+html body.eg-quiz-page.c10-theme-quest #reviewPdfBtn,
+html body.eg-quiz-page.c10-theme-quest #reviewExcelBtn,
+html body.eg-quiz-page.c10-theme-quest #retrySetBtn:hover:not(:disabled){
+  color:#30345F!important;
+  -webkit-text-fill-color:#30345F!important;
+  background-color:#E4EBDD!important;
+  background-image:none!important;
+  border-color:#BDCCB9!important;
+}
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #navigatorInlineBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #markReviewBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #bookmarkQuestionBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #mobileNavigatorBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #closeQuestionNavigator,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #navigatorReturnBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #mobilePreviousBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #skipBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #submitBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #reviewAnswersBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #reportPdfBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #reportExcelBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #reviewPdfBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #reviewExcelBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #retrySetBtn{
+  color:#F0EDFF!important;
+  -webkit-text-fill-color:#F0EDFF!important;
+  background-color:#343852!important;
+  background-image:none!important;
+  border:1px solid #626B86!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #navigatorInlineBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #markReviewBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #bookmarkQuestionBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #mobileNavigatorBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #closeQuestionNavigator,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #navigatorReturnBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #mobilePreviousBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #skipBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #submitBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #reviewAnswersBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #reportPdfBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #reportExcelBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #reviewPdfBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #reviewExcelBtn,
+html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #retrySetBtn:hover:not(:disabled){
+  color:#F0EDFF!important;
+  -webkit-text-fill-color:#F0EDFF!important;
+  background-color:#414867!important;
+  background-image:none!important;
+  border-color:#7983A2!important;
+}

@@ -4,7 +4,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const ROOT=path.resolve(__dirname,"..");
 const CSS_PATH="css/udbhava-action-contrast.css";
-const CSS_VERSION="20261220-practice-theme-final-v3";
+const CSS_VERSION="20261220-practice-secondary-final-v4";
 const LINK='href="./css/udbhava-action-contrast.css?v='+CSS_VERSION+'"';
 const css=fs.readFileSync(path.join(ROOT,CSS_PATH),"utf8");
 assert.ok(css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.panel h2,.quiz h2,#questionText,.qtext,.label)")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt{")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.panel,.quiz,.topstats .stat)"),
@@ -21,7 +21,7 @@ assert.ok(signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-p
  "the active Signature system stylesheet must keep Class 10/12 Practice question text, answer options and card surfaces readable in dark mode");
 
 assert.ok(css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.secondary")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn:not(.secondary):not(.danger)"),"final action contrast stylesheet must override Practice dark-theme buttons");
-assert.ok(css.includes("html body.eg-quiz-page .btn.secondary")&&css.includes("html body.eg-quiz-page .btn:not(.secondary):not(.danger)")&&css.includes("html body.eg-quiz-page button.btn.secondary"),
+assert.ok(css.includes("html body.eg-quiz-page.c10-theme-quest #markReviewBtn")&&css.includes("html body.eg-quiz-page.c10-theme-quest #submitBtn")&&css.includes("html body.eg-quiz-page.c10-theme-quest #bookmarkQuestionBtn")&&css.includes("html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #skipBtn"),
   "Class 10/12 Practice controls must override the page-scoped !important theme for primary and secondary actions");
 
 const workflow=fs.readFileSync(path.join(ROOT,".github/workflows/pages.yml"),"utf8");

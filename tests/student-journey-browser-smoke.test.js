@@ -20,7 +20,7 @@ function startServer(){
    let payload=data;
    if(path.extname(file).toLowerCase()===".html"){
     let html=data.toString("utf8");
-    const actionTheme='<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261220-practice-theme-final-v3">';
+    const actionTheme='<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261220-practice-secondary-final-v4">';
     if(!html.includes("udbhava-action-contrast.css"))html=html.split("</head>").join(actionTheme+"</head>");
     payload=Buffer.from(html,"utf8");
    }
@@ -152,7 +152,7 @@ async function class10PyqPackageLinksSmoke(browser,baseUrl){
  }));
  assert.ok(actionPaint.every(style=>style.color==="rgb(255, 255, 255)"&&style.textFill==="rgb(255, 255, 255)"&&style.backgroundImage.includes("linear-gradient")),
   "PYQ primary links must use white text and WebKit text fill on the shared indigo button gradient: "+JSON.stringify(actionPaint));
- assert.equal(await page.locator('link[href="./css/udbhava-action-contrast.css?v=20261220-practice-theme-final-v3"]').count(),1,
+ assert.equal(await page.locator('link[href="./css/udbhava-action-contrast.css?v=20261220-practice-secondary-final-v4"]').count(),1,
   "the global action contrast layer must load exactly once on the PYQ page");
  assert.deepEqual(actions.map(item=>item.label),[
   "Question paper package (CBSE ZIP)",
@@ -188,17 +188,23 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  await page.waitForFunction(()=>document.querySelector("#startBtn")&&!document.querySelector("#startBtn").disabled);
  await page.locator("#startBtn").click();
  await page.locator("#skipBtn").waitFor({state:"visible"});
- assert.equal(await page.locator('link[href="./css/udbhava-action-contrast.css?v=20261220-practice-theme-final-v3"]').count(),1,
+ assert.equal(await page.locator('link[href="./css/udbhava-action-contrast.css?v=20261220-practice-secondary-final-v4"]').count(),1,
   "Class 10 Practice must load the newly versioned final theme stylesheet");
  const stylesheetOrder=await page.locator("head link[rel=stylesheet]").evaluateAll(links=>links.map(link=>link.href));
- assert.ok(stylesheetOrder.length&&stylesheetOrder[stylesheetOrder.length-1].includes("udbhava-action-contrast.css?v=20261220-practice-theme-final-v3"),
+ assert.ok(stylesheetOrder.length&&stylesheetOrder[stylesheetOrder.length-1].includes("udbhava-action-contrast.css?v=20261220-practice-secondary-final-v4"),
   "the final theme stylesheet must remain last after the shared app shell mounts");
 
  const readPaint=async selector=>page.locator(selector).evaluate(el=>{
   const style=getComputedStyle(el);
-  return{label:el.textContent.trim(),color:style.color,textFill:style.webkitTextFillColor,background:style.backgroundColor,backgroundImage:style.backgroundImage};
+  const rgb=value=>{const parts=(value.match(/[0-9.]+/g)||[]).slice(0,3).map(Number);if(parts.length!==3)throw new Error("Cannot parse action colour: "+value);return parts;};
+  const lum=value=>rgb(value).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+  const stops=[...style.backgroundImage.matchAll(/rgba?\(([^)]+)\)/g)].map(match=>"rgb("+match[1]+")");
+  const surfaces=style.backgroundImage!=="none"&&stops.length?stops:[style.backgroundColor];
+  const fg=lum(style.color),ratios=surfaces.map(value=>{const bg=lum(value);return(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);});
+  return{label:el.textContent.trim(),className:el.className,color:style.color,textFill:style.webkitTextFillColor,background:style.backgroundColor,backgroundImage:style.backgroundImage,contrast:Math.min(...ratios)};
  });
  await page.locator("#questionText").waitFor({state:"visible"});
+ await page.mouse.move(0,0); // Clear the Start-button pointer position after the quiz layout reflows.
  const readOption=()=>page.locator(".opt").first().evaluate(el=>{
   const style=getComputedStyle(el);
   const rgb=value=>{const parts=(value.match(/[0-9.]+/g)||[]).slice(0,3).map(Number);if(parts.length!==3)throw new Error("Cannot parse option colour: "+value);return parts;};
@@ -218,7 +224,7 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
   const fg=lum(style.color),ratios=backgrounds.map(value=>{const bg=lum(value);return(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);});
   return{text:el.textContent.trim(),color:style.color,textFill:style.webkitTextFillColor,panelBackground:panel.backgroundColor,panelBackgroundImage:panel.backgroundImage,contrast:Math.min(...ratios),backgroundStops:backgrounds};
  });
- const selectors=["#skipBtn","#submitBtn","#nextBtn"];
+ const selectors=["#navigatorInlineBtn","#markReviewBtn","#bookmarkQuestionBtn","#skipBtn","#submitBtn","#nextBtn"];
  const light={};for(const selector of selectors)light[selector]=await readPaint(selector);
  const lightQuestion=await readQuestion();
  const lightOption=await readOption();
@@ -227,15 +233,23 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  assert.equal(lightQuestion.textFill,lightQuestion.color,"Class 10 light question text must use explicit WebKit text fill");
  assert.ok(lightOption.contrast>=4.5,"Class 10 Practice answer options must meet WCAG AA in light theme: "+JSON.stringify(lightOption));
  assert.equal(lightOption.textFill,lightOption.color,"Class 10 light answer text must use explicit WebKit text fill");
- assert.equal(light["#skipBtn"].color,"rgb(48, 52, 95)","Class 10 Practice Skip must use readable indigo text in light theme");
- assert.equal(light["#submitBtn"].color,"rgb(48, 52, 95)","Class 10 Practice Submit must use readable indigo text in light theme");
+ const lightSecondary=["#navigatorInlineBtn","#markReviewBtn","#bookmarkQuestionBtn","#skipBtn","#submitBtn"];
+ for(const selector of lightSecondary){
+  const paint=light[selector];
+  assert.equal(paint.color,"rgb(48, 52, 95)",selector+" must use indigo text in light theme: "+JSON.stringify(paint));
+  assert.equal(paint.textFill,paint.color,selector+" WebKit text fill must match standard text colour");
+  assert.ok(["rgb(239, 242, 234)","rgb(228, 235, 221)"].includes(paint.background),selector+" must use an approved pale sage resting/hover surface in light theme: "+JSON.stringify(paint));
+  assert.equal(paint.backgroundImage,"none",selector+" must not inherit the dark primary gradient in light theme");
+  assert.ok(paint.contrast>=4.5,selector+" must meet WCAG AA against its actual light button background: "+JSON.stringify(paint));
+ }
  assert.equal(light["#nextBtn"].color,"rgb(255, 255, 255)","Class 10 Practice Next must use white text in light theme");
+ assert.ok(light["#nextBtn"].contrast>=4.5,"Class 10 Practice Next must meet WCAG AA against its actual gradient: "+JSON.stringify(light["#nextBtn"]));
  await page.locator("#c10ThemeToggle").click();
  await page.waitForFunction(()=>document.body.classList.contains("eg-theme-dark"));
  await page.waitForFunction(()=>{
   const skip=document.querySelector("#skipBtn");if(!skip)return false;
   const style=getComputedStyle(skip);
-  return style.color==="rgb(240, 237, 255)"&&style.backgroundColor==="rgb(52, 56, 82)";
+  return style.color==="rgb(240, 237, 255)"&&["rgb(52, 56, 82)","rgb(65, 72, 103)"].includes(style.backgroundColor)&&style.backgroundImage==="none";
  });
  const dark={};for(const selector of selectors)dark[selector]=await readPaint(selector);
  const darkQuestion=await readQuestion();
@@ -247,9 +261,17 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  assert.ok(darkOption.contrast>=4.5,"Class 10 Practice answer options must meet WCAG AA in dark theme: "+JSON.stringify(darkOption));
  assert.equal(darkOption.textFill,darkOption.color,"Class 10 dark answer text must use explicit WebKit text fill");
  assert.ok(darkOption.color==="rgb(242, 241, 251)"&&darkOption.background==="rgb(52, 56, 82)","Class 10 Practice answers must use readable light text on dark slate: "+JSON.stringify(darkOption));
- assert.equal(dark["#skipBtn"].color,"rgb(240, 237, 255)","Class 10 Practice Skip must use readable light text in dark theme");
- assert.equal(dark["#submitBtn"].color,"rgb(240, 237, 255)","Class 10 Practice Submit must use readable light text in dark theme");
+ const darkSecondary=["#navigatorInlineBtn","#markReviewBtn","#bookmarkQuestionBtn","#skipBtn","#submitBtn"];
+ for(const selector of darkSecondary){
+  const paint=dark[selector];
+  assert.equal(paint.color,"rgb(240, 237, 255)",selector+" must use readable light text in dark theme: "+JSON.stringify(paint));
+  assert.equal(paint.textFill,paint.color,selector+" dark WebKit text fill must match standard text colour");
+  assert.ok(["rgb(52, 56, 82)","rgb(65, 72, 103)"].includes(paint.background),selector+" must use an approved dark slate resting/hover surface in dark theme: "+JSON.stringify(paint));
+  assert.equal(paint.backgroundImage,"none",selector+" must not inherit a primary gradient in dark theme");
+  assert.ok(paint.contrast>=4.5,selector+" must meet WCAG AA against its actual dark button background: "+JSON.stringify(paint));
+ }
  assert.equal(dark["#nextBtn"].color,"rgb(255, 255, 255)","Class 10 Practice Next must use white text in dark theme");
+ assert.ok(dark["#nextBtn"].contrast>=4.5,"Class 10 Practice Next must meet WCAG AA against its actual gradient: "+JSON.stringify(dark["#nextBtn"]));
  for(const paint of [...Object.values(light),...Object.values(dark)]){
   assert.ok(paint.textFill===paint.color,"Class 10 Practice buttons must keep WebKit text fill in sync with their text colour: "+JSON.stringify(paint));
  }
