@@ -4,9 +4,17 @@ const fs=require("node:fs");
 const path=require("node:path");
 const ROOT=path.resolve(__dirname,"..");
 const CSS_PATH="css/udbhava-action-contrast.css";
-const CSS_VERSION="20261220-practice-action-contrast-v2";
+const CSS_VERSION="20261220-practice-theme-final-v3";
 const LINK='href="./css/udbhava-action-contrast.css?v='+CSS_VERSION+'"';
 const css=fs.readFileSync(path.join(ROOT,CSS_PATH),"utf8");
+assert.ok(css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.panel h2,.quiz h2,#questionText,.qtext,.label)")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt{")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.panel,.quiz,.topstats .stat)"),
+ "the final action layer must style the Practice question prompt, answer options and quiz surface in dark mode");
+assert.ok(css.includes("html body.eg-quiz-page:not(.eg-theme-dark) #questionText")&&css.includes("html body.eg-quiz-page:not(.eg-theme-dark) .opt"),
+ "the final action layer must also define the light Practice reading palette");
+const questionContrast=contrast("#F2F1FB","#292D46"),optionContrast=contrast("#F2F1FB","#343852");
+assert.ok(questionContrast>=4.5&&optionContrast>=4.5,"Practice dark question and answer colours must both meet WCAG AA.");
+assert.ok(fs.readFileSync(path.join(ROOT,"js/app-shell.js"),"utf8").includes(CSS_VERSION)&&fs.readFileSync(path.join(ROOT,".github/workflows/pages.yml"),"utf8").includes(CSS_VERSION),"shared shell and Pages workflow must publish the final cache-busted Practice stylesheet URL");
+
 const signatureSystem=fs.readFileSync(path.join(ROOT,"css/udbhava-signature-system.css"),"utf8");
 assert.ok(signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.secondary")&&signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn:not(.secondary):not(.danger)"),"dark Practice secondary and primary buttons must use contrasting text and surfaces");
 assert.ok(signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .qtext")&&signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt")&&signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .quiz"),
