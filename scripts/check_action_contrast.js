@@ -7,7 +7,7 @@ const CSS_PATH="css/udbhava-action-contrast.css";
 const CSS_VERSION="20261220-practice-theme-final-v3";
 const LINK='href="./css/udbhava-action-contrast.css?v='+CSS_VERSION+'"';
 const css=fs.readFileSync(path.join(ROOT,CSS_PATH),"utf8");
-assert.ok(css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page #questionText")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .quiz"),
+assert.ok(css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.panel h2,.quiz h2,#questionText,.qtext,.label)")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt{")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.panel,.quiz,.topstats .stat)"),
  "the final action layer must style the Practice question prompt, answer options and quiz surface in dark mode");
 assert.ok(css.includes("html body.eg-quiz-page:not(.eg-theme-dark) #questionText")&&css.includes("html body.eg-quiz-page:not(.eg-theme-dark) .opt"),
  "the final action layer must also define the light Practice reading palette");
