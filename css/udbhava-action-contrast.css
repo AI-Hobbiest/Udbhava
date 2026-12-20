@@ -297,3 +297,40 @@ html body :is(
     .pyq-model-actions a,.study-actions a,.learning-actions a,.action-button,.action-link
   ){transition:none!important}
 }
+
+
+/* Class 10/12 Practice uses a page-scoped !important theme with greater
+   specificity than the generic action selectors above. Keep its quiz controls
+   readable too: Skip, Submit quiz, Next, review/download and navigator actions. */
+html body.eg-quiz-page .btn:not(.secondary):not(.danger),
+html body.eg-quiz-page button.btn:not(.secondary):not(.danger){
+  color:var(--ud-action-primary-ink)!important;
+  -webkit-text-fill-color:var(--ud-action-primary-ink)!important;
+  background-color:var(--ud-action-primary-start)!important;
+  background-image:linear-gradient(115deg,var(--ud-action-primary-start),var(--ud-action-primary-end))!important;
+  border-color:var(--ud-action-primary-border)!important;
+  text-shadow:none!important;
+}
+html body.eg-quiz-page .btn.secondary,
+html body.eg-quiz-page button.btn.secondary,
+html body.eg-quiz-page button.secondary{
+  color:var(--ud-action-secondary-ink)!important;
+  -webkit-text-fill-color:var(--ud-action-secondary-ink)!important;
+  background-color:var(--ud-action-secondary-bg)!important;
+  background-image:none!important;
+  border:1px solid var(--ud-action-secondary-border)!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+html body.eg-quiz-page .btn.danger,
+html body.eg-quiz-page button.btn.danger{
+  color:var(--ud-action-danger-ink)!important;
+  -webkit-text-fill-color:var(--ud-action-danger-ink)!important;
+  background:var(--ud-action-danger-bg)!important;
+  border-color:var(--ud-action-danger-border)!important;
+}
+html body.eg-quiz-page .btn :is(span,strong,small,em,i),
+html body.eg-quiz-page button.btn :is(span,strong,small,em,i){
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+}
