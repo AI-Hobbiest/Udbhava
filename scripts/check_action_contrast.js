@@ -4,7 +4,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const ROOT=path.resolve(__dirname,"..");
 const CSS_PATH="css/udbhava-action-contrast.css";
-const CSS_VERSION="20261220-practice-secondary-final-v4";
+const CSS_VERSION="20261220-sidebar-active-contrast-v1";
 const LINK='href="./css/udbhava-action-contrast.css?v='+CSS_VERSION+'"';
 const css=fs.readFileSync(path.join(ROOT,CSS_PATH),"utf8");
 assert.ok(css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.panel h2,.quiz h2,#questionText,.qtext,.label)")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt{")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.panel,.quiz,.topstats .stat)"),
@@ -24,6 +24,8 @@ assert.ok(css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .bt
 assert.ok(css.includes("html body.eg-quiz-page.c10-theme-quest #markReviewBtn")&&css.includes("html body.eg-quiz-page.c10-theme-quest #submitBtn")&&css.includes("html body.eg-quiz-page.c10-theme-quest #bookmarkQuestionBtn")&&css.includes("html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #skipBtn"),
   "Class 10/12 Practice controls must override the page-scoped !important theme for primary and secondary actions");
 
+assert.ok(css.includes("html body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar a.c10-nav-link.active")&&css.includes("html body.eg-theme-dark.c10-shell-ready .c10-sidebar a.c10-nav-link.active"),"shared final stylesheet must explicitly set readable active sidebar colours in both light and dark themes");
+assert.ok(contrast("#1D5B50","#E9EFE5")>=4.5&&contrast("#F0F0F7","#3E426E")>=4.5,"active sidebar label colours must meet WCAG AA in both themes");
 const workflow=fs.readFileSync(path.join(ROOT,".github/workflows/pages.yml"),"utf8");
 
 assert.ok(signatureSystem.includes(":not(.pyq-link)")&&signatureSystem.includes(":not(:is(.pyq-actions,.pyq-file-actions,.pyq-model-actions,.study-actions,.learning-actions,.chapter-picker-actions,.admin-actions,.io-actions) a)"),
