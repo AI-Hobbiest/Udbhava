@@ -210,8 +210,13 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
   const style=getComputedStyle(el),panel=getComputedStyle(el.closest(".quiz"));
   const rgb=value=>{const parts=(value.match(/[0-9.]+/g)||[]).slice(0,3).map(Number);if(parts.length!==3)throw new Error("Cannot parse computed colour: "+value);return parts;};
   const lum=value=>rgb(value).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
-  const fg=lum(style.color),bg=lum(panel.backgroundColor);
-  return{text:el.textContent.trim(),color:style.color,textFill:style.webkitTextFillColor,panelBackground:panel.backgroundColor,contrast:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)};
+  let backgrounds=[panel.backgroundColor];
+  if(panel.backgroundColor==="rgba(0, 0, 0, 0)"||panel.backgroundColor==="transparent"){
+   const stops=[...panel.backgroundImage.matchAll(/rgba?\\(([^)]+)\\)/g)].map(match=>"rgb("+match[1]+")");
+   if(stops.length)backgrounds=stops;
+  }
+  const fg=lum(style.color),ratios=backgrounds.map(value=>{const bg=lum(value);return(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);});
+  return{text:el.textContent.trim(),color:style.color,textFill:style.webkitTextFillColor,panelBackground:panel.backgroundColor,panelBackgroundImage:panel.backgroundImage,contrast:Math.min(...ratios),backgroundStops:backgrounds};
  });
  const selectors=["#skipBtn","#submitBtn","#nextBtn"];
  const light={};for(const selector of selectors)light[selector]=await readPaint(selector);
