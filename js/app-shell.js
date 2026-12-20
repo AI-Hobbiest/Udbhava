@@ -67,7 +67,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     let link=document.getElementById(signatureSystemId);
     if(!link){
       link=document.createElement("link");link.id=signatureSystemId;link.rel="stylesheet";
-      link.href="./css/udbhava-signature-system.css?v=20261220-practice-dark-reading-v1";
+      link.href="./css/udbhava-signature-system.css?v=20261220-practice-dark-reading-v2";
       document.head.appendChild(link);
     }
     return link;
