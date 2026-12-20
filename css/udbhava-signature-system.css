@@ -629,3 +629,32 @@ body.eg-theme-dark.c10-theme-quest.eg-quiz-page .topic span,
 body.eg-theme-dark.c10-theme-quest.eg-quiz-page .section-result-card p{
   color:#c2c7dc!important;
 }
+
+
+/* Dark Practice actions must follow the dark surface palette rather than
+   retaining the light-theme indigo foreground on pale secondary controls. */
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.secondary,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.secondary,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.btn.secondary{
+  color:#f0edff!important;
+  -webkit-text-fill-color:#f0edff!important;
+  background:#343852!important;
+  background-image:none!important;
+  border-color:#555a7c!important;
+  text-shadow:none!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn:not(.secondary):not(.danger),
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.btn:not(.secondary):not(.danger){
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:linear-gradient(115deg,#49446f,#39365f)!important;
+  border-color:#8f84c7!important;
+  text-shadow:none!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.danger,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.btn.danger{
+  color:#ffe8eb!important;
+  -webkit-text-fill-color:#ffe8eb!important;
+  background:#542f3a!important;
+  border-color:#c77b88!important;
+}
