@@ -15,7 +15,7 @@ assert.ok(css.includes("html body.eg-quiz-page .btn.secondary")&&css.includes("h
   "Class 10/12 Practice controls must override the page-scoped !important theme for primary and secondary actions");
 
 const workflow=fs.readFileSync(path.join(ROOT,".github/workflows/pages.yml"),"utf8");
-const signatureSystem=fs.readFileSync(path.join(ROOT,"css/udbhava-signature-system.css"),"utf8");
+
 assert.ok(signatureSystem.includes(":not(.pyq-link)")&&signatureSystem.includes(":not(:is(.pyq-actions,.pyq-file-actions,.pyq-model-actions,.study-actions,.learning-actions,.chapter-picker-actions,.admin-actions,.io-actions) a)"),
   "generic text-link styling must exclude pyq and all action-container links");
 
