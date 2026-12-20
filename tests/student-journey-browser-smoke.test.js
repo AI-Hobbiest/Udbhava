@@ -211,10 +211,16 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  await page.locator("#c10ThemeToggle").click();
  await page.waitForFunction(()=>document.body.classList.contains("eg-theme-dark"));
  const dark={};for(const selector of selectors)dark[selector]=await readPaint(selector);
+ const darkButtonDiagnostic=await page.locator("#skipBtn").evaluate(el=>{
+  const matches=[];
+  function scan(rules,href){for(const rule of rules){if(rule.selectorText){try{if(el.matches(rule.selectorText)){const color=rule.style.getPropertyValue("color"),fill=rule.style.getPropertyValue("-webkit-text-fill-color");if(color||fill)matches.push({href,selector:rule.selectorText,color,fill,important:rule.style.getPropertyPriority("color")});}}catch(_){}}if(rule.cssRules)try{scan(rule.cssRules,href);}catch(_){}}}
+  const sheets=[...document.styleSheets].map((sheet,index)=>{const href=sheet.href||"inline-"+index;try{scan(sheet.cssRules,href);}catch(_){}return href;});
+  return{bodyClass:document.body.className,buttonClass:el.className,sheets,matches};
+ });
  const darkQuestion=await readQuestion();
  assert.ok(darkQuestion.contrast>=4.5,"Class 10 Practice question prompt must meet WCAG AA in dark theme: "+JSON.stringify(darkQuestion));
  assert.ok(darkQuestion.color==="rgb(242, 241, 251)","Class 10 Practice question prompt must use the light-on-dark text colour: "+JSON.stringify(darkQuestion));
- assert.equal(dark["#skipBtn"].color,"rgb(240, 237, 247)","Class 10 Practice Skip must use readable light text in dark theme");
+ assert.equal(dark["#skipBtn"].color,"rgb(240, 237, 247)","Class 10 Practice Skip must use readable light text in dark theme: "+JSON.stringify({paint:dark["#skipBtn"],diagnostic:darkButtonDiagnostic}));
  assert.equal(dark["#submitBtn"].color,"rgb(240, 237, 247)","Class 10 Practice Submit must use readable light text in dark theme");
  assert.equal(dark["#nextBtn"].color,"rgb(255, 255, 255)","Class 10 Practice Next must use white text in dark theme");
  for(const paint of [...Object.values(light),...Object.values(dark)]){
