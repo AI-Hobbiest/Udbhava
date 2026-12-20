@@ -489,3 +489,54 @@ html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.topic,.section-result-
 html body.eg-theme-dark.c10-theme-quest.eg-quiz-page :is(.topic span,.section-result-card p){
   color:#C2C7DC!important;-webkit-text-fill-color:#C2C7DC!important;
 }
+
+/* FINAL light-mode MCQ practice secondary controls.
+   Explicit ID coverage protects these controls from route-level legacy
+   selectors and preserves the dark-theme palette unchanged. */
+html body.eg-quiz-page:not(.eg-theme-dark) :is(
+  #navigatorInlineBtn,
+  #markReviewBtn,
+  #bookmarkQuestionBtn,
+  #skipBtn,
+  #submitBtn,
+  #mobilePreviousBtn,
+  #mobileNavigatorBtn,
+  #closeQuestionNavigator,
+  #navigatorReturnBtn
+),
+html body.eg-quiz-page:not(.eg-theme-dark) :is(
+  #navigatorInlineBtn,
+  #markReviewBtn,
+  #bookmarkQuestionBtn,
+  #skipBtn,
+  #submitBtn,
+  #mobilePreviousBtn,
+  #mobileNavigatorBtn,
+  #closeQuestionNavigator,
+  #navigatorReturnBtn
+) :is(span,strong,small,em,i) {
+  color:#30345F!important;
+  -webkit-text-fill-color:#30345F!important;
+  background-color:#EFF2EA!important;
+  background-image:none!important;
+  border-color:#CED9CA!important;
+  text-shadow:none!important;
+  box-shadow:none!important;
+}
+html body.eg-quiz-page:not(.eg-theme-dark) :is(
+  #navigatorInlineBtn,
+  #markReviewBtn,
+  #bookmarkQuestionBtn,
+  #skipBtn,
+  #submitBtn,
+  #mobilePreviousBtn,
+  #mobileNavigatorBtn,
+  #closeQuestionNavigator,
+  #navigatorReturnBtn
+):is(:hover,:focus-visible,:active) {
+  color:#252A50!important;
+  -webkit-text-fill-color:#252A50!important;
+  background:#E5ECE2!important;
+  border-color:#B9CBBE!important;
+}
+
