@@ -21,16 +21,20 @@
     }).load();
   }
   function currentClassId(){
+    // A signed-in student's account is authoritative. Viewer/preview globals can
+    // outlive a role switch and must never override the actual learner's class.
+    try{
+      const account=window.C10StudentAuth&&window.C10StudentAuth.currentUser
+        ?window.C10StudentAuth.currentUser():null;
+      if(account&&account.role==="student")return String(account.classId||"");
+      if(account&&account.role==="parent")return "";
+    }catch(_){}
     if(window.C10StudyViewerRole==="student"&&window.C10StudyViewerClassId){
       return String(window.C10StudyViewerClassId);
     }
     try{
-      const student=window.C10StudentAuth&&window.C10StudentAuth.currentUser?window.C10StudentAuth.currentUser():null;
-      if(student&&student.classId)return String(student.classId);
-    }catch(_){}
-    try{
       const saved=JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null");
-      if(saved&&saved.classId)return String(saved.classId);
+      if(saved&&saved.role==="student"&&saved.classId)return String(saved.classId);
     }catch(_){}
     return "";
   }
@@ -137,8 +141,11 @@
     const classId=currentClassId();
     const class12PyqLaunch=$("class12PyqLaunch");
     if(class12PyqLaunch){
-      class12PyqLaunch.hidden=classId!=="12";
-      class12PyqLaunch.style.display=classId==="12"?"":"none";
+      const isClass12=classId==="12";
+      class12PyqLaunch.hidden=!isClass12;
+      class12PyqLaunch.setAttribute("aria-hidden",String(!isClass12));
+      if(isClass12)class12PyqLaunch.style.removeProperty("display");
+      else class12PyqLaunch.style.setProperty("display","none","important");
     }
     container.replaceChildren();
     const setStatus=message=>{
