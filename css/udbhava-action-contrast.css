@@ -334,3 +334,25 @@ html body.eg-quiz-page button.btn :is(span,strong,small,em,i){
   color:inherit!important;
   -webkit-text-fill-color:currentColor!important;
 }
+
+
+/* Final-layer dark Practice action colours. Keep these here because this
+   stylesheet is deliberately re-appended after every route/theme stylesheet. */
+html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.secondary,
+html body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.btn.secondary,
+html body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.secondary{
+ color:#f0edff!important;-webkit-text-fill-color:#f0edff!important;
+ background:#343852!important;background-image:none!important;
+ border:1px solid #555a7c!important;box-shadow:none!important;text-shadow:none!important;
+}
+html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn:not(.secondary):not(.danger),
+html body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.btn:not(.secondary):not(.danger){
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ background:linear-gradient(115deg,#49446f,#39365f)!important;
+ border-color:#8f84c7!important;text-shadow:none!important;
+}
+html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.danger,
+html body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.btn.danger{
+ color:#ffe8eb!important;-webkit-text-fill-color:#ffe8eb!important;
+ background:#542f3a!important;border-color:#c77b88!important;
+}
