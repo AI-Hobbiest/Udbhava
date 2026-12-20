@@ -210,6 +210,11 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  assert.equal(light["#nextBtn"].color,"rgb(255, 255, 255)","Class 10 Practice Next must use white text in light theme");
  await page.locator("#c10ThemeToggle").click();
  await page.waitForFunction(()=>document.body.classList.contains("eg-theme-dark"));
+ await page.waitForFunction(()=>{
+  const skip=document.querySelector("#skipBtn");if(!skip)return false;
+  const style=getComputedStyle(skip);
+  return style.color==="rgb(240, 237, 255)"&&style.backgroundColor==="rgb(52, 56, 82)";
+ });
  const dark={};for(const selector of selectors)dark[selector]=await readPaint(selector);
  const darkButtonDiagnostic=await page.locator("#skipBtn").evaluate(el=>{
   const matches=[];
