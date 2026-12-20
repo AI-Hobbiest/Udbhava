@@ -188,11 +188,24 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  await page.waitForFunction(()=>document.querySelector("#startBtn")&&!document.querySelector("#startBtn").disabled);
  await page.locator("#startBtn").click();
  await page.locator("#skipBtn").waitFor({state:"visible"});
+ assert.equal(await page.locator('link[href="./css/udbhava-action-contrast.css?v=20261220-practice-theme-final-v3"]').count(),1,
+  "Class 10 Practice must load the newly versioned final theme stylesheet");
+ const stylesheetOrder=await page.locator("head link[rel=stylesheet]").evaluateAll(links=>links.map(link=>link.href));
+ assert.ok(stylesheetOrder.length&&stylesheetOrder[stylesheetOrder.length-1].includes("udbhava-action-contrast.css?v=20261220-practice-theme-final-v3"),
+  "the final theme stylesheet must remain last after the shared app shell mounts");
+
  const readPaint=async selector=>page.locator(selector).evaluate(el=>{
   const style=getComputedStyle(el);
   return{label:el.textContent.trim(),color:style.color,textFill:style.webkitTextFillColor,background:style.backgroundColor,backgroundImage:style.backgroundImage};
  });
  await page.locator("#questionText").waitFor({state:"visible"});
+ const readOption=()=>page.locator(".opt").first().evaluate(el=>{
+  const style=getComputedStyle(el);
+  const rgb=value=>{const parts=(value.match(/[0-9.]+/g)||[]).slice(0,3).map(Number);if(parts.length!==3)throw new Error("Cannot parse option colour: "+value);return parts;};
+  const lum=value=>rgb(value).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+  const fg=lum(style.color),bg=lum(style.backgroundColor);
+  return{text:el.textContent.trim(),color:style.color,background:style.backgroundColor,contrast:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)};
+ });
  const readQuestion=()=>page.locator("#questionText").evaluate(el=>{
   const style=getComputedStyle(el),panel=getComputedStyle(el.closest(".quiz"));
   const rgb=value=>{const parts=(value.match(/[0-9.]+/g)||[]).slice(0,3).map(Number);if(parts.length!==3)throw new Error("Cannot parse computed colour: "+value);return parts;};
@@ -203,8 +216,10 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  const selectors=["#skipBtn","#submitBtn","#nextBtn"];
  const light={};for(const selector of selectors)light[selector]=await readPaint(selector);
  const lightQuestion=await readQuestion();
+ const lightOption=await readOption();
  assert.ok(lightQuestion.text.length>0,"Class 10 Science question prompt must be rendered");
  assert.ok(lightQuestion.contrast>=4.5,"Class 10 Practice question prompt must meet WCAG AA in light theme: "+JSON.stringify(lightQuestion));
+ assert.ok(lightOption.contrast>=4.5,"Class 10 Practice answer options must meet WCAG AA in light theme: "+JSON.stringify(lightOption));
  assert.equal(light["#skipBtn"].color,"rgb(48, 52, 95)","Class 10 Practice Skip must use readable indigo text in light theme");
  assert.equal(light["#submitBtn"].color,"rgb(48, 52, 95)","Class 10 Practice Submit must use readable indigo text in light theme");
  assert.equal(light["#nextBtn"].color,"rgb(255, 255, 255)","Class 10 Practice Next must use white text in light theme");
@@ -217,8 +232,12 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  });
  const dark={};for(const selector of selectors)dark[selector]=await readPaint(selector);
  const darkQuestion=await readQuestion();
+ const darkOption=await readOption();
  assert.ok(darkQuestion.contrast>=4.5,"Class 10 Practice question prompt must meet WCAG AA in dark theme: "+JSON.stringify(darkQuestion));
  assert.ok(darkQuestion.color==="rgb(242, 241, 251)","Class 10 Practice question prompt must use the light-on-dark text colour: "+JSON.stringify(darkQuestion));
+ assert.ok(darkQuestion.panelBackground==="rgb(41, 45, 70)","Class 10 Practice question card must use the dark slate surface: "+JSON.stringify(darkQuestion));
+ assert.ok(darkOption.contrast>=4.5,"Class 10 Practice answer options must meet WCAG AA in dark theme: "+JSON.stringify(darkOption));
+ assert.ok(darkOption.color==="rgb(242, 241, 251)"&&darkOption.background==="rgb(52, 56, 82)","Class 10 Practice answers must use readable light text on dark slate: "+JSON.stringify(darkOption));
  assert.equal(dark["#skipBtn"].color,"rgb(240, 237, 255)","Class 10 Practice Skip must use readable light text in dark theme");
  assert.equal(dark["#submitBtn"].color,"rgb(240, 237, 255)","Class 10 Practice Submit must use readable light text in dark theme");
  assert.equal(dark["#nextBtn"].color,"rgb(255, 255, 255)","Class 10 Practice Next must use white text in dark theme");
@@ -227,7 +246,7 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  }
  assert.equal(errors.length,0,"Class 10 Practice browser errors: "+errors.join(" | "));
  await context.close();
- return{class10PracticeActions:"passed",questionContrast:{light:lightQuestion,dark:darkQuestion},lightTheme:light,darkTheme:dark};
+ return{class10PracticeActions:"passed",questionContrast:{light:lightQuestion,dark:darkQuestion},answerContrast:{light:lightOption,dark:darkOption},lightTheme:light,darkTheme:dark};
 }
 async function examRecoverySmoke(browser,baseUrl){
  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
