@@ -20,7 +20,7 @@ function startServer(){
    let payload=data;
    if(path.extname(file).toLowerCase()===".html"){
     let html=data.toString("utf8");
-    const actionTheme='<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261219-action-contrast-v1">';
+    const actionTheme='<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261220-practice-theme-final-v3">';
     if(!html.includes("udbhava-action-contrast.css"))html=html.split("</head>").join(actionTheme+"</head>");
     payload=Buffer.from(html,"utf8");
    }
@@ -152,7 +152,7 @@ async function class10PyqPackageLinksSmoke(browser,baseUrl){
  }));
  assert.ok(actionPaint.every(style=>style.color==="rgb(255, 255, 255)"&&style.textFill==="rgb(255, 255, 255)"&&style.backgroundImage.includes("linear-gradient")),
   "PYQ primary links must use white text and WebKit text fill on the shared indigo button gradient: "+JSON.stringify(actionPaint));
- assert.equal(await page.locator('link[href="./css/udbhava-action-contrast.css?v=20261219-action-contrast-v1"]').count(),1,
+ assert.equal(await page.locator('link[href="./css/udbhava-action-contrast.css?v=20261220-practice-theme-final-v3"]').count(),1,
   "the global action contrast layer must load exactly once on the PYQ page");
  assert.deepEqual(actions.map(item=>item.label),[
   "Question paper package (CBSE ZIP)",
