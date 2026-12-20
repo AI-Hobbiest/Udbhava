@@ -67,7 +67,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     let link=document.getElementById(signatureSystemId);
     if(!link){
       link=document.createElement("link");link.id=signatureSystemId;link.rel="stylesheet";
-      link.href="./css/udbhava-signature-system.css?v=20261211-demo-parent-visual-v1";
+      link.href="./css/udbhava-signature-system.css?v=20261220-practice-dark-reading-v2";
       document.head.appendChild(link);
     }
     return link;
@@ -102,6 +102,29 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     return link;
   };
   ensureP3GlobalThemeStyle();
+  /* Action contrast must be the final stylesheet, not merely last in static HTML.
+     Route-specific Signature layers and the AI assistant can append styles later;
+     keep this shared action contract after every dynamically-added theme sheet. */
+  const actionContrastStyleId="udbhavaActionContrastTheme";
+  const ensureActionContrastStyle=()=>{
+    let link=document.getElementById(actionContrastStyleId)||
+      document.querySelector('link[rel="stylesheet"][href*="udbhava-action-contrast.css"]');
+    if(!link){
+      link=document.createElement("link");link.rel="stylesheet";
+      link.href="./css/udbhava-action-contrast.css?v=20261220-practice-action-contrast-v2";
+    }
+    link.id=actionContrastStyleId;
+    const styles=[...document.head.querySelectorAll('link[rel="stylesheet"]')];
+    if(styles[styles.length-1]!==link)document.head.appendChild(link);
+    return link;
+  };
+  ensureActionContrastStyle();
+  if(typeof window.MutationObserver==="function"){
+    const actionContrastObserver=new MutationObserver(()=>{
+      ensureActionContrastStyle();
+    });
+    actionContrastObserver.observe(document.head,{childList:true});
+  }
   const themeColor=document.querySelector('meta[name="theme-color"]');
   const themeStorageKey="examguru_theme_preference_v1";
   function readThemePreference(){

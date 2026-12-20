@@ -17,8 +17,15 @@ function startServer(){
   const file=fs.existsSync(builtFile)?builtFile:sourceFile;
   fs.readFile(file,(error,data)=>{
    if(error){console.error("Student journey smoke server missing file:",relative,error.code);res.writeHead(404).end("Not found: "+relative);return;}
+   let payload=data;
+   if(path.extname(file).toLowerCase()===".html"){
+    let html=data.toString("utf8");
+    const actionTheme='<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261219-action-contrast-v1">';
+    if(!html.includes("udbhava-action-contrast.css"))html=html.split("</head>").join(actionTheme+"</head>");
+    payload=Buffer.from(html,"utf8");
+   }
    res.writeHead(200,{"Content-Type":MIME[path.extname(file).toLowerCase()]||"application/octet-stream","Cache-Control":"no-store"});
-   res.end(data);
+   res.end(payload);
   });
  });
  return new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",()=>resolve(server));});
@@ -120,6 +127,33 @@ async function class10PyqPackageLinksSmoke(browser,baseUrl){
  const actions=await card.locator("a.pyq-link").evaluateAll(links=>links.map(link=>({
   label:link.textContent.trim(),href:link.href,target:link.target,rel:link.rel
  })));
+ const actionPaint=await card.locator("a.pyq-link").evaluateAll(links=>links.map(link=>{
+  const style=getComputedStyle(link),matches=[];
+  function scan(rules,source){
+   for(const rule of rules){
+    if(rule.selectorText){
+     try{
+      if(link.matches(rule.selectorText)){
+       const properties=["color","-webkit-text-fill-color","background-image"];
+       const values={};for(const property of properties){const value=rule.style.getPropertyValue(property);if(value)values[property]=value+(rule.style.getPropertyPriority(property)?" !important":"");}
+       if(Object.keys(values).length)matches.push({source,selector:rule.selectorText,values});
+      }
+     }catch(_){}
+    }
+    if(rule.cssRules)try{scan(rule.cssRules,source);}catch(_){}
+   }
+  }
+  const sheets=[...document.styleSheets].map((sheet,index)=>{
+   const source=sheet.href||"inline-style-"+index;
+   try{scan(sheet.cssRules,source);}catch(error){matches.push({source,error:String(error)});}
+   return{index,source,ownerId:sheet.ownerNode?.id||"",disabled:sheet.disabled};
+  });
+  return{color:style.color,textFill:style.webkitTextFillColor,backgroundImage:style.backgroundImage,sheets,matches};
+ }));
+ assert.ok(actionPaint.every(style=>style.color==="rgb(255, 255, 255)"&&style.textFill==="rgb(255, 255, 255)"&&style.backgroundImage.includes("linear-gradient")),
+  "PYQ primary links must use white text and WebKit text fill on the shared indigo button gradient: "+JSON.stringify(actionPaint));
+ assert.equal(await page.locator('link[href="./css/udbhava-action-contrast.css?v=20261219-action-contrast-v1"]').count(),1,
+  "the global action contrast layer must load exactly once on the PYQ page");
  assert.deepEqual(actions.map(item=>item.label),[
   "Question paper package (CBSE ZIP)",
   "Official marking scheme (CBSE ZIP)"
@@ -133,9 +167,67 @@ async function class10PyqPackageLinksSmoke(browser,baseUrl){
  assert.equal(manifestRequests.length,0,"the student page must not request the metadata manifest for unpublished PDF payloads");
  assert.equal(await card.locator("text=Open PDF").count(),0);
  assert.equal(await card.locator("text=Download PDF").count(),0);
+ await page.locator("#c10ThemeToggle").click();
+ await page.waitForFunction(()=>document.body.classList.contains("eg-theme-dark"));
+ const darkActionPaint=await card.locator("a.pyq-link").evaluateAll(links=>links.map(link=>{
+  const style=getComputedStyle(link);
+  return{color:style.color,textFill:style.webkitTextFillColor,backgroundImage:style.backgroundImage};
+ }));
+ assert.ok(darkActionPaint.every(style=>style.color==="rgb(255, 255, 255)"&&style.textFill==="rgb(255, 255, 255)"&&style.backgroundImage.includes("linear-gradient")),
+  "PYQ primary links must keep white readable text in dark theme: "+JSON.stringify(darkActionPaint));
  assert.equal(errors.length,0,"Class 10 PYQ browser errors: "+errors.join(" | "));
  await context.close();
  return{class10PYQ:"passed",record:expected.id,questionPackage:"official CBSE ZIP",markingScheme:"official CBSE ZIP",unpublishedPdfLinks:0};
+}
+async function class10PracticeActionContrastSmoke(browser,baseUrl){
+ const context=await browser.newContext({viewport:{width:1365,height:900}});
+ await prepareStudentPreview(context,"10");
+ const page=await context.newPage();page.setDefaultTimeout(60000);
+ const errors=[];page.on("pageerror",error=>errors.push(error.message));
+ await page.goto(baseUrl+"/practice.html?subject=science",{waitUntil:"domcontentloaded"});
+ await page.waitForFunction(()=>document.querySelector("#startBtn")&&!document.querySelector("#startBtn").disabled);
+ await page.locator("#startBtn").click();
+ await page.locator("#skipBtn").waitFor({state:"visible"});
+ const readPaint=async selector=>page.locator(selector).evaluate(el=>{
+  const style=getComputedStyle(el);
+  return{label:el.textContent.trim(),color:style.color,textFill:style.webkitTextFillColor,background:style.backgroundColor,backgroundImage:style.backgroundImage};
+ });
+ await page.locator("#questionText").waitFor({state:"visible"});
+ const readQuestion=()=>page.locator("#questionText").evaluate(el=>{
+  const style=getComputedStyle(el),panel=getComputedStyle(el.closest(".quiz"));
+  const rgb=value=>{const parts=(value.match(/[0-9.]+/g)||[]).slice(0,3).map(Number);if(parts.length!==3)throw new Error("Cannot parse computed colour: "+value);return parts;};
+  const lum=value=>rgb(value).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+  const fg=lum(style.color),bg=lum(panel.backgroundColor);
+  return{text:el.textContent.trim(),color:style.color,panelBackground:panel.backgroundColor,contrast:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)};
+ });
+ const selectors=["#skipBtn","#submitBtn","#nextBtn"];
+ const light={};for(const selector of selectors)light[selector]=await readPaint(selector);
+ const lightQuestion=await readQuestion();
+ assert.ok(lightQuestion.text.length>0,"Class 10 Science question prompt must be rendered");
+ assert.ok(lightQuestion.contrast>=4.5,"Class 10 Practice question prompt must meet WCAG AA in light theme: "+JSON.stringify(lightQuestion));
+ assert.equal(light["#skipBtn"].color,"rgb(48, 52, 95)","Class 10 Practice Skip must use readable indigo text in light theme");
+ assert.equal(light["#submitBtn"].color,"rgb(48, 52, 95)","Class 10 Practice Submit must use readable indigo text in light theme");
+ assert.equal(light["#nextBtn"].color,"rgb(255, 255, 255)","Class 10 Practice Next must use white text in light theme");
+ await page.locator("#c10ThemeToggle").click();
+ await page.waitForFunction(()=>document.body.classList.contains("eg-theme-dark"));
+ await page.waitForFunction(()=>{
+  const skip=document.querySelector("#skipBtn");if(!skip)return false;
+  const style=getComputedStyle(skip);
+  return style.color==="rgb(240, 237, 255)"&&style.backgroundColor==="rgb(52, 56, 82)";
+ });
+ const dark={};for(const selector of selectors)dark[selector]=await readPaint(selector);
+ const darkQuestion=await readQuestion();
+ assert.ok(darkQuestion.contrast>=4.5,"Class 10 Practice question prompt must meet WCAG AA in dark theme: "+JSON.stringify(darkQuestion));
+ assert.ok(darkQuestion.color==="rgb(242, 241, 251)","Class 10 Practice question prompt must use the light-on-dark text colour: "+JSON.stringify(darkQuestion));
+ assert.equal(dark["#skipBtn"].color,"rgb(240, 237, 255)","Class 10 Practice Skip must use readable light text in dark theme");
+ assert.equal(dark["#submitBtn"].color,"rgb(240, 237, 255)","Class 10 Practice Submit must use readable light text in dark theme");
+ assert.equal(dark["#nextBtn"].color,"rgb(255, 255, 255)","Class 10 Practice Next must use white text in dark theme");
+ for(const paint of [...Object.values(light),...Object.values(dark)]){
+  assert.ok(paint.textFill===paint.color,"Class 10 Practice buttons must keep WebKit text fill in sync with their text colour: "+JSON.stringify(paint));
+ }
+ assert.equal(errors.length,0,"Class 10 Practice browser errors: "+errors.join(" | "));
+ await context.close();
+ return{class10PracticeActions:"passed",questionContrast:{light:lightQuestion,dark:darkQuestion},lightTheme:light,darkTheme:dark};
 }
 async function examRecoverySmoke(browser,baseUrl){
  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
@@ -174,6 +266,10 @@ async function examRecoverySmoke(browser,baseUrl){
  assert.equal(loadState.title,"Class 10 · Science (086)");
  const start=page.locator("#startBtn");
  assert.equal(await start.isEnabled(),true);
+ const startPaint=await start.evaluate(el=>{const style=getComputedStyle(el);return{color:style.color,textFill:style.webkitTextFillColor,backgroundImage:style.backgroundImage};});
+ assert.equal(startPaint.color,"rgb(255, 255, 255)","Exam primary action text must be white in the shared Signature theme");
+ assert.equal(startPaint.textFill,"rgb(255, 255, 255)","Exam primary action must set Safari/WebKit text fill explicitly");
+ assert.ok(startPaint.backgroundImage.includes("linear-gradient"),"Exam primary action must use the shared indigo background");
  await start.click();
  await page.locator("#attempt").waitFor({state:"visible"});
  assert.equal(await page.locator("#questions .exam-question").count(),39,"the generated paper must contain all 39 approved question slots");
@@ -219,8 +315,9 @@ async function examRecoverySmoke(browser,baseUrl){
   const dashboard=await dashboardSmoke(browser,baseUrl);
   const dashboardPYQ=await pyqNavigationSmoke(browser,baseUrl);
   const class10PYQ=await class10PyqPackageLinksSmoke(browser,baseUrl);
+  const class10Practice=await class10PracticeActionContrastSmoke(browser,baseUrl);
   const exam=await examRecoverySmoke(browser,baseUrl);
-  console.log("Student journey browser regression passed: "+JSON.stringify({dashboard,dashboardPYQ,class10PYQ,exam}));
+  console.log("Student journey browser regression passed: "+JSON.stringify({dashboard,dashboardPYQ,class10PYQ,class10Practice,exam}));
  }finally{
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));

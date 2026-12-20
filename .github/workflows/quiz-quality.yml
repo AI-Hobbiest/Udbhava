@@ -82,6 +82,8 @@ jobs:
         run: node tests/quiz-engine.test.js
       - name: Validate responsive portal and dashboard shell
         run: node tests/app-shell.test.js && node tests/institution-form-layout.test.js && node tests/udbhava-p1-forms.test.js && node tests/udbhava-p2-page-theme.test.js && node tests/assigned-tests-dashboard.test.js
+      - name: Validate portal-wide action button/link contrast
+        run: node scripts/check_action_contrast.js
       - name: Validate institution admin dashboard metrics and role views
         run: node --check js/institution-dashboard.js && node tests/institution-dashboard.test.js && node tests/institution-hod-workspace.test.js
       - name: Install Playwright Chromium for Mathematics browser QA

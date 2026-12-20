@@ -31,8 +31,12 @@ body,body.c10-theme-quest,body.c10-theme-admin,body.c10-shell-ready{
 }
 body.c10-shell-ready :is(h1,h2,h3,h4,h5,h6){color:var(--ud-primary-strong)!important;letter-spacing:-.025em}
 body.c10-shell-ready :is(p,.muted,.dash-help,.exam-muted,.learning-help,.study-meta,.microcopy){color:var(--ud-muted)}
-body.c10-shell-ready a:not(.btn):not(.admin-btn):not(.exam-btn):not(.paper-btn):not(.test-btn){color:var(--ud-primary)!important}
-body.c10-shell-ready a:not(.btn):not(.admin-btn):not(.exam-btn):not(.paper-btn):not(.test-btn):hover{color:var(--ud-primary-strong)!important}
+body.c10-shell-ready a:not(.btn):not(.admin-btn):not(.exam-btn):not(.paper-btn):not(.test-btn):not(.pyq-link):not(.button-primary):not(.btn-primary):not(.primary-btn):not(.action-button):not(.action-link):not(.secondary-button):not(.button-secondary):not(.btn-secondary):not(.action-secondary):not(.action-danger):not(.button-danger):not(.github-admin):not(.detail-close):not(.chapter-picker-trigger):not(.learning-hub-link):not(.login-submit):not(.secondary):not([role="button"]):not([download]):not(:is(.pyq-actions,.pyq-file-actions,.pyq-model-actions,.study-actions,.learning-actions,.chapter-picker-actions,.admin-actions,.io-actions) a){color:var(--ud-primary)!important}
+body.c10-shell-ready a:not(.btn):not(.admin-btn):not(.exam-btn):not(.paper-btn):not(.test-btn):not(.pyq-link):not(.button-primary):not(.btn-primary):not(.primary-btn):not(.action-button):not(.action-link):not(.secondary-button):not(.button-secondary):not(.btn-secondary):not(.action-secondary):not(.action-danger):not(.button-danger):not(.github-admin):not(.detail-close):not(.chapter-picker-trigger):not(.learning-hub-link):not(.login-submit):not(.secondary):not([role="button"]):not([download]):not(:is(.pyq-actions,.pyq-file-actions,.pyq-model-actions,.study-actions,.learning-actions,.chapter-picker-actions,.admin-actions,.io-actions) a):hover{color:var(--ud-primary-strong)!important} :not(.pyq-link):not(.button-primary):not(.btn-primary):not(.primary-btn)
+ :not(.action-button):not(.action-link):not(.button-secondary):not(.btn-secondary)
+ :not(.secondary-button):not(.action-secondary):not(.action-danger):not(.button-danger)
+ :not(.github-admin):not(.detail-close):not(.chapter-picker-trigger):not(.learning-hub-link)
+ :not(:is(.pyq-actions,.pyq-file-actions,.pyq-model-actions,.study-actions,.learning-actions,.chapter-picker-actions,.admin-actions) a):hover{color:var(--ud-primary-strong)!important}
 
 /* Navigation chrome */
 body.c10-shell-ready .c10-sidebar,body.c10-shell-ready .c10-sidebar-top{
@@ -510,4 +514,147 @@ body.c10-shell-ready .c10-mobilebar > .c10-approval-action{
   max-width:none!important;
   box-sizing:border-box!important;
  }
+}
+
+
+/* Dark-mode reading surfaces for Class 10/12 Practice.
+   The previous Quest rules hard-coded dark ink on light surfaces and were
+   still winning when the app-shell dark theme was toggled. */
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page{
+  background:#202237!important;color:#eef0fb!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page header{
+  background:linear-gradient(112deg,#292d46 0%,#30344f 58%,#34304f 100%)!important;
+  color:#f1f0fa!important;border-color:#505576!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page header h1,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page header p,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page header .eyebrow,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page header a{
+  color:#f1f0fa!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .topstats .stat,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .panel,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .quiz{
+  background:#292d46!important;border-color:#505576!important;color:#eef0fb!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.2)!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .topstats .stat strong,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .panel h2,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .quiz h2,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .qtext,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .label{
+  color:#f2f1fb!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .topstats .stat span,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .muted,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .sessionHint,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page footer{
+  color:#c2c7dc!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .hint{
+  background:#393750!important;border-color:#5b5678!important;color:#f0e9ce!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .mode button,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page select,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page input{
+  background:#343852!important;border-color:#555a7c!important;color:#f0f0fa!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .mode button.active{
+  background:#49446f!important;border-color:#8f84c7!important;color:#fff!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .quiztop .pill{
+  background:#403b61!important;border-color:#625b8b!important;color:#e8e4ff!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .quiztop #chapterPill{
+  background:#294c3c!important;border-color:#47765d!important;color:#d9f4e2!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt{
+  background:#343852!important;border-color:#555a7c!important;color:#f2f1fb!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt .letter{
+  background:#49446f!important;color:#f0edff!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt.selected:not(.correct):not(.wrong){
+  background:#49446f!important;border-color:#a89be3!important;color:#fff!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt.correct{
+  background:#244b3a!important;border-color:#69ad83!important;color:#e1f7e8!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt.wrong{
+  background:#542f3a!important;border-color:#c77b88!important;color:#ffe8eb!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt .answer-state{
+  background:#315640!important;border-color:#56876a!important;color:#edfff2!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt.selected .answer-state{
+  background:#575080!important;border-color:#8e83c1!important;color:#fff!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt.wrong .answer-state{
+  background:#653b48!important;border-color:#a96b79!important;color:#fff0f2!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .question-nav-dock{
+  background:rgba(35,38,58,.98)!important;border-color:#505576!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .question-nav-sheet{
+  background:#292d46!important;border-color:#505576!important;color:#eef0fb!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .question-nav-heading h2{
+  color:#f2f1fb!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .question-nav-item{
+  background:#343852!important;border-color:#555a7c!important;color:#e6e8f5!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .question-nav-item.current{
+  background:#49446f!important;border-color:#a89be3!important;color:#fff!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .question-nav-item.answered{
+  background:#244b3a!important;border-color:#69ad83!important;color:#e1f7e8!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .question-nav-item.skipped{
+  background:#51452b!important;border-color:#927b43!important;color:#fff0c8!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .question-nav-legend{
+  color:#c2c7dc!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .topic,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .section-result-card{
+  background:#343852!important;border-color:#555a7c!important;color:#eef0fb!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .topic strong,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .section-result-card strong{
+  color:#f2f1fb!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .topic span,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .section-result-card p{
+  color:#c2c7dc!important;
+}
+
+
+/* Dark Practice actions must follow the dark surface palette rather than
+   retaining the light-theme indigo foreground on pale secondary controls. */
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.secondary,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.secondary,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.btn.secondary{
+  color:#f0edff!important;
+  -webkit-text-fill-color:#f0edff!important;
+  background:#343852!important;
+  background-image:none!important;
+  border-color:#555a7c!important;
+  text-shadow:none!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn:not(.secondary):not(.danger),
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.btn:not(.secondary):not(.danger){
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:linear-gradient(115deg,#49446f,#39365f)!important;
+  border-color:#8f84c7!important;
+  text-shadow:none!important;
+}
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.danger,
+body.eg-theme-dark.c10-theme-quest.eg-quiz-page button.btn.danger{
+  color:#ffe8eb!important;
+  -webkit-text-fill-color:#ffe8eb!important;
+  background:#542f3a!important;
+  border-color:#c77b88!important;
 }
