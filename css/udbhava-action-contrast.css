@@ -582,3 +582,31 @@ html body.eg-theme-dark.eg-quiz-page.c10-theme-quest #retrySetBtn:hover:not(:dis
   background-image:none!important;
   border-color:#7983A2!important;
 }
+
+
+/* Shared sidebar active-state contrast: keep the selected label readable in
+   both appearances even when route-level styles are injected after the shell. */
+html body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar a.c10-nav-link.active,
+html body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar a.c10-nav-link.active:visited,
+html body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar a.c10-nav-link.active:hover,
+html body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar a.c10-nav-link.active:focus-visible,
+html body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar .c10-nav-group.is-active>.c10-nav-group-trigger{
+  color:#1D5B50!important;-webkit-text-fill-color:#1D5B50!important;
+  background:#E9EFE5!important;background-image:none!important;
+  border-color:#CED9CA!important;box-shadow:inset 3px 0 0 #1D5B50!important;
+}
+html body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar :is(a.c10-nav-link.active,.c10-nav-group.is-active>.c10-nav-group-trigger) :is(.c10-nav-link-label,.c10-nav-icon,.c10-nav-chevron){
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;
+}
+html body.eg-theme-dark.c10-shell-ready .c10-sidebar a.c10-nav-link.active,
+html body.eg-theme-dark.c10-shell-ready .c10-sidebar a.c10-nav-link.active:visited,
+html body.eg-theme-dark.c10-shell-ready .c10-sidebar a.c10-nav-link.active:hover,
+html body.eg-theme-dark.c10-shell-ready .c10-sidebar a.c10-nav-link.active:focus-visible,
+html body.eg-theme-dark.c10-shell-ready .c10-sidebar .c10-nav-group.is-active>.c10-nav-group-trigger{
+  color:#F0F0F7!important;-webkit-text-fill-color:#F0F0F7!important;
+  background:#3E426E!important;background-image:none!important;
+  border-color:#5E6595!important;box-shadow:inset 3px 0 0 #B7A9F2!important;
+}
+html body.eg-theme-dark.c10-shell-ready .c10-sidebar :is(a.c10-nav-link.active,.c10-nav-group.is-active>.c10-nav-group-trigger) :is(.c10-nav-link-label,.c10-nav-icon,.c10-nav-chevron){
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;
+}

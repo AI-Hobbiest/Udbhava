@@ -67,7 +67,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     let link=document.getElementById(signatureSystemId);
     if(!link){
       link=document.createElement("link");link.id=signatureSystemId;link.rel="stylesheet";
-      link.href="./css/udbhava-signature-system.css?v=20261220-practice-secondary-final-v4";
+      link.href="./css/udbhava-signature-system.css?v=20261220-sidebar-active-contrast-v1";
       document.head.appendChild(link);
     }
     return link;
@@ -111,7 +111,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       document.querySelector('link[rel="stylesheet"][href*="udbhava-action-contrast.css"]');
     if(!link){
       link=document.createElement("link");link.rel="stylesheet";
-      link.href="./css/udbhava-action-contrast.css?v=20261220-practice-secondary-final-v4";
+      link.href="./css/udbhava-action-contrast.css?v=20261220-sidebar-active-contrast-v1";
     }
     link.id=actionContrastStyleId;
     const styles=[...document.head.querySelectorAll('link[rel="stylesheet"]')];
