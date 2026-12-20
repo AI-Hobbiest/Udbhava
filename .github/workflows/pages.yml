@@ -271,10 +271,10 @@ jobs:
           cp css/udbhava-action-contrast.css _site/css/udbhava-action-contrast.css
           # Load a final, shared action-contrast layer after page-local and role-theme CSS.
           # This applies the same accessible button/link colours to every published HTML page.
-          sed -E -i 's|udbhava-action-contrast\.css(\?v=[^"]+)?|udbhava-action-contrast.css?v=20261220-practice-theme-final-v3|g' _site/*.html
+          sed -E -i 's|udbhava-action-contrast\.css(\?v=[^"]+)?|udbhava-action-contrast.css?v=20261220-practice-theme-final-v4|g' _site/*.html
           for file in _site/*.html; do
             if ! grep -q 'udbhava-action-contrast.css' "$file"; then
-              sed -i 's|</head>|<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261220-practice-theme-final-v3"></head>|g' "$file"
+              sed -i 's|</head>|<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261220-practice-theme-final-v4"></head>|g' "$file"
             fi
           done
           node scripts/check_action_contrast.js --site _site
