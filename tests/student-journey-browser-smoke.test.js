@@ -179,6 +179,37 @@ async function class10PyqPackageLinksSmoke(browser,baseUrl){
  await context.close();
  return{class10PYQ:"passed",record:expected.id,questionPackage:"official CBSE ZIP",markingScheme:"official CBSE ZIP",unpublishedPdfLinks:0};
 }
+async function class10PracticeActionContrastSmoke(browser,baseUrl){
+ const context=await browser.newContext({viewport:{width:1365,height:900}});
+ await prepareStudentPreview(context,"10");
+ const page=await context.newPage();page.setDefaultTimeout(60000);
+ const errors=[];page.on("pageerror",error=>errors.push(error.message));
+ await page.goto(baseUrl+"/practice.html?subject=science",{waitUntil:"domcontentloaded"});
+ await page.waitForFunction(()=>document.querySelector("#startBtn")&&!document.querySelector("#startBtn").disabled);
+ await page.locator("#startBtn").click();
+ await page.locator("#skipBtn").waitFor({state:"visible"});
+ const readPaint=async selector=>page.locator(selector).evaluate(el=>{
+  const style=getComputedStyle(el);
+  return{label:el.textContent.trim(),color:style.color,textFill:style.webkitTextFillColor,background:style.backgroundColor,backgroundImage:style.backgroundImage};
+ });
+ const selectors=["#skipBtn","#submitBtn","#nextBtn"];
+ const light={};for(const selector of selectors)light[selector]=await readPaint(selector);
+ assert.equal(light["#skipBtn"].color,"rgb(48, 52, 95)","Class 10 Practice Skip must use readable indigo text in light theme");
+ assert.equal(light["#submitBtn"].color,"rgb(48, 52, 95)","Class 10 Practice Submit must use readable indigo text in light theme");
+ assert.equal(light["#nextBtn"].color,"rgb(255, 255, 255)","Class 10 Practice Next must use white text in light theme");
+ await page.locator("#c10ThemeToggle").click();
+ await page.waitForFunction(()=>document.body.classList.contains("eg-theme-dark"));
+ const dark={};for(const selector of selectors)dark[selector]=await readPaint(selector);
+ assert.equal(dark["#skipBtn"].color,"rgb(240, 237, 247)","Class 10 Practice Skip must use readable light text in dark theme");
+ assert.equal(dark["#submitBtn"].color,"rgb(240, 237, 247)","Class 10 Practice Submit must use readable light text in dark theme");
+ assert.equal(dark["#nextBtn"].color,"rgb(255, 255, 255)","Class 10 Practice Next must use white text in dark theme");
+ for(const paint of [...Object.values(light),...Object.values(dark)]){
+  assert.ok(paint.textFill===paint.color,"Class 10 Practice buttons must keep WebKit text fill in sync with their text colour: "+JSON.stringify(paint));
+ }
+ assert.equal(errors.length,0,"Class 10 Practice browser errors: "+errors.join(" | "));
+ await context.close();
+ return{class10PracticeActions:"passed",lightTheme:light,darkTheme:dark};
+}
 async function examRecoverySmoke(browser,baseUrl){
  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
  await prepareStudentPreview(context,"10");
@@ -265,8 +296,9 @@ async function examRecoverySmoke(browser,baseUrl){
   const dashboard=await dashboardSmoke(browser,baseUrl);
   const dashboardPYQ=await pyqNavigationSmoke(browser,baseUrl);
   const class10PYQ=await class10PyqPackageLinksSmoke(browser,baseUrl);
+  const class10Practice=await class10PracticeActionContrastSmoke(browser,baseUrl);
   const exam=await examRecoverySmoke(browser,baseUrl);
-  console.log("Student journey browser regression passed: "+JSON.stringify({dashboard,dashboardPYQ,class10PYQ,exam}));
+  console.log("Student journey browser regression passed: "+JSON.stringify({dashboard,dashboardPYQ,class10PYQ,class10Practice,exam}));
  }finally{
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));
