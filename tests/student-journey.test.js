@@ -3,6 +3,17 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const { webcrypto, pbkdf2Sync, randomBytes } = require("node:crypto");
+const dashboardManagerSource = fs.readFileSync("js/dashboard-manager.js", "utf8");
+const dashboardHtmlSource = fs.readFileSync("dashboard.html", "utf8");
+assert.ok(dashboardManagerSource.indexOf("window.C10StudentAuth.currentUser()") < dashboardManagerSource.indexOf('window.C10StudyViewerRole==="student"'),
+  "the authenticated student's class must take precedence over stale student-preview/viewer class context");
+assert.ok(dashboardManagerSource.includes('if(account&&account.role==="parent")return "";'),
+  "a parent account must not inherit a stale student preview class");
+assert.ok(dashboardManagerSource.includes('class12PyqLaunch.style.setProperty("display","none","important")') &&
+  dashboardManagerSource.includes('class12PyqLaunch.setAttribute("aria-hidden",String(!isClass12))'),
+  "the Class 12-only dashboard link must be hidden accessibly and forcefully for every non-Class-12 learner");
+assert.match(dashboardHtmlSource, /id="class12PyqLaunch"[^>]*hidden[^>]*aria-hidden="true"[^>]*style="display:none"/,
+  "the Class 12-only link must start hidden before dashboard JavaScript initializes");
 
 const username = "learner.demo";
 const password = "ClassroomOnly-42!";
