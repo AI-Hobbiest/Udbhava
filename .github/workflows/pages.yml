@@ -224,7 +224,7 @@ jobs:
           # Refresh shared navigation CSS so browsers do not retain the older collapsed-tablet sidebar.
           sed -E -i 's|app-shell\.css(\?v=[^"]+)?|app-shell.css?v=20261210-persistent-sidebar-v1|g' _site/*.html
           sed -E -i 's|theme-soft-spectrum\.css(\?v=[^"]+)?|theme-soft-spectrum.css?v=20261210-persistent-sidebar-v1|g' _site/*.html
-          sed -E -i 's|udbhava-signature-system\.css(\?v=[^"]+)?|udbhava-signature-system.css?v=20261211-demo-parent-visual-v1|g' _site/*.html
+          sed -E -i 's|udbhava-signature-system\.css(\?v=[^"]+)?|udbhava-signature-system.css?v=20261220-practice-dark-reading-v1|g' _site/*.html
           sed -E -i 's|page-access\.js\?v=[^"]+|page-access.js?v=20261211-parent-visual-v1|g' _site/*.html
           sed -E -i 's|study-library\.js\?v=[^"]+|study-library.js?v=20261211-parent-visual-v1|g' _site/*.html
           sed -E -i 's|institution-dashboard\.js\?v=[^"]+|institution-dashboard.js?v=20261211-demo-parent-visual-v1|g' _site/*.html
