@@ -12,6 +12,7 @@ assert.ok(signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-p
 assert.ok(signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .qtext")&&signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .opt")&&signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .quiz"),
  "the active Signature system stylesheet must keep Class 10/12 Practice question text, answer options and card surfaces readable in dark mode");
 
+assert.ok(css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.secondary")&&css.includes("html body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn:not(.secondary):not(.danger)"),"final action contrast stylesheet must override Practice dark-theme buttons");
 assert.ok(css.includes("html body.eg-quiz-page .btn.secondary")&&css.includes("html body.eg-quiz-page .btn:not(.secondary):not(.danger)")&&css.includes("html body.eg-quiz-page button.btn.secondary"),
   "Class 10/12 Practice controls must override the page-scoped !important theme for primary and secondary actions");
 
