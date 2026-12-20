@@ -212,7 +212,7 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
   const lum=value=>rgb(value).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
   let backgrounds=[panel.backgroundColor];
   if(panel.backgroundColor==="rgba(0, 0, 0, 0)"||panel.backgroundColor==="transparent"){
-   const stops=[...panel.backgroundImage.matchAll(/rgba?\\(([^)]+)\\)/g)].map(match=>"rgb("+match[1]+")");
+   const stops=[...panel.backgroundImage.matchAll(/rgba?\(([^)]+)\)/g)].map(match=>"rgb("+match[1]+")");
    if(stops.length)backgrounds=stops;
   }
   const fg=lum(style.color),ratios=backgrounds.map(value=>{const bg=lum(value);return(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);});
