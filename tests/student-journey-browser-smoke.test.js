@@ -204,6 +204,7 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
   return{label:el.textContent.trim(),className:el.className,color:style.color,textFill:style.webkitTextFillColor,background:style.backgroundColor,backgroundImage:style.backgroundImage,contrast:Math.min(...ratios)};
  });
  await page.locator("#questionText").waitFor({state:"visible"});
+ await page.mouse.move(0,0); // Clear the Start-button pointer position after the quiz layout reflows.
  const readOption=()=>page.locator(".opt").first().evaluate(el=>{
   const style=getComputedStyle(el);
   const rgb=value=>{const parts=(value.match(/[0-9.]+/g)||[]).slice(0,3).map(Number);if(parts.length!==3)throw new Error("Cannot parse option colour: "+value);return parts;};
