@@ -220,11 +220,11 @@ jobs:
           cp rbac-role-matrix.html _site/rbac-role-matrix.html
           cp .nojekyll _site/.nojekyll
           # Bust every route's shared-shell cache so the latest Udbhava module and assistant presentation is loaded.
-          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261220-practice-secondary-final-v4|g' _site/*.html
+          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261220-sidebar-active-contrast-v1|g' _site/*.html
           # Refresh shared navigation CSS so browsers do not retain the older collapsed-tablet sidebar.
           sed -E -i 's|app-shell\.css(\?v=[^"]+)?|app-shell.css?v=20261210-persistent-sidebar-v1|g' _site/*.html
           sed -E -i 's|theme-soft-spectrum\.css(\?v=[^"]+)?|theme-soft-spectrum.css?v=20261210-persistent-sidebar-v1|g' _site/*.html
-          sed -E -i 's|udbhava-signature-system\.css(\?v=[^"]+)?|udbhava-signature-system.css?v=20261220-practice-secondary-final-v4|g' _site/*.html
+          sed -E -i 's|udbhava-signature-system\.css(\?v=[^"]+)?|udbhava-signature-system.css?v=20261220-sidebar-active-contrast-v1|g' _site/*.html
           sed -E -i 's|page-access\.js\?v=[^"]+|page-access.js?v=20261211-parent-visual-v1|g' _site/*.html
           sed -E -i 's|study-library\.js\?v=[^"]+|study-library.js?v=20261211-parent-visual-v1|g' _site/*.html
           sed -E -i 's|institution-dashboard\.js\?v=[^"]+|institution-dashboard.js?v=20261211-demo-parent-visual-v1|g' _site/*.html
@@ -271,10 +271,10 @@ jobs:
           cp css/udbhava-action-contrast.css _site/css/udbhava-action-contrast.css
           # Load a final, shared action-contrast layer after page-local and role-theme CSS.
           # This applies the same accessible button/link colours to every published HTML page.
-          sed -E -i 's|udbhava-action-contrast\.css(\?v=[^"]+)?|udbhava-action-contrast.css?v=20261220-practice-secondary-final-v4|g' _site/*.html
+          sed -E -i 's|udbhava-action-contrast\.css(\?v=[^"]+)?|udbhava-action-contrast.css?v=20261220-sidebar-active-contrast-v1|g' _site/*.html
           for file in _site/*.html; do
             if ! grep -q 'udbhava-action-contrast.css' "$file"; then
-              sed -i 's|</head>|<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261220-practice-secondary-final-v4"></head>|g' "$file"
+              sed -i 's|</head>|<link rel="stylesheet" href="./css/udbhava-action-contrast.css?v=20261220-sidebar-active-contrast-v1"></head>|g' "$file"
             fi
           done
           node scripts/check_action_contrast.js --site _site
