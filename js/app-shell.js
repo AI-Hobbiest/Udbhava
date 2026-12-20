@@ -111,7 +111,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       document.querySelector('link[rel="stylesheet"][href*="udbhava-action-contrast.css"]');
     if(!link){
       link=document.createElement("link");link.rel="stylesheet";
-      link.href="./css/udbhava-action-contrast.css?v=20261219-action-contrast-v1";
+      link.href="./css/udbhava-action-contrast.css?v=20261220-practice-action-contrast-v2";
     }
     link.id=actionContrastStyleId;
     const styles=[...document.head.querySelectorAll('link[rel="stylesheet"]')];
