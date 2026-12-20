@@ -13,7 +13,7 @@ assert.ok(css.includes("html body.eg-quiz-page:not(.eg-theme-dark) #questionText
  "the final action layer must also define the light Practice reading palette");
 const questionContrast=contrast("#F2F1FB","#292D46"),optionContrast=contrast("#F2F1FB","#343852");
 assert.ok(questionContrast>=4.5&&optionContrast>=4.5,"Practice dark question and answer colours must both meet WCAG AA.");
-assert.ok(css.includes("20261220-practice-theme-final-v3"),"final Practice stylesheet must carry the new cache-busted release version in the Pages contract");
+assert.ok(fs.readFileSync(path.join(ROOT,"js/app-shell.js"),"utf8").includes(CSS_VERSION)&&fs.readFileSync(path.join(ROOT,".github/workflows/pages.yml"),"utf8").includes(CSS_VERSION),"shared shell and Pages workflow must publish the final cache-busted Practice stylesheet URL");
 
 const signatureSystem=fs.readFileSync(path.join(ROOT,"css/udbhava-signature-system.css"),"utf8");
 assert.ok(signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn.secondary")&&signatureSystem.includes("body.eg-theme-dark.c10-theme-quest.eg-quiz-page .btn:not(.secondary):not(.danger)"),"dark Practice secondary and primary buttons must use contrasting text and surfaces");
