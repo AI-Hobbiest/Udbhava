@@ -195,7 +195,7 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  await page.locator("#questionText").waitFor({state:"visible"});
  const readQuestion=()=>page.locator("#questionText").evaluate(el=>{
   const style=getComputedStyle(el),panel=getComputedStyle(el.closest(".quiz"));
-  const rgb=value=>value.match(/[\\d.]+/g).slice(0,3).map(Number);
+  const rgb=value=>{const parts=(value.match(/[0-9.]+/g)||[]).slice(0,3).map(Number);if(parts.length!==3)throw new Error("Cannot parse computed colour: "+value);return parts;};
   const lum=value=>rgb(value).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
   const fg=lum(style.color),bg=lum(panel.backgroundColor);
   return{text:el.textContent.trim(),color:style.color,panelBackground:panel.backgroundColor,contrast:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)};
