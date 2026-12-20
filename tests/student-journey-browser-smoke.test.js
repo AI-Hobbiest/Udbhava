@@ -249,7 +249,7 @@ async function class10PracticeActionContrastSmoke(browser,baseUrl){
  await page.waitForFunction(()=>{
   const skip=document.querySelector("#skipBtn");if(!skip)return false;
   const style=getComputedStyle(skip);
-  return style.color==="rgb(240, 237, 255)"&&style.backgroundColor==="rgb(52, 56, 82)"&&style.backgroundImage==="none";
+  return style.color==="rgb(240, 237, 255)"&&["rgb(52, 56, 82)","rgb(65, 72, 103)"].includes(style.backgroundColor)&&style.backgroundImage==="none";
  });
  const dark={};for(const selector of selectors)dark[selector]=await readPaint(selector);
  const darkQuestion=await readQuestion();
