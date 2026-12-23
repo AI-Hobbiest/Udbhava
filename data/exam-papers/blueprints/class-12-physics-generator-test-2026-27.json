@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "kind": "exam-paper-blueprint",
+  "blueprintId": "cbse-class12-physics-042-2026-27-generator-test",
+  "version": "test-1",
+  "title": "Class 12 Physics · Generator Integration Test",
+  "board": "CBSE",
+  "academicYear": "2026-27",
+  "classId": "12",
+  "subjectId": "physics",
+  "subjectTitle": "Physics",
+  "subjectCode": "042",
+  "status": "ready",
+  "durationMinutes": 180,
+  "totalQuestions": 70,
+  "totalMarks": 70,
+  "sections": [
+    {
+      "sectionId": "A",
+      "title": "Integration Test · MCQ",
+      "questionCount": 70,
+      "totalMarks": 70
+    }
+  ],
+  "slotPlan": [
+    {
+      "slotId": "A-01",
+      "questionNumber": 1,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-02",
+      "questionNumber": 2,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-03",
+      "questionNumber": 3,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-04",
+      "questionNumber": 4,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-05",
+      "questionNumber": 5,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-06",
+      "questionNumber": 6,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-07",
+      "questionNumber": 7,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-08",
+      "questionNumber": 8,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-09",
+      "questionNumber": 9,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-10",
+      "questionNumber": 10,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-11",
+      "questionNumber": 11,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-12",
+      "questionNumber": 12,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-13",
+      "questionNumber": 13,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-14",
+      "questionNumber": 14,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-15",
+      "questionNumber": 15,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-16",
+      "questionNumber": 16,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-17",
+      "questionNumber": 17,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-18",
+      "questionNumber": 18,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-19",
+      "questionNumber": 19,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-20",
+      "questionNumber": 20,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-21",
+      "questionNumber": 21,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-22",
+      "questionNumber": 22,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-23",
+      "questionNumber": 23,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-24",
+      "questionNumber": 24,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-25",
+      "questionNumber": 25,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-26",
+      "questionNumber": 26,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-27",
+      "questionNumber": 27,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-28",
+      "questionNumber": 28,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-29",
+      "questionNumber": 29,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-30",
+      "questionNumber": 30,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-31",
+      "questionNumber": 31,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-32",
+      "questionNumber": 32,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-33",
+      "questionNumber": 33,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-34",
+      "questionNumber": 34,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-35",
+      "questionNumber": 35,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-36",
+      "questionNumber": 36,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-37",
+      "questionNumber": 37,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-38",
+      "questionNumber": 38,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-39",
+      "questionNumber": 39,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-40",
+      "questionNumber": 40,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-41",
+      "questionNumber": 41,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-42",
+      "questionNumber": 42,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-43",
+      "questionNumber": 43,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-44",
+      "questionNumber": 44,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-45",
+      "questionNumber": 45,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-46",
+      "questionNumber": 46,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-47",
+      "questionNumber": 47,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-48",
+      "questionNumber": 48,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-49",
+      "questionNumber": 49,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-50",
+      "questionNumber": 50,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-51",
+      "questionNumber": 51,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-52",
+      "questionNumber": 52,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-53",
+      "questionNumber": 53,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-54",
+      "questionNumber": 54,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-55",
+      "questionNumber": 55,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-56",
+      "questionNumber": 56,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-57",
+      "questionNumber": 57,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-58",
+      "questionNumber": 58,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-59",
+      "questionNumber": 59,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-60",
+      "questionNumber": 60,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-61",
+      "questionNumber": 61,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-62",
+      "questionNumber": 62,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-63",
+      "questionNumber": 63,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-64",
+      "questionNumber": 64,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-65",
+      "questionNumber": 65,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-66",
+      "questionNumber": 66,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-67",
+      "questionNumber": 67,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-68",
+      "questionNumber": 68,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-69",
+      "questionNumber": 69,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    },
+    {
+      "slotId": "A-70",
+      "questionNumber": 70,
+      "sectionId": "A",
+      "marks": 1,
+      "allowedTypes": [
+        "mcq"
+      ]
+    }
+  ]
+}
