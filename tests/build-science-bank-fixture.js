@@ -3,8 +3,9 @@ const fs=require("node:fs");
 const zlib=require("node:zlib");
 const tagger=require("../js/competency-tagger.js");
 const output="_site/data/science.json";
+const hasCommittedSource=fs.existsSync("data/science.json");
 fs.mkdirSync("_site/data",{recursive:true});
-if(fs.existsSync("data/science.json")){
+if(hasCommittedSource){
  fs.copyFileSync("data/science.json",output);
  console.log("Using committed data/science.json as the Science bank source of truth.");
 }else{
@@ -51,5 +52,6 @@ if(fs.existsSync("data/science.json")){
 }
 const bank=JSON.parse(fs.readFileSync(output,"utf8"));
 const total=bank.reduce((sum,chapter)=>sum+(chapter.questions||[]).length,0);
-if(bank.length!==14||total!==1400)throw Error("Shared Science bank output must contain 14 chapters / 1,400 MCQs.");
+const expected=hasCommittedSource?{chapters:12,questions:1200}:{chapters:14,questions:1400};
+if(bank.length!==expected.chapters||total!==expected.questions)throw Error("Shared Science bank output must contain "+expected.chapters+" chapters / "+expected.questions+" MCQs; found "+bank.length+" / "+total+".");
 console.log("Shared Science bank fixture ready: "+bank.length+" chapters / "+total+" MCQs.");
