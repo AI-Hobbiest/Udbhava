@@ -371,7 +371,7 @@ function inferMcqCompetency(question){
  if(/\b(analy[sz]e|evaluate|assess|interpret|infer|compare|contrast|conclude|conclusion|justify|evidence|trend|data set|graph|which statement is best supported|most reasonable inference|best explains the observation)\b/.test(combined)){
   return{competency:"analysis-evaluation-creation",method:"prompt-rule-inference"};
  }
- if(/\b(calculate|compute|apply|predict|what happens if|what would happen|determine the value|identify the result|in an experiment|experimental setup|a student|a farmer|a person|a shopkeeper|a scientist|a technician|in a circuit|given that|when the object|when a ray|if the temperature|if the resistance|which change would)\b/.test(prompt)){
+ if(/\b(calculate|compute|apply|predict|what happens if|what would happen|determine the value|identify the result|in an experiment|experimental setup|a student|a farmer|a person|a shopkeeper|a scientist|a technician|in a circuit|given that|when the object|when a ray|if the temperature|if the resistance|which change would|observer stands|angle of elevation|angle of depression|horizontal distance|tower height|line of sight)\b/.test(prompt)){
   return{competency:"application",method:"prompt-rule-inference"};
  }
  return{competency:"knowledge-understanding",method:"prompt-rule-inference"};
