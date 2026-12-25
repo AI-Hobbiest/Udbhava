@@ -4,9 +4,9 @@ const fs=require("node:fs");
 const vm=require("node:vm");
 
 const bank=JSON.parse(fs.readFileSync("_site/data/science.json","utf8"));
-assert.equal(bank.length,14,"Science bank keeps all 14 chapter sets");
+assert.equal(bank.length,12,"Science bank keeps all 12 current NCERT chapter sets");
 const rawCount=bank.reduce((total,chapter)=>total+chapter.questions.length,0);
-assert.equal(rawCount,1400,"Science bank keeps all 1,400 questions");
+assert.equal(rawCount,1200,"Science bank keeps all 1,200 questions");
 for(const chapter of bank){
   assert.ok(chapter.title,"every Science chapter has a title");
   assert.ok(Array.isArray(chapter.questions)&&chapter.questions.length>0,"every Science chapter has questions");
@@ -23,10 +23,10 @@ context.globalThis=context;
 vm.createContext(context);
 vm.runInContext(fs.readFileSync("js/question-bank.js","utf8"),context,{filename:"js/question-bank.js"});
 const chapters=context.window.C10QuestionBank.normalize(bank,"science");
-assert.equal(chapters.length,14,"shared question-bank normalizer accepts Science");
+assert.equal(chapters.length,12,"shared question-bank normalizer accepts Science");
 const questions=chapters.flatMap(chapter=>chapter.questions);
-assert.equal(questions.length,1400,"all Science questions normalize into shared shape");
-assert.equal(new Set(questions.map(question=>question.questionKey)).size,1400,"Science question keys are stable and unique");
+assert.equal(questions.length,1200,"all Science questions normalize into shared shape");
+assert.equal(new Set(questions.map(question=>question.questionKey)).size,1200,"Science question keys are stable and unique");
 for(const question of questions){
   assert.equal(question.options.length,4);
   assert.ok(question.optionIds.includes(question.correctOptionId),"correct option ID survives option shuffling");
@@ -48,9 +48,9 @@ const blueprint=JSON.parse(fs.readFileSync("data/exam-papers/blueprints/class-10
 const dedicated=JSON.parse(fs.readFileSync("data/exam-papers/question-banks/class-10-science-2026-27-v1.json","utf8"));
 const integrated=exam.mergeQuestionBanks(dedicated,bank,blueprint);
 assert.ok(integrated.stats.appended>=450,"the shared Science practice bank should contribute at least 450 distinct summative MCQs with competency tags above the review threshold");
-assert.ok(integrated.stats.excluded.invalidQuestion>0&&integrated.stats.invalidReasons.duplicateSourceStem===integrated.stats.excluded.invalidQuestion,"repeated practice-bank stems should be filtered as duplicates, not reported as malformed questions");
+assert.equal(integrated.stats.excluded.invalidQuestion,integrated.stats.invalidReasons.duplicateSourceStem,"only repeated practice-bank stems may be excluded as invalid questions");
 assert.ok(Object.entries(integrated.stats.invalidReasons).filter(([key])=>key!=="duplicateSourceStem").every(([,count])=>count===0),"valid source MCQs must not be rejected for invalid content metadata");
-assert.ok(integrated.stats.excluded.outOfSummativeScope>0,"chapters outside the summative blueprint must be excluded explicitly");
+assert.equal(integrated.stats.excluded.outOfSummativeScope,0,"all 12 current NCERT Science chapters must map to the summative blueprint");
 assert.equal(integrated.bank.questions.length,dedicated.questions.length+integrated.stats.appended);
 assert.equal(new Set(integrated.bank.questions.map(q=>q.questionId)).size,integrated.bank.questions.length,"integrated question IDs must remain unique");
 const imported=integrated.bank.questions.filter(q=>q.source&&q.source.type==="practice-bank");
@@ -78,5 +78,5 @@ for(let attempt=1;attempt<=50;attempt++){
  paperHistory.push({mcqQuestionIds});
 }
 assert.equal(new Set(paperFingerprints).size,50);
-console.log("Science integration passed: 14 chapter sets / 1,400 practice MCQs; "+integrated.stats.appended+" competency-tagged existing MCQs reused (needs educator review: "+integrated.stats.excluded.needsReview+"); "+imported.length+" carry traceable source IDs; "+mcqCoverage.length+" MCQ slots have 20+ eligible candidates; 50 distinct integrated papers generated. MCQ slot coverage: "+mcqCoverage.map(x=>x.questionNumber+":"+x.eligibleCount).join(", ")+".");
+console.log("Science integration passed: 12 chapter sets / 1,200 practice MCQs; "+integrated.stats.appended+" competency-tagged existing MCQs reused (needs educator review: "+integrated.stats.excluded.needsReview+"); "+imported.length+" carry traceable source IDs; "+mcqCoverage.length+" MCQ slots have 20+ eligible candidates; 50 distinct integrated papers generated. MCQ slot coverage: "+mcqCoverage.map(x=>x.questionNumber+":"+x.eligibleCount).join(", ")+".");
 
