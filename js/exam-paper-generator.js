@@ -399,7 +399,8 @@ function adaptChapterMcqBank(practiceChapters,bp,options={}){
  practiceChapters.forEach((chapter,chapterIndex)=>{
   const rawKey=String(chapter&&(chapter.key||chapter.chapterKey||chapter.chapterId)||"").trim();
   const title=String(chapter&&chapter.title||"").trim();
-  const keys=[rawKey,slug(rawKey),slug(title)].filter(Boolean);
+  const titleSlug=slug(title);
+  const keys=[rawKey,slug(rawKey),titleSlug,titleSlug.replace(/^the-/,"").replace(/-the-/g,"-")].filter(Boolean);
   const chapterId=chapterIds.find(id=>keys.includes(id))||chapterIds.find(id=>keys.some(key=>key.endsWith("-"+id)||key.startsWith(id+"-")));
   if(!chapterId){excluded.outOfSummativeScope+=(Array.isArray(chapter&&chapter.questions)?chapter.questions.length:0);return;}
   const explicitMcqExclusions=new Set(Array.isArray(bp.mcqPracticeExclusions)?bp.mcqPracticeExclusions.map(String):[]);
