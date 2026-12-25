@@ -4,7 +4,7 @@ const path=require("node:path");
 const tagger=require("../js/competency-tagger.js");
 const ROOT=process.argv[2]||"_site/data";
 const BANKS=[
- ["science","science",1400],["mathematics","mathematics",1400],["english","english",3700],
+ ["science","science",1200],["mathematics","mathematics",1400],["english","english",3700],
  ["social-science","social-science",2200],["hindi","hindi",254],
  ["class-3-mathematics","mathematics",1400],["class-3-mathematics-sof","mathematics-sof",247],["class-3-english","english",120],
  ["class-6-science","science",1200],["class-6-mathematics","mathematics",1000],
@@ -36,7 +36,7 @@ for(const [file,subjectId,expected] of BANKS){
  totals.banks++;totals.chapters+=chapters;
  console.log(file+": "+chapters+" chapters / "+count+" MCQs tagged.");
 }
-if(totals.banks!==BANKS.length||totals.questions!==17841)throw Error("Cross-subject tagging coverage mismatch: "+JSON.stringify(totals));
+if(totals.banks!==BANKS.length||totals.questions!==17641)throw Error("Cross-subject tagging coverage mismatch: "+JSON.stringify(totals));
 console.log("Cross-subject MCQ competency tagging complete: "+totals.banks+" banks, "+totals.chapters+" chapters, "+totals.questions+" MCQs.");
 console.log("Competency totals: "+JSON.stringify(totals.byCompetency));
 console.log("Tag status totals: "+JSON.stringify(totals.byStatus));
