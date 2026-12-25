@@ -51,28 +51,28 @@ for(const profile of profiles){
  assert.equal(coverage.valid,true,profile.level+" integrated coverage: "+coverage.errors.join(" | "));
  assert.equal(coverage.slotCount,38);
  assert.ok(coverage.coverage.every(slot=>slot.eligibleCount>=20),profile.level+" every paper slot must have at least 20 eligible candidates");
- assert.equal(integrated.stats.practiceSourceCount,1285,"1,285 structurally valid in-scope MCQs should be adapted after the deployment competency-tagging step");
- assert.equal(integrated.stats.appended,1239,"1,239 source MCQs should be added after de-duplicating against the curated bank and excluding review-flagged items");
- assert.equal(integrated.stats.duplicateStems,46,"46 adapted MCQs should already exist in the curated examination bank");
+ assert.equal(integrated.stats.practiceSourceCount,1296,"1,296 structurally valid in-scope MCQs should be adapted after the deployment competency-tagging step");
+ assert.equal(integrated.stats.appended,1296,"all 1,296 valid source MCQs should be added after de-duplicating against the curated bank");
+ assert.equal(integrated.stats.duplicateStems,0,"the rebuilt source bank should not duplicate stems in the curated examination bank");
  assert.equal(integrated.stats.excluded.outOfSummativeScope,100,"Triangle practice questions remain available for practice but are outside the current MCQ-only paper adapter");
  assert.equal(integrated.stats.excluded.ambiguousChapter,0,"valid source chapters must not be mislabeled as ambiguous when they simply have no MCQ paper slot");
- assert.equal(integrated.stats.excluded.invalidQuestion,6,"only the six repeated source stems should be removed from the in-scope source MCQs");
- assert.equal(integrated.stats.excluded.needsReview,9,"nine review-flagged MCQs remain excluded from examination use");
- assert.equal(integrated.stats.invalidReasons.duplicateSourceStem,6);
+ assert.equal(integrated.stats.excluded.invalidQuestion,4,"only four repeated source stems should be removed from the in-scope source MCQs");
+ assert.equal(integrated.stats.excluded.needsReview,0,"no MCQs in the rebuilt bank carry the explicit needs-review tag");
+ assert.equal(integrated.stats.invalidReasons.duplicateSourceStem,4);
  assert.ok(Object.entries(integrated.stats.invalidReasons).filter(([reason])=>reason!=="duplicateSourceStem").every(([,count])=>count===0),"valid source MCQs must not be excluded for malformed content fields");
 
  assert.equal(bank.questions.length,baseBank.questions.length+integrated.stats.appended,"the merged runtime pool must retain every curated record and every appended practice MCQ");
  assert.equal(new Set(bank.questions.map(q=>q.questionId)).size,bank.questions.length,"the merged runtime pool must preserve unique IDs across the curated and imported pools");
- assert.equal(countBy(bank.questions,"type").mcq,1300);
+ assert.equal(countBy(bank.questions,"type").mcq,1357);
  assert.deepEqual(countBy(bank.questions,"type"),{
-  mcq:1300,
+  mcq:1357,
   "assertion-reason":40,
   "very-short-answer":100,
   "short-answer":160,
   "long-answer":120,
   "case-based":120
  });
- assert.deepEqual(countBy(bank.questions,"sectionId"),{A:1340,B:100,C:160,D:120,E:120});
+ assert.deepEqual(countBy(bank.questions,"sectionId"),{A:1397,B:100,C:160,D:120,E:120});
  const difficultyCounts=countBy(bank.questions,"difficulty");
  assert.deepEqual(Object.keys(difficultyCounts).sort(),["easy","hard","medium"]);
  assert.equal(Object.values(difficultyCounts).reduce((sum,count)=>sum+count,0),bank.questions.length);
@@ -139,4 +139,4 @@ for(const profile of profiles){
 
 }
 
-console.log("Mathematics end-to-end passed: 1,400 source MCQs audited; 1,840 unique merged runtime candidates; 38-question/80-mark Standard and Basic profiles; exact difficulty targets; and 50 unique full-integrated papers per level with five-paper all-format repeat protection.");
+console.log("Mathematics end-to-end passed: 1,400 source MCQs audited; 1,897 unique merged runtime candidates; 38-question/80-mark Standard and Basic profiles; exact difficulty targets; and 50 unique full-integrated papers per level with five-paper all-format repeat protection.");
