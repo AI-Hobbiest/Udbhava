@@ -20126,21 +20126,22 @@
       },
       {
         "id": 13,
-        "question": "Which statement best describes a food web?",
+        "question": "In a grassland food web, grass is eaten by grasshoppers, grasshoppers by frogs, and frogs by snakes. A pesticide sharply reduces the frog population. Which linked change is most likely at first?",
         "options": [
-          "A group of abiotic factors",
-          "A single straight path of energy flow",
-          "A network of interconnected food chains",
-          "A list of only producers"
+          "Grasshoppers decrease and grass increases",
+          "Grasshoppers increase and grass decreases",
+          "Snakes increase because they have fewer competitors",
+          "Grass and grasshoppers both disappear immediately"
         ],
-        "answer": 2,
-        "explanation": "Food webs show the multiple feeding relationships within an ecosystem.",
-        "difficulty": "Easy",
-        "competency": "knowledge-understanding",
+        "answer": 1,
+        "explanation": "With fewer frogs, fewer grasshoppers are eaten. Grasshopper numbers can rise, increasing grazing pressure on grass.",
+        "difficulty": "Hard",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "food webs"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 14,
@@ -20216,21 +20217,22 @@
       },
       {
         "id": 18,
-        "question": "What is biological magnification?",
+        "question": "A persistent pesticide is measured at 0.02 ppm in plankton, 0.5 ppm in small fish, 2 ppm in large fish and 10 ppm in fish-eating birds. Which process best explains the pattern?",
         "options": [
-          "Decrease in organism size along a food chain",
-          "Increase in concentration of certain persistent toxic substances at higher trophic levels",
-          "Increase in energy at each trophic level",
-          "Movement of nutrients from soil into roots"
+          "The pesticide is produced by birds",
+          "The pesticide becomes less toxic in water",
+          "Its concentration increases at successive trophic levels",
+          "The pesticide is converted into nutrients by fish"
         ],
-        "answer": 1,
-        "explanation": "Persistent pollutants can accumulate in organisms and become more concentrated at higher trophic levels.",
-        "difficulty": "Easy",
-        "competency": "knowledge-understanding",
+        "answer": 2,
+        "explanation": "A persistent pollutant can accumulate in organisms and become more concentrated at higher trophic levels through biomagnification.",
+        "difficulty": "Hard",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "biological magnification"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 19,
@@ -20252,21 +20254,22 @@
       },
       {
         "id": 20,
-        "question": "Which pollutant is a classic example of a substance that can undergo biological magnification?",
+        "question": "A lake contains only a trace of a fat-soluble pesticide, but fish-eating birds show a much higher concentration in their tissues. Which property of the pesticide most directly explains this result?",
         "options": [
-          "Oxygen",
-          "Glucose",
-          "Water vapour",
-          "DDT"
+          "It decomposes rapidly in sunlight",
+          "It persists and accumulates in body tissues",
+          "It dissolves completely in exhaled air",
+          "It is used as an energy source by algae"
         ],
-        "answer": 3,
-        "explanation": "DDT is persistent and can become concentrated at higher trophic levels.",
-        "difficulty": "Medium",
-        "competency": "knowledge-understanding",
+        "answer": 1,
+        "explanation": "Persistent, fat-soluble pollutants are not readily broken down or excreted, so they accumulate and become more concentrated along food chains.",
+        "difficulty": "Hard",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "biological magnification"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 21,
@@ -20342,21 +20345,22 @@
       },
       {
         "id": 25,
-        "question": "What does recycling aim to achieve?",
+        "question": "A school wants to reduce the number of disposable water bottles sent for recycling. Which action prevents the waste most effectively at its source?",
         "options": [
-          "Stop all decomposition",
-          "Convert all waste into oxygen",
-          "Recover useful material from waste and reduce demand for new raw materials",
-          "Increase the volume of landfill"
+          "Buy more disposable bottles and sort them carefully",
+          "Send all bottles to a distant landfill",
+          "Install refill stations and encourage reusable bottles",
+          "Burn used bottles after each school day"
         ],
         "answer": 2,
-        "explanation": "Recycling processes materials for reuse and can conserve resources and reduce pollution.",
-        "difficulty": "Easy",
-        "competency": "knowledge-understanding",
+        "explanation": "Preventing single-use packaging through refill stations and reusable bottles reduces waste before it is created, which is preferable to later treatment.",
+        "difficulty": "Medium",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "waste management"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 26,
@@ -20432,57 +20436,60 @@
       },
       {
         "id": 30,
-        "question": "Which gas is a major greenhouse gas released by burning fossil fuels and also produced by respiration?",
+        "question": "An energy pyramid records 10,000 kJ in producers, 1,000 kJ in primary consumers and 100 kJ in secondary consumers. Which conclusion is best supported?",
         "options": [
-          "Helium",
-          "Carbon dioxide",
-          "Argon",
-          "Neon"
+          "About one-tenth of the energy is transferred to the next trophic level",
+          "All energy is recycled unchanged between organisms",
+          "Secondary consumers contain more energy than producers",
+          "Energy transfer increases at each trophic level"
         ],
-        "answer": 1,
-        "explanation": "Carbon dioxide is released during combustion and respiration and contributes to the greenhouse effect.",
-        "difficulty": "Easy",
-        "competency": "knowledge-understanding",
+        "answer": 0,
+        "explanation": "The values show an approximately 10% transfer between successive trophic levels; much of the remaining energy is used in life processes or dissipated as heat.",
+        "difficulty": "Medium",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "environmental problems"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 31,
-        "question": "What is ozone in the stratosphere important for?",
+        "question": "A city measures ozone near the ground and ozone high in the stratosphere. Which interpretation is scientifically correct?",
         "options": [
-          "Absorbing much of the Sun's harmful ultraviolet radiation",
-          "Creating soil nutrients",
-          "Producing all oxygen for respiration",
-          "Absorbing visible light only"
+          "Both measurements show the same beneficial effect",
+          "Ground-level ozone blocks harmful ultraviolet radiation for the planet",
+          "Stratospheric ozone is a pollutant while ground-level ozone is protective",
+          "Stratospheric ozone absorbs harmful ultraviolet radiation, while ground-level ozone can harm health"
         ],
-        "answer": 0,
-        "explanation": "The ozone layer absorbs much of the harmful UV radiation that would otherwise reach Earth's surface.",
-        "difficulty": "Easy",
-        "competency": "knowledge-understanding",
+        "answer": 3,
+        "explanation": "Ozone high in the stratosphere protects life by absorbing much harmful UV radiation. At ground level it is an air pollutant that can irritate the respiratory system.",
+        "difficulty": "Medium",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "ozone layer"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 32,
-        "question": "Which chemicals have historically contributed to depletion of stratospheric ozone?",
+        "question": "CFCs released near Earth's surface eventually reach the stratosphere. Why can a relatively small amount of chlorine released from them cause substantial ozone loss?",
         "options": [
-          "Glucose",
-          "Sodium chloride",
-          "Nitrogen gas",
-          "Chlorofluorocarbons (CFCs)"
+          "Chlorine is converted into oxygen and permanently stored",
+          "A chlorine radical can react with ozone and be regenerated, allowing repeated reactions",
+          "Chlorine increases the rate at which plants absorb ultraviolet radiation",
+          "CFCs directly turn all atmospheric nitrogen into ozone"
         ],
-        "answer": 3,
-        "explanation": "CFCs can release chlorine radicals in the stratosphere that catalytically destroy ozone.",
-        "difficulty": "Medium",
-        "competency": "knowledge-understanding",
+        "answer": 1,
+        "explanation": "Ultraviolet radiation can release chlorine radicals from CFCs. The radicals participate in catalytic reactions that destroy ozone and can be regenerated.",
+        "difficulty": "Hard",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "ozone depletion"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 33,
@@ -20504,21 +20511,22 @@
       },
       {
         "id": 34,
-        "question": "Which international agreement was created to phase out many ozone-depleting substances?",
+        "question": "A country wants to help the stratospheric ozone layer recover. Which policy would address a major cause of ozone depletion most directly?",
         "options": [
-          "Kyoto Protocol only",
-          "Montreal Protocol",
-          "Paris Agreement only",
-          "Ramsar Convention"
+          "Increase the use of older CFC refrigerants",
+          "Replace ozone monitoring with carbon dioxide monitoring",
+          "Phase out ozone-depleting substances and use safer alternatives",
+          "Encourage more single-use plastic packaging"
         ],
-        "answer": 1,
-        "explanation": "The Montreal Protocol established controls and phase-outs for ozone-depleting substances.",
-        "difficulty": "Hard",
-        "competency": "knowledge-understanding",
+        "answer": 2,
+        "explanation": "Phasing out CFCs and other ozone-depleting substances reduces the release of chemicals that can destroy stratospheric ozone.",
+        "difficulty": "Medium",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "ozone protection"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 35,
@@ -20558,21 +20566,22 @@
       },
       {
         "id": 37,
-        "question": "Which level in a food chain usually contains the largest total amount of available energy?",
+        "question": "A food chain begins with plants and ends with a top predator. Measurements show far less usable energy in the predator than in the plants. Which explanation best accounts for this difference?",
         "options": [
-          "Top predators",
-          "Secondary consumers",
-          "Producers",
-          "Tertiary consumers"
+          "Organisms use energy for life processes and much is dissipated as heat at each transfer",
+          "Predators create energy from sunlight more slowly",
+          "Energy is destroyed when one organism eats another",
+          "Plants transfer all their stored energy to herbivores"
         ],
-        "answer": 2,
-        "explanation": "Producers capture energy at the base of the food chain; energy decreases at higher levels.",
-        "difficulty": "Easy",
-        "competency": "knowledge-understanding",
+        "answer": 0,
+        "explanation": "Only a fraction of energy passes to the next trophic level. Organisms use much of the energy they obtain, and a large share is dissipated as heat.",
+        "difficulty": "Medium",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "energy pyramid"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 38,
@@ -20594,21 +20603,22 @@
       },
       {
         "id": 39,
-        "question": "Which relationship is shown by a food chain?",
+        "question": "In the chain grass → grasshopper → frog → snake, a disease causes the grasshopper population to collapse. Which combined effect is most likely?",
         "options": [
-          "Who eats whom and how energy is transferred",
-          "How rocks are formed",
-          "How water evaporates",
-          "How electrical current flows"
+          "Grass decreases while frogs and snakes increase",
+          "Grass, frogs and snakes all increase",
+          "Grass may increase while frogs and snakes lose a food source",
+          "The energy available to every trophic level increases"
         ],
-        "answer": 0,
-        "explanation": "A food chain represents feeding relationships and energy transfer among organisms.",
-        "difficulty": "Easy",
-        "competency": "knowledge-understanding",
+        "answer": 2,
+        "explanation": "Fewer grasshoppers means less grazing on grass, but frogs have less food and snakes may then have fewer frogs to eat.",
+        "difficulty": "Hard",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "food chains"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 40,
@@ -20774,21 +20784,22 @@
       },
       {
         "id": 49,
-        "question": "Which statement about decomposers is correct?",
+        "question": "A forest floor receives the same amount of fallen leaves each year, but a pollutant greatly reduces decomposer activity. What is the most likely long-term result?",
         "options": [
-          "They do not interact with dead organisms",
-          "They form the first trophic level in every food chain",
-          "They return nutrients to the environment by breaking down organic matter",
-          "They capture solar energy directly"
+          "Dead leaves disappear faster",
+          "Nutrients become available to plants more quickly",
+          "The amount of sunlight reaching the forest doubles",
+          "Dead organic matter accumulates and nutrient recycling slows"
         ],
-        "answer": 2,
-        "explanation": "Decomposers recycle nutrients from dead plants, animals and waste materials.",
-        "difficulty": "Easy",
-        "competency": "knowledge-understanding",
+        "answer": 3,
+        "explanation": "Decomposers break down dead material and return nutrients to the environment. Reduced decomposer activity slows this recycling and allows litter to accumulate.",
+        "difficulty": "Medium",
+        "competency": "analysis-evaluation-creation",
         "competencyTagStatus": "editorial-pending",
         "topicTags": [
           "decomposers"
-        ]
+        ],
+        "competencyTagReason": "Scenario requires interpreting evidence, predicting linked ecosystem effects or evaluating an environmental decision."
       },
       {
         "id": 50,
